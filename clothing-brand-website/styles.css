@@ -1945,3 +1945,18 @@ html body nav.main:not(#_) a { white-space: nowrap; flex: none; }
   html body header.site .wrap > .logo:not(#_) { flex: 1 1 0; min-width: 0; overflow: hidden; }
   html body header.site .wrap > .header-actions:not(#_), html body header.site .wrap > .bag-btn:not(#_) { flex: none; }
 }
+
+/* Logo colours: the header and footer logo use the real Acpanta crimson (#9a0223, taken from the logo file)
+   instead of the colour-cycling rainbow. The gentle turn of the monogram stays. */
+html body header.site .logo-mark.logo-holo:not(#_):not(#_):not(#_) {
+  background: #9a0223 !important; background-image: none !important; filter: none !important;
+  animation: acp-flip 7s ease-in-out infinite !important;
+}
+html body header.site .logo span:not(.logo-mark):not(#_):not(#_) {
+  background: none !important; background-image: none !important; filter: none !important; animation: none !important;
+  color: #9a0223 !important; -webkit-text-fill-color: #9a0223 !important;
+}
+html body footer.site .logo-mark:not(#_):not(#_):not(#_) { filter: none !important; animation: acp-flip 7s ease-in-out infinite !important; }
+@media (prefers-reduced-motion: reduce) {
+  html body header.site .logo-mark.logo-holo:not(#_):not(#_):not(#_), html body footer.site .logo-mark:not(#_):not(#_):not(#_) { animation: none !important; }
+}
