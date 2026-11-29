@@ -145,3 +145,13 @@ test('the chat assistant only answers our own website, and is off without a key'
   const g = await chat({ httpMethod: 'GET', headers: {} });
   assert.deepEqual(JSON.parse(g.body), { ready: false });
 });
+
+test('no page, script or data file shows the home street address or a personal Gmail', () => {
+  const root = path.join(__dirname, '..');
+  const files = fs.readdirSync(root).filter((f) => /\.(html|js|json|xml)$/.test(f) && f !== 'package-lock.json')
+    .concat(fs.readdirSync(path.join(root, 'netlify', 'functions')).map((f) => path.join('netlify', 'functions', f)));
+  for (const f of files) {
+    const text = fs.readFileSync(path.join(root, f), 'utf8');
+    assert.ok(!/Rangland|SE18\s*7LF|@gmail\.com/i.test(text), `${f}: private address or personal email found`);
+  }
+});

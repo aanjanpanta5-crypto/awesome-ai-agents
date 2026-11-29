@@ -103,7 +103,7 @@ exports.handler = async (event) => {
   if (physical) {
   params.append('shipping_address_collection[allowed_countries][0]', 'GB');
   params.append('shipping_options[0][shipping_rate_data][type]', 'fixed_amount');
-  params.append('shipping_options[0][shipping_rate_data][display_name]', shipPence ? 'UK tracked delivery' : 'Free UK delivery');
+  params.append('shipping_options[0][shipping_rate_data][display_name]', shipPence ? 'Tracked delivery (Great Britain)' : 'Free delivery (Great Britain)');
   params.append('shipping_options[0][shipping_rate_data][fixed_amount][amount]', String(shipPence));
   params.append('shipping_options[0][shipping_rate_data][fixed_amount][currency]', 'gbp');
   params.append('shipping_options[0][shipping_rate_data][delivery_estimate][minimum][unit]', 'business_day');
@@ -112,7 +112,7 @@ exports.handler = async (event) => {
   params.append('shipping_options[0][shipping_rate_data][delivery_estimate][maximum][unit]', 'business_day');
   params.append('shipping_options[0][shipping_rate_data][delivery_estimate][maximum][value]', '6');
   }
-  params.append('custom_text[submit][message]', 'Free UK delivery over £35. 14 days to return. See acpanta.com/returns.html');
+  params.append('custom_text[submit][message]', 'Free delivery over £35 in Great Britain. 14 days to return. See acpanta.com/returns.html');
 
   let res;
   try {

@@ -277,7 +277,7 @@
     var boxy = p.shape === 'boxy';
     var pills = ['Substantial weight · Structured drape'];
     if ((p.details || []).some(function (d) { return /pre-shrunk/i.test(d); })) pills.push('Pre-shrunk');
-    pills.push('Free UK delivery over £35');
+    pills.push('Free delivery over £35 in Great Britain');
     return '<div class="acp-fit-box"><div><strong>Fit note:</strong> ' + (boxy ?
       'Boxy, wide cut. Take your normal size for a relaxed drape, or size down for a closer fit.' :
       'Unisex fit. Take your usual size, or use Find my size below.') + '</div>' +
@@ -427,7 +427,7 @@
         document.head.appendChild(bc);
       } catch (err) {}
       var md = document.querySelector('meta[name="description"]');
-      if (md) md.setAttribute('content', P0.name + ' by Acpanta. ' + P0.spec + '. ' + money(P0.price) + ', free UK delivery over £35 and 14-day returns.');
+      if (md) md.setAttribute('content', P0.name + ' by Acpanta. ' + P0.spec + '. ' + money(P0.price) + ', free delivery over £35 in Great Britain and 14-day returns.');
       pdpEl.addEventListener('click', onCardClick);
       pdpEl.addEventListener('change', onCardChange);
     }
@@ -621,7 +621,7 @@
       });
     };
     var pic = c[2] ? loadImg(c[2].replace(/\.jpg$/, '-large.jpg')).catch(function () { return loadImg(c[2]); }) : drawn();
-    var fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('600 110px "Big Shoulders Display"'), document.fonts.load('400 46px "Work Sans"')]).catch(function () {}) : Promise.resolve();
+    var fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('600 110px "Cormorant Garamond"'), document.fonts.load('400 46px "Work Sans"')]).catch(function () {}) : Promise.resolve();
     return Promise.all([pic, loadImg('logo.svg').catch(function () { return null; }), fonts]).then(function (r) {
       var im = r[0], logo = r[1];
       x.fillStyle = '#faf9f6'; x.fillRect(0, 0, W, H);
@@ -635,7 +635,7 @@
       else x.drawImage(im, bx + 60, by + 170, 780, 780);
       x.restore();
       x.textAlign = 'center'; x.fillStyle = '#141414';
-      x.font = '600 110px "Big Shoulders Display", "Arial Narrow", sans-serif'; x.fillText(p.name, W / 2, 1580);
+      x.font = '600 110px "Cormorant Garamond", "Arial Narrow", sans-serif'; x.fillText(p.name, W / 2, 1580);
       x.font = '400 46px "Work Sans", system-ui, sans-serif'; x.fillStyle = '#4a463f';
       x.fillText(c[0] + ' · ' + money(p.price) + ' · ' + p.spec.split(' · ')[0], W / 2, 1660);
       x.fillStyle = '#e0102e'; x.font = '600 46px "Work Sans", system-ui, sans-serif'; x.fillText('acpanta.com', W / 2, 1790);
@@ -703,7 +703,7 @@
     $('total').textContent = money(Math.round((sub + ship) * 100) / 100);
     var away = $('free-away');
     if (!away) { away = document.createElement('p'); away.id = 'free-away'; away.className = 'free-away mono'; $('shipping').parentNode.insertAdjacentElement('afterend', away); }
-    away.textContent = ship ? 'Add ' + money(Math.round((DELIVERY.freeOver - goods) * 100) / 100) + ' more for free UK delivery' : '';
+    away.textContent = ship ? 'Add ' + money(Math.round((DELIVERY.freeOver - goods) * 100) / 100) + ' more for free delivery' : '';
     $('checkout').disabled = !bag.length;
     $('checkout-msg').textContent = '';
   }
@@ -937,7 +937,7 @@
       var fs = pl[3] * (t.length > 10 ? 10 / t.length : 1);
       var svg = art(g.shape, dark ? '#1c1c1c' : '#f3f3f1', '');
       if (CZ.view === 'back') svg = svg.replace(/<path d="M8\d 3\d Q100 \d+ 1\d\d 3\d"[^>]*\/>/, '').replace(/<rect x="78" y="128"[^>]*\/>/, '');
-      svg = svg.replace('</g></svg>', '</g><text x="' + pl[1] + '" y="' + pl[2] + '" text-anchor="middle" dominant-baseline="middle" font-family="Big Shoulders Display, sans-serif" font-weight="800" font-size="' + fs.toFixed(1) + '" fill="' + (dark ? '#ffffff' : '#141414') + '" letter-spacing=".5">' + t + '</text></svg>');
+      svg = svg.replace('</g></svg>', '</g><text x="' + pl[1] + '" y="' + pl[2] + '" text-anchor="middle" dominant-baseline="middle" font-family="Cormorant Garamond, sans-serif" font-weight="800" font-size="' + fs.toFixed(1) + '" fill="' + (dark ? '#ffffff' : '#141414') + '" letter-spacing=".5">' + t + '</text></svg>');
       $('cz-preview').innerHTML = svg;
       $('cz-caption').textContent = g.name + ' (' + g.gsm + ') · ' + CZ.colour + ' · ' + (CZ.view === 'front' ? 'Front' : 'Back') + ' · ' + pl[0];
       $('cz-place').innerHTML = Object.keys(places).map(function (k) { return '<button type="button" class="chip" data-cz-place="' + k + '" aria-pressed="' + (k === CZ.place) + '">' + places[k][0] + '</button>'; }).join('');
