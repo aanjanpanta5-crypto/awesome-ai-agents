@@ -277,7 +277,7 @@
     var boxy = p.shape === 'boxy';
     var pills = ['Substantial weight · Structured drape'];
     if ((p.details || []).some(function (d) { return /pre-shrunk/i.test(d); })) pills.push('Pre-shrunk');
-    pills.push('Free UK delivery over £35');
+    pills.push('Free delivery over £35 in Great Britain');
     return '<div class="acp-fit-box"><div><strong>Fit note:</strong> ' + (boxy ?
       'Boxy, wide cut. Take your normal size for a relaxed drape, or size down for a closer fit.' :
       'Unisex fit. Take your usual size, or use Find my size below.') + '</div>' +
@@ -427,7 +427,7 @@
         document.head.appendChild(bc);
       } catch (err) {}
       var md = document.querySelector('meta[name="description"]');
-      if (md) md.setAttribute('content', P0.name + ' by Acpanta. ' + P0.spec + '. ' + money(P0.price) + ', free UK delivery over £35 and 14-day returns.');
+      if (md) md.setAttribute('content', P0.name + ' by Acpanta. ' + P0.spec + '. ' + money(P0.price) + ', free delivery over £35 in Great Britain and 14-day returns.');
       pdpEl.addEventListener('click', onCardClick);
       pdpEl.addEventListener('change', onCardChange);
     }
@@ -703,7 +703,7 @@
     $('total').textContent = money(Math.round((sub + ship) * 100) / 100);
     var away = $('free-away');
     if (!away) { away = document.createElement('p'); away.id = 'free-away'; away.className = 'free-away mono'; $('shipping').parentNode.insertAdjacentElement('afterend', away); }
-    away.textContent = ship ? 'Add ' + money(Math.round((DELIVERY.freeOver - goods) * 100) / 100) + ' more for free UK delivery' : '';
+    away.textContent = ship ? 'Add ' + money(Math.round((DELIVERY.freeOver - goods) * 100) / 100) + ' more for free delivery' : '';
     $('checkout').disabled = !bag.length;
     $('checkout-msg').textContent = '';
   }
