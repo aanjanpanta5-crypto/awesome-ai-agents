@@ -81,8 +81,8 @@ test('checkout only ships to the UK and promises 3 to 6 working days', async () 
   assert.equal(sent.params.get('shipping_options[0][shipping_rate_data][delivery_estimate][maximum][value]'), '6');
 });
 
-test('there is no XL anywhere in the product list', () => {
-  for (const p of PRODUCTS) assert.ok(!p.sizes.includes('XL') && !p.sizes.includes('XXL'), p.id);
+test('XL exists only on the Plain Hoodie, and nothing has XXL', () => {
+  for (const p of PRODUCTS) assert.ok(!p.sizes.includes('XXL') && (p.id === 'plain-hoodie' || !p.sizes.includes('XL')), p.id);
 });
 
 test('no secret keys are stored in the project files', () => {
@@ -154,4 +154,11 @@ test('no page, script or data file shows the home street address or a personal G
     const text = fs.readFileSync(path.join(root, f), 'utf8');
     assert.ok(!/Rangland|SE18\s*7LF|@gmail\.com/i.test(text), `${f}: private address or personal email found`);
   }
+});
+
+test('the Plain Hoodie takes XL, other pieces do not, and per-size stock is respected', async () => {
+  const plain = { id: 'plain-hoodie', size: 'XL', color: 0, qty: 1 };
+  assert.equal((await call([plain])).statusCode, 200, 'XL plain hoodie is accepted');
+  assert.equal((await call([{ ...plain, qty: 6 }])).statusCode, 400, 'more XL than the 5 in stock is refused');
+  assert.equal((await call([{ ...plain, id: 'logo-hoodie' }])).statusCode, 400, 'XL on another hoodie is refused');
 });

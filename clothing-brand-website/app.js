@@ -182,7 +182,7 @@
     var left = sel.value ? sizeLeft(byId[el.dataset.id], sel.value) : null;
     // Low stock: only from real per-size counts (sizeStock in products.js), never made up
     var low = left !== null && left > 0 && left <= 3 ? '<span class="low-size">Only ' + left + ' left in ' + sel.value + '</span><br>' : '';
-    info.innerHTML = low + (t || (MEASUREMENTS_READY ? 'Pick a size to see its measurements' :
+    info.innerHTML = low + (t || (sel.value ? 'We have no measurements for ' + sel.value + ' yet. <a href="https://wa.me/447448795690" target="_blank" rel="noopener">Message us on WhatsApp</a>' : MEASUREMENTS_READY ? 'Pick a size to see its measurements' :
       'Need exact measurements? <a href="https://wa.me/447448795690" target="_blank" rel="noopener">Message us on WhatsApp</a>'));
     info.classList.toggle('is-set', !!t);
   }
