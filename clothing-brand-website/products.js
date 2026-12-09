@@ -7,7 +7,7 @@
   var BW = [['Black', '#1c1c1c'], ['White', '#f3f3f1']];
   var PRODUCTS = [
     { id: 'logo-tee', name: 'Logo Tee', cat: 'T-shirts', price: 12.99, shape: 'tee', print: 'logo', spec: '260 GSM · Structured drape · Acpanta logo', colors: [['Black', '#1c1c1c', 'images/logo-tee-black.jpg', 'Model wearing the black Acpanta Logo Tee, logo on the chest'], ['White', '#f3f3f1', 'images/logo-tee-white.jpg', 'Model wearing the white Acpanta Logo Tee, logo on the chest']], sizes: SIZES, stock: 100, badge: 'New' },
-    { id: 'printed-tee', name: 'Printed Tee', cat: 'T-shirts', price: 14.99, shape: 'tee', print: 'graphic', spec: 'Substantial weight · Printed front', colors: BW, sizes: SIZES, stock: 20 },
+    { id: 'printed-tee', name: 'Printed Tee', cat: 'T-shirts', price: 19.99, shape: 'tee', print: 'graphic', spec: 'Substantial weight · Printed front', colors: BW, sizes: SIZES, stock: 20 },
     { id: 'logo-hoodie', name: 'Heavyweight Logo Hoodie', cat: 'Hoodies', price: 29.99, shape: 'hood', print: 'logo', spec: '430 GSM · Our heaviest piece · Acpanta logo', colors: BW, sizes: SIZES, stock: 20 },
     { id: 'boxy-hoodie', name: 'Boxy Hoodie', cat: 'Hoodies', price: 29.99, shape: 'boxy', spec: '400 GSM cotton · Boxy cut · Back print or plain', variantLabel: 'Design',
       colors: [
@@ -22,7 +22,7 @@
     { id: 'take-the-risk-hoodie', name: 'Take The Risk Hoodie', cat: 'Hoodies', price: 29.99, shape: 'boxy', spec: '400 GSM cotton · Boxy cut · Back print', variantLabel: 'Design', colors: [['Take The Risk', '#1c1c1c', 'images/take-the-risk-hoodie.jpg', 'Model wearing the black Take The Risk hoodie, back view with the dice and question mark print']], sizes: SIZES, stock: 20, badge: 'New', drop: 'New drop' },
     { id: 'plain-hoodie', name: 'Plain Hoodie', cat: 'Hoodies', price: 29.99, shape: 'hood', spec: '430 GSM · Plain, no print', colors: [['Black', '#1c1c1c', 'images/plain-hoodie-black.jpg', 'Model wearing the black Acpanta Plain Hoodie, front view'], ['White', '#f3f3f1', 'images/plain-hoodie-white.jpg', 'Model wearing the white Acpanta Plain Hoodie, front view']], sizes: ['S', 'M', 'L', 'XL'], sizeStock: { S: 5, M: 5, L: 5, XL: 5 }, stock: 20, badge: 'New', drop: 'New drop' },
     { id: 'zip-hoodie', name: 'Zip Hoodie', cat: 'Hoodies', price: 15.99, shape: 'zip', print: 'logo', spec: 'Full zip · Acpanta logo print', colors: [['Black', '#1c1c1c', 'images/zip-hoodie-black.jpg', 'Model wearing the black Acpanta Zip Hoodie, front view'], ['White', '#f3f3f1']], sizes: SIZES, stock: 20 },
-    { id: 'sweatshirt', name: 'Heavyweight Sweatshirt', cat: 'Sweatshirts', price: 15.99, shape: 'sweat', spec: '320 GSM · Soft structured drape', colors: BW, sizes: SIZES, stock: 5 }
+    { id: 'sweatshirt', name: 'Heavyweight Sweatshirt', cat: 'Sweatshirts', price: 19.99, shape: 'sweat', spec: '320 GSM · Soft structured drape', colors: BW, sizes: SIZES, stock: 5 }
   ];
   // UK delivery: £3.99, free when the clothing in the order comes to £35 or more (before discount codes)
   PRODUCTS.DELIVERY = { fee: 3.99, freeOver: 35 };
