@@ -162,3 +162,22 @@ test('the Plain Hoodie takes XL, other pieces do not, and per-size stock is resp
   assert.equal((await call([{ ...plain, qty: 6 }])).statusCode, 400, 'more XL than the 5 in stock is refused');
   assert.equal((await call([{ ...plain, id: 'logo-hoodie' }])).statusCode, 400, 'XL on another hoodie is refused');
 });
+
+test('views counter counts real products only, stores just a number, and fails quietly', async () => {
+  const views = require('../netlify/functions/views.js');
+  const data = {};
+  views._setStore({ get: async (k) => data[k] ?? null, set: async (k, v) => { data[k] = v; } });
+  views._resetLimits();
+  const post = (id) => views.handler({ httpMethod: 'POST', headers: {}, body: JSON.stringify({ id }) });
+  assert.equal((await post('logo-tee')).statusCode, 200);
+  assert.equal((await post('logo-tee')).statusCode, 200);
+  assert.equal((await post('__proto__')).statusCode, 400);
+  assert.equal((await post('not-a-product')).statusCode, 400);
+  assert.deepEqual(Object.keys(data), ['logo-tee']);
+  const g = await views.handler({ httpMethod: 'GET', headers: {}, queryStringParameters: { ids: 'logo-tee,zip-hoodie,nope' } });
+  assert.deepEqual(JSON.parse(g.body), { counts: { 'logo-tee': 2 } });
+  assert.equal((await views.handler({ httpMethod: 'PUT', headers: {} })).statusCode, 405);
+  views._setStore({ get: async () => { throw new Error('down'); }, set: async () => { throw new Error('down'); } });
+  assert.equal((await post('logo-tee')).statusCode, 200, 'storage down does not break the page');
+  views._setStore(null);
+});

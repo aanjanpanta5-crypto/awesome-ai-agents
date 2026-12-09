@@ -44,7 +44,6 @@
     if (c[2]) return '<picture><source srcset="' + c[2].replace(/\.jpg$/, '.webp') + '" type="image/webp"><img src="' + c[2] + '" alt="' + esc(c[3] || p.name + ', ' + c[0]) + '" loading="lazy" decoding="async"></picture>';
     return art(p.shape, c[1], p.print);
   }
-  window.ACPANTA_ART = artFor; // used by the Shop the look slider (looks.js)
   // Sold out: stock 0 for the whole product, or a size listed in soldOut (e.g. soldOut: ['L'])
   function isSoldOut(p) { return typeof p.stock === 'number' && p.stock <= 0; }
   function sizeLeft(p, s) { return p.sizeStock && typeof p.sizeStock[s] === 'number' ? p.sizeStock[s] : null; }
@@ -89,23 +88,6 @@
   try { PID = new URLSearchParams(location.search).get('id') || ''; } catch (err) {}
   function productLink(p) { return 'product.html?id=' + encodeURIComponent(p.id); }
 
-  // "On the rail": Acpanta's shop photo (images/brand/rail-shop.*). Each hanging piece is a tap target.
-  // x = centre of the garment across the photo, in % (photo is 1376 px wide). Keep in order with the photo.
-  if ($('rail-photo')) {
-    var SPOTS = [['logo-tee', 1, 232, 'Logo Tee'], ['boxy-hoodie', 1, 418, 'Don\u2019t Look Back'], ['boxy-hoodie', 0, 618, 'Light Up'], ['pleasures-hoodie', 0, 818, 'Pleasures'], ['dice-hoodie', 0, 1008, 'Dice'], ['take-the-risk-hoodie', 0, 1200, 'Take The Risk']];
-    // Two copies side by side so the rail can glide round and round without a gap (the copy is hidden from screen readers)
-    var railHTML = function (copy) {
-      return '<div class="rail-photo"' + (copy ? ' aria-hidden="true"' : '') + '><picture><source srcset="images/brand/rail-shop.webp" type="image/webp"><img src="images/brand/rail-shop.jpg" width="1376" height="768" alt="' + (copy ? '' : 'Acpanta pieces hanging on a chrome rail in the shop') + '" decoding="async"></picture>' +
-        SPOTS.map(function (sp) {
-          var p = byId[sp[0]]; if (!p) return '';
-          var label = p.variantLabel === 'Design' && p.colors.length > 1 ? p.name + ' · ' + p.colors[sp[1]][0] : p.name;
-          var price = isSoldOut(p) ? 'Sold out' : money(p.price);
-          return '<a class="rail-spot" style="left:' + (sp[2] / 1376 * 100).toFixed(2) + '%" href="' + productLink(p) + (sp[1] ? '&c=' + sp[1] : '') + '"' + (copy ? ' tabindex="-1"' : '') + ' aria-label="' + esc(label + ', ' + price) + '">' +
-            '<span class="rail-spot-tag" aria-hidden="true">' + esc(sp[3]) + '<span>' + price + '</span></span></a>';
-        }).join('') + '</div>';
-    };
-    $('rail-photo').innerHTML = railHTML(false) + railHTML(true);
-  }
   // Saved items and recently viewed, kept only in this browser
   function readList(k) { try { var v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch (err) { return []; } }
   function writeList(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (err) {} }
@@ -313,6 +295,32 @@
       '<div class="pdp-care"><h2 class="pdp-h">Care</h2><p class="care-icons" aria-label="Care: wash at 30 degrees inside out, do not tumble dry, do not iron the print"><span aria-hidden="true"><b class="ci">30°</b> Wash inside out</span><span aria-hidden="true"><b class="ci ci-x">⊠</b> No tumble dry</span><span aria-hidden="true"><b class="ci ci-x">✕</b> Don\'t iron the print</span></p><ul><li>Wash cold, inside out, at 30°C max</li><li>Do not tumble dry</li><li>Hang dry only, to keep the fabric weight and fit</li></ul><p>Always check the care label. <a href="care.html?id=' + p.id + '">Full care guide for this piece</a></p></div>') +
       '</div></article>';
   }
+  // Real view counts (how many times a product page was opened). Shown only from 10 views, so a new piece never says "0 views".
+  var VIEWS = {}, VIEW_MIN = 10;
+  function applyViews() {
+    document.querySelectorAll('.card[data-id], .pdp').forEach(function (el) {
+      var id = el.dataset.id || PID, n = VIEWS[id];
+      var old = el.querySelector('.views'); if (old) old.remove();
+      if (!(n >= VIEW_MIN)) return;
+      var span = document.createElement('p'); span.className = 'views mono'; span.textContent = n + ' views';
+      var at = el.querySelector('.spec'); if (at) at.insertAdjacentElement('afterend', span);
+    });
+  }
+  function loadViews() {
+    try {
+      var ids = PRODUCTS.filter(function (p) { return !p.digital; }).map(function (p) { return p.id; }).join(',');
+      if (PID && pdpEl) {
+        var key = 'acp-viewed-' + PID;
+        if (!sessionStorage.getItem(key)) {
+          sessionStorage.setItem(key, '1');
+          fetch('/.netlify/functions/views', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: PID }) }).catch(function () {});
+        }
+      }
+      fetch('/.netlify/functions/views?ids=' + ids).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+        if (d && d.counts) { VIEWS = d.counts; applyViews(); }
+      }).catch(function () {});
+    } catch (e) { /* no counts, no problem */ }
+  }
   function renderGrid() {
     if (!grid) return;
     var list = grid.hasAttribute('data-saved')
@@ -326,6 +334,7 @@
     grid.innerHTML = list.length ? list.map(card).join('') :
       '<div class="no-results"><p><b>No items match “' + esc(query) + '”' + (active !== 'All' ? ' in ' + esc(active) : '') + '.</b></p>' +
       '<p>Try “tee”, “black” or “jacket”, or <button class="link-btn" data-clear-search>show everything</button>.</p></div>';
+    applyViews();
     var note = $('result-note');
     if (note) note.textContent = query ? list.length + (list.length === 1 ? ' item' : ' items') + ' for “' + query + '”' + (active !== 'All' ? ' in ' + active : '') : '';
   }
@@ -449,6 +458,7 @@
     $('shop-search').addEventListener('submit', function (e) { e.preventDefault(); $('q').blur(); });
   }
   renderGrid();
+  if (grid || pdpEl) loadViews();
 
   // Menu drawer: a side panel with the shop sections and help links (opened from the header)
   var MENU_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
@@ -460,7 +470,7 @@
   menu.className = 'menu-drawer'; menu.hidden = true; menu.setAttribute('aria-label', 'Menu');
   var item = function (href, label, note, low) { return '<li><a href="' + href + '">' + label + (note ? ' <small class="menu-note' + (low ? ' low' : '') + '">' + note + '</small>' : '') + '</a></li>'; };
   menu.innerHTML = '<div class="menu-head"><span class="mono">Menu</span><button type="button" class="x" id="close-menu" aria-label="Close menu">×</button></div>' +
-    '<ul class="menu-list">' + item('shop.html', 'Shop') + item('looks.html', 'Shop the look', 'Batch 01 Men') + item('rail.html', 'The rail', 'Every piece, hanging') + item('batch-01.html', 'Batch 01', 'The series') + item('index.html', 'The Acpanta world', 'Story & reviews') + '</ul>' +
+    '<ul class="menu-list">' + item('shop.html', 'Shop') + item('batch-01.html', 'Batch 01', 'The series') + item('index.html', 'The Acpanta world', 'Story & reviews') + '</ul>' +
     '<ul class="menu-list">' + item('shop.html', 'New in') + item('shop.html#t-shirts', 'T-shirts') + item('shop.html#hoodies', 'Hoodies') +
     item('shop.html#sweatshirts', 'Sweatshirts') + item('customisation.html', 'Customisation') + '</ul>' +
     '<p class="menu-note-title mono">Coming soon</p><ul class="menu-list menu-list-small">' + item('women.html', 'Women') + item('perfume.html', 'Limited perfume') + item('bags.html', 'Bags and small leather goods') + '</ul>' +
