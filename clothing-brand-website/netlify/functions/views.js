@@ -31,7 +31,7 @@ function getStore(event) {
   if (testStore) return testStore;
   const blobs = require('@netlify/blobs');
   try { blobs.connectLambda(event); } catch (e) { /* already connected */ }
-  return blobs.getStore('views');
+  return blobs.getStore({ name: 'views', consistency: 'strong' });
 }
 
 exports.handler = async (event) => {
