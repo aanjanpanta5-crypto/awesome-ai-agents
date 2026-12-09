@@ -68,6 +68,69 @@
       <g:shipping><g:country>GB</g:country><g:service>Tracked delivery (Great Britain)</g:service><g:price>3.99 GBP</g:price></g:shipping>
     </item>
     <item>
+      <g:id>logo-tee-white-S</g:id>
+      <g:item_group_id>logo-tee</g:item_group_id>
+      <g:title>Logo Tee – White</g:title>
+      <g:description>260 GSM · Structured drape · Acpanta logo. Free delivery over £35 in Great Britain, 14-day returns.</g:description>
+      <g:link>https://acpanta.com/product.html?id=logo-tee</g:link>
+      <g:image_link>https://acpanta.com/images/logo-tee-white.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>12.99 GBP</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Acpanta</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>1604</g:google_product_category>
+      <g:product_type>Clothing &gt; T-shirts</g:product_type>
+      <g:gender>unisex</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>White</g:color>
+      <g:size>S</g:size>
+      <g:size_system>UK</g:size_system>
+      <g:shipping><g:country>GB</g:country><g:service>Tracked delivery (Great Britain)</g:service><g:price>3.99 GBP</g:price></g:shipping>
+    </item>
+    <item>
+      <g:id>logo-tee-white-M</g:id>
+      <g:item_group_id>logo-tee</g:item_group_id>
+      <g:title>Logo Tee – White</g:title>
+      <g:description>260 GSM · Structured drape · Acpanta logo. Free delivery over £35 in Great Britain, 14-day returns.</g:description>
+      <g:link>https://acpanta.com/product.html?id=logo-tee</g:link>
+      <g:image_link>https://acpanta.com/images/logo-tee-white.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>12.99 GBP</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Acpanta</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>1604</g:google_product_category>
+      <g:product_type>Clothing &gt; T-shirts</g:product_type>
+      <g:gender>unisex</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>White</g:color>
+      <g:size>M</g:size>
+      <g:size_system>UK</g:size_system>
+      <g:shipping><g:country>GB</g:country><g:service>Tracked delivery (Great Britain)</g:service><g:price>3.99 GBP</g:price></g:shipping>
+    </item>
+    <item>
+      <g:id>logo-tee-white-L</g:id>
+      <g:item_group_id>logo-tee</g:item_group_id>
+      <g:title>Logo Tee – White</g:title>
+      <g:description>260 GSM · Structured drape · Acpanta logo. Free delivery over £35 in Great Britain, 14-day returns.</g:description>
+      <g:link>https://acpanta.com/product.html?id=logo-tee</g:link>
+      <g:image_link>https://acpanta.com/images/logo-tee-white.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>12.99 GBP</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Acpanta</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>1604</g:google_product_category>
+      <g:product_type>Clothing &gt; T-shirts</g:product_type>
+      <g:gender>unisex</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>White</g:color>
+      <g:size>L</g:size>
+      <g:size_system>UK</g:size_system>
+      <g:shipping><g:country>GB</g:country><g:service>Tracked delivery (Great Britain)</g:service><g:price>3.99 GBP</g:price></g:shipping>
+    </item>
+    <item>
       <g:id>boxy-hoodie-light-up-S</g:id>
       <g:item_group_id>boxy-hoodie</g:item_group_id>
       <g:title>Boxy Hoodie – Light Up</g:title>
@@ -370,6 +433,237 @@
       <g:image_link>https://acpanta.com/images/take-the-risk-hoodie.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:price>29.99 GBP</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Acpanta</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>1604</g:google_product_category>
+      <g:product_type>Clothing &gt; Hoodies</g:product_type>
+      <g:gender>unisex</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>Black</g:color>
+      <g:size>L</g:size>
+      <g:size_system>UK</g:size_system>
+      <g:shipping><g:country>GB</g:country><g:service>Tracked delivery (Great Britain)</g:service><g:price>3.99 GBP</g:price></g:shipping>
+    </item>
+    <item>
+      <g:id>plain-hoodie-black-S</g:id>
+      <g:item_group_id>plain-hoodie</g:item_group_id>
+      <g:title>Plain Hoodie – Black</g:title>
+      <g:description>430 GSM · Plain, no print. Free delivery over £35 in Great Britain, 14-day returns.</g:description>
+      <g:link>https://acpanta.com/product.html?id=plain-hoodie</g:link>
+      <g:image_link>https://acpanta.com/images/plain-hoodie-black.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>29.99 GBP</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Acpanta</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>1604</g:google_product_category>
+      <g:product_type>Clothing &gt; Hoodies</g:product_type>
+      <g:gender>unisex</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>Black</g:color>
+      <g:size>S</g:size>
+      <g:size_system>UK</g:size_system>
+      <g:shipping><g:country>GB</g:country><g:service>Tracked delivery (Great Britain)</g:service><g:price>3.99 GBP</g:price></g:shipping>
+    </item>
+    <item>
+      <g:id>plain-hoodie-black-M</g:id>
+      <g:item_group_id>plain-hoodie</g:item_group_id>
+      <g:title>Plain Hoodie – Black</g:title>
+      <g:description>430 GSM · Plain, no print. Free delivery over £35 in Great Britain, 14-day returns.</g:description>
+      <g:link>https://acpanta.com/product.html?id=plain-hoodie</g:link>
+      <g:image_link>https://acpanta.com/images/plain-hoodie-black.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>29.99 GBP</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Acpanta</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>1604</g:google_product_category>
+      <g:product_type>Clothing &gt; Hoodies</g:product_type>
+      <g:gender>unisex</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>Black</g:color>
+      <g:size>M</g:size>
+      <g:size_system>UK</g:size_system>
+      <g:shipping><g:country>GB</g:country><g:service>Tracked delivery (Great Britain)</g:service><g:price>3.99 GBP</g:price></g:shipping>
+    </item>
+    <item>
+      <g:id>plain-hoodie-black-L</g:id>
+      <g:item_group_id>plain-hoodie</g:item_group_id>
+      <g:title>Plain Hoodie – Black</g:title>
+      <g:description>430 GSM · Plain, no print. Free delivery over £35 in Great Britain, 14-day returns.</g:description>
+      <g:link>https://acpanta.com/product.html?id=plain-hoodie</g:link>
+      <g:image_link>https://acpanta.com/images/plain-hoodie-black.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>29.99 GBP</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Acpanta</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>1604</g:google_product_category>
+      <g:product_type>Clothing &gt; Hoodies</g:product_type>
+      <g:gender>unisex</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>Black</g:color>
+      <g:size>L</g:size>
+      <g:size_system>UK</g:size_system>
+      <g:shipping><g:country>GB</g:country><g:service>Tracked delivery (Great Britain)</g:service><g:price>3.99 GBP</g:price></g:shipping>
+    </item>
+    <item>
+      <g:id>plain-hoodie-black-XL</g:id>
+      <g:item_group_id>plain-hoodie</g:item_group_id>
+      <g:title>Plain Hoodie – Black</g:title>
+      <g:description>430 GSM · Plain, no print. Free delivery over £35 in Great Britain, 14-day returns.</g:description>
+      <g:link>https://acpanta.com/product.html?id=plain-hoodie</g:link>
+      <g:image_link>https://acpanta.com/images/plain-hoodie-black.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>29.99 GBP</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Acpanta</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>1604</g:google_product_category>
+      <g:product_type>Clothing &gt; Hoodies</g:product_type>
+      <g:gender>unisex</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>Black</g:color>
+      <g:size>XL</g:size>
+      <g:size_system>UK</g:size_system>
+      <g:shipping><g:country>GB</g:country><g:service>Tracked delivery (Great Britain)</g:service><g:price>3.99 GBP</g:price></g:shipping>
+    </item>
+    <item>
+      <g:id>plain-hoodie-white-S</g:id>
+      <g:item_group_id>plain-hoodie</g:item_group_id>
+      <g:title>Plain Hoodie – White</g:title>
+      <g:description>430 GSM · Plain, no print. Free delivery over £35 in Great Britain, 14-day returns.</g:description>
+      <g:link>https://acpanta.com/product.html?id=plain-hoodie</g:link>
+      <g:image_link>https://acpanta.com/images/plain-hoodie-white.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>29.99 GBP</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Acpanta</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>1604</g:google_product_category>
+      <g:product_type>Clothing &gt; Hoodies</g:product_type>
+      <g:gender>unisex</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>White</g:color>
+      <g:size>S</g:size>
+      <g:size_system>UK</g:size_system>
+      <g:shipping><g:country>GB</g:country><g:service>Tracked delivery (Great Britain)</g:service><g:price>3.99 GBP</g:price></g:shipping>
+    </item>
+    <item>
+      <g:id>plain-hoodie-white-M</g:id>
+      <g:item_group_id>plain-hoodie</g:item_group_id>
+      <g:title>Plain Hoodie – White</g:title>
+      <g:description>430 GSM · Plain, no print. Free delivery over £35 in Great Britain, 14-day returns.</g:description>
+      <g:link>https://acpanta.com/product.html?id=plain-hoodie</g:link>
+      <g:image_link>https://acpanta.com/images/plain-hoodie-white.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>29.99 GBP</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Acpanta</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>1604</g:google_product_category>
+      <g:product_type>Clothing &gt; Hoodies</g:product_type>
+      <g:gender>unisex</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>White</g:color>
+      <g:size>M</g:size>
+      <g:size_system>UK</g:size_system>
+      <g:shipping><g:country>GB</g:country><g:service>Tracked delivery (Great Britain)</g:service><g:price>3.99 GBP</g:price></g:shipping>
+    </item>
+    <item>
+      <g:id>plain-hoodie-white-L</g:id>
+      <g:item_group_id>plain-hoodie</g:item_group_id>
+      <g:title>Plain Hoodie – White</g:title>
+      <g:description>430 GSM · Plain, no print. Free delivery over £35 in Great Britain, 14-day returns.</g:description>
+      <g:link>https://acpanta.com/product.html?id=plain-hoodie</g:link>
+      <g:image_link>https://acpanta.com/images/plain-hoodie-white.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>29.99 GBP</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Acpanta</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>1604</g:google_product_category>
+      <g:product_type>Clothing &gt; Hoodies</g:product_type>
+      <g:gender>unisex</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>White</g:color>
+      <g:size>L</g:size>
+      <g:size_system>UK</g:size_system>
+      <g:shipping><g:country>GB</g:country><g:service>Tracked delivery (Great Britain)</g:service><g:price>3.99 GBP</g:price></g:shipping>
+    </item>
+    <item>
+      <g:id>plain-hoodie-white-XL</g:id>
+      <g:item_group_id>plain-hoodie</g:item_group_id>
+      <g:title>Plain Hoodie – White</g:title>
+      <g:description>430 GSM · Plain, no print. Free delivery over £35 in Great Britain, 14-day returns.</g:description>
+      <g:link>https://acpanta.com/product.html?id=plain-hoodie</g:link>
+      <g:image_link>https://acpanta.com/images/plain-hoodie-white.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>29.99 GBP</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Acpanta</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>1604</g:google_product_category>
+      <g:product_type>Clothing &gt; Hoodies</g:product_type>
+      <g:gender>unisex</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>White</g:color>
+      <g:size>XL</g:size>
+      <g:size_system>UK</g:size_system>
+      <g:shipping><g:country>GB</g:country><g:service>Tracked delivery (Great Britain)</g:service><g:price>3.99 GBP</g:price></g:shipping>
+    </item>
+    <item>
+      <g:id>zip-hoodie-black-S</g:id>
+      <g:item_group_id>zip-hoodie</g:item_group_id>
+      <g:title>Zip Hoodie – Black</g:title>
+      <g:description>Full zip · Acpanta logo print. Free delivery over £35 in Great Britain, 14-day returns.</g:description>
+      <g:link>https://acpanta.com/product.html?id=zip-hoodie</g:link>
+      <g:image_link>https://acpanta.com/images/zip-hoodie-black.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>15.99 GBP</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Acpanta</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>1604</g:google_product_category>
+      <g:product_type>Clothing &gt; Hoodies</g:product_type>
+      <g:gender>unisex</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>Black</g:color>
+      <g:size>S</g:size>
+      <g:size_system>UK</g:size_system>
+      <g:shipping><g:country>GB</g:country><g:service>Tracked delivery (Great Britain)</g:service><g:price>3.99 GBP</g:price></g:shipping>
+    </item>
+    <item>
+      <g:id>zip-hoodie-black-M</g:id>
+      <g:item_group_id>zip-hoodie</g:item_group_id>
+      <g:title>Zip Hoodie – Black</g:title>
+      <g:description>Full zip · Acpanta logo print. Free delivery over £35 in Great Britain, 14-day returns.</g:description>
+      <g:link>https://acpanta.com/product.html?id=zip-hoodie</g:link>
+      <g:image_link>https://acpanta.com/images/zip-hoodie-black.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>15.99 GBP</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Acpanta</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>1604</g:google_product_category>
+      <g:product_type>Clothing &gt; Hoodies</g:product_type>
+      <g:gender>unisex</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>Black</g:color>
+      <g:size>M</g:size>
+      <g:size_system>UK</g:size_system>
+      <g:shipping><g:country>GB</g:country><g:service>Tracked delivery (Great Britain)</g:service><g:price>3.99 GBP</g:price></g:shipping>
+    </item>
+    <item>
+      <g:id>zip-hoodie-black-L</g:id>
+      <g:item_group_id>zip-hoodie</g:item_group_id>
+      <g:title>Zip Hoodie – Black</g:title>
+      <g:description>Full zip · Acpanta logo print. Free delivery over £35 in Great Britain, 14-day returns.</g:description>
+      <g:link>https://acpanta.com/product.html?id=zip-hoodie</g:link>
+      <g:image_link>https://acpanta.com/images/zip-hoodie-black.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>15.99 GBP</g:price>
       <g:condition>new</g:condition>
       <g:brand>Acpanta</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
