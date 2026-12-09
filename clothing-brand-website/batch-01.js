@@ -7,11 +7,8 @@
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
   var EPISODES = [
-    { title: 'The Logo', id: 'logo-tee', c: 0, photo: 'images/logo-tee-black.jpg', alt: 'Model wearing the black Acpanta Logo Tee' },
-    { title: 'Light Up', id: 'boxy-hoodie', c: 0, photo: 'images/boxy-hoodie-light-up.jpg', alt: 'Black boxy hoodie with the Light Up back print' },
-    { title: 'Don’t Look Back', id: 'boxy-hoodie', c: 1, photo: 'images/boxy-hoodie-dont-look-back.jpg', alt: 'Black boxy hoodie with the Don’t Look Back back print' },
-    { title: 'Under Leather', soon: true, photo: 'images/look-leather-1-a.png', alt: 'Black Acpanta logo tee under a leather jacket',
-      line: 'Custom leather jackets, made to order. Coming soon.', href: 'customisation.html#leather', cta: 'Join the waitlist →' }
+    { title: 'The Logo', id: 'logo-tee', c: 0, photo: 'images/logo-tee-black.jpg', alt: 'Model wearing the black Acpanta Logo Tee, logo on the chest' },
+    { title: 'The Zip', id: 'zip-hoodie', c: 0, photo: 'images/zip-hoodie-black.jpg', alt: 'Model wearing the black Acpanta Zip Hoodie, front view' }
   ];
 
   list.innerHTML = EPISODES.map(function (e, i) {

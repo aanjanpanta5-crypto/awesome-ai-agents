@@ -11,14 +11,14 @@
     { id: 'logo-hoodie', name: 'Heavyweight Logo Hoodie', cat: 'Hoodies', price: 29.99, shape: 'hood', print: 'logo', spec: '430 GSM · Our heaviest piece · Acpanta logo', colors: BW, sizes: SIZES, stock: 20 },
     { id: 'boxy-hoodie', name: 'Boxy Hoodie', cat: 'Hoodies', price: 29.99, shape: 'boxy', spec: '400 GSM cotton · Boxy cut · Back print or plain', variantLabel: 'Design',
       colors: [
-        ['Light Up', '#1c1c1c', 'images/boxy-hoodie-light-up.jpg', 'Black boxy hoodie with a large black-and-white back print of three faces lighting cigarettes'],
-        ["Don't Look Back", '#1c1c1c', 'images/boxy-hoodie-dont-look-back.jpg', 'Black boxy hoodie with a skeleton hand and skull mirror back print and the words Don\'t Look Back'],
+        ['Light Up', '#1c1c1c'],
+        ["Don't Look Back", '#1c1c1c'],
         ['Plain', '#1c1c1c']
       ],
       details: ['Heavyweight cotton', 'Boxy fit', 'Pre-shrunk and bio-washed', 'Heavy, but soft to wear', 'Burr-free finish', 'Colour-fast, so it resists fading', 'Black'],
       sizes: SIZES, stock: 20 },
-    { id: 'pleasures-hoodie', name: 'Pleasures Hoodie', cat: 'Hoodies', price: 29.99, shape: 'boxy', spec: '400 GSM cotton · Boxy cut · Back print', variantLabel: 'Design', colors: [['Pleasures', '#1c1c1c', 'images/pleasures-hoodie.jpg', 'Black boxy hoodie with a black-and-white back print of a face peering through hands and the word Pleasures']], sizes: SIZES, stock: 20, badge: 'New', drop: 'New drop' },
-    { id: 'dice-hoodie', name: 'Dice Hoodie', cat: 'Hoodies', price: 29.99, shape: 'boxy', spec: '400 GSM cotton · Boxy cut · Back print', variantLabel: 'Design', colors: [['Dice', '#1c1c1c', 'images/dice-hoodie.jpg', 'Black boxy hoodie with a back print of two dice and dripping script lettering']], sizes: SIZES, stock: 20, badge: 'New', drop: 'New drop' },
+    { id: 'pleasures-hoodie', name: 'Pleasures Hoodie', cat: 'Hoodies', price: 29.99, shape: 'boxy', spec: '400 GSM cotton · Boxy cut · Back print', variantLabel: 'Design', colors: [['Pleasures', '#1c1c1c']], sizes: SIZES, stock: 20, badge: 'New', drop: 'New drop' },
+    { id: 'dice-hoodie', name: 'Dice Hoodie', cat: 'Hoodies', price: 29.99, shape: 'boxy', spec: '400 GSM cotton · Boxy cut · Back print', variantLabel: 'Design', colors: [['Dice', '#1c1c1c']], sizes: SIZES, stock: 20, badge: 'New', drop: 'New drop' },
     { id: 'take-the-risk-hoodie', name: 'Take The Risk Hoodie', cat: 'Hoodies', price: 29.99, shape: 'boxy', spec: '400 GSM cotton · Boxy cut · Back print', variantLabel: 'Design', colors: [['Take The Risk', '#1c1c1c', 'images/take-the-risk-hoodie.jpg', 'Model wearing the black Take The Risk hoodie, back view with the dice and question mark print']], sizes: SIZES, stock: 20, badge: 'New', drop: 'New drop' },
     { id: 'plain-hoodie', name: 'Plain Hoodie', cat: 'Hoodies', price: 29.99, shape: 'hood', spec: '430 GSM · Plain, no print', colors: [['Black', '#1c1c1c', 'images/plain-hoodie-black.jpg', 'Model wearing the black Acpanta Plain Hoodie, front view'], ['White', '#f3f3f1', 'images/plain-hoodie-white.jpg', 'Model wearing the white Acpanta Plain Hoodie, front view']], sizes: ['S', 'M', 'L', 'XL'], sizeStock: { S: 5, M: 5, L: 5, XL: 5 }, stock: 20, badge: 'New', drop: 'New drop' },
     { id: 'zip-hoodie', name: 'Zip Hoodie', cat: 'Hoodies', price: 15.99, shape: 'zip', print: 'logo', spec: 'Full zip · Acpanta logo print', colors: [['Black', '#1c1c1c', 'images/zip-hoodie-black.jpg', 'Model wearing the black Acpanta Zip Hoodie, front view'], ['White', '#f3f3f1']], sizes: SIZES, stock: 20 },

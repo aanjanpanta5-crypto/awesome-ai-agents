@@ -2014,3 +2014,6 @@ html body :is(h1, h2, h3, .stat-value, .stat-value *, .craft-grid b, .card h3):n
 /* Luxury pass: on the dark Our story page the crimson step numbers are too dark to read, so they use a soft rose with a crimson ring */
 html body .steps .n:not(#_):not(#_) { color: #f0c2cb !important; -webkit-text-fill-color: #f0c2cb !important; border-color: #9a0223 !important; background: transparent !important; font-family: var(--display) !important; }
 html body .steps .n:not(#_):not(#_) { font-variant-numeric: lining-nums !important; font-feature-settings: "lnum" 1 !important; font-size: 1.3rem !important; padding-left: 2px; }
+
+/* View count under the spec line (real numbers only, from 10 views) */
+.views:not(#_) { margin: 2px 0 6px; font-size: .72rem; letter-spacing: .04em; opacity: .65; }
