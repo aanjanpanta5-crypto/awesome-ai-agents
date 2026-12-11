@@ -13,6 +13,21 @@
 
 # acpanta.com opens straight on the shop; the brand home page stays at /index.html
 [[redirects]]
+  from = "/women.html"
+  to = "/shop.html"
+  status = 301
+
+[[redirects]]
+  from = "/perfume.html"
+  to = "/shop.html"
+  status = 301
+
+[[redirects]]
+  from = "/bags.html"
+  to = "/shop.html"
+  status = 301
+
+[[redirects]]
   from = "/looks.html"
   to = "/shop.html"
   status = 301
