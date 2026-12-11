@@ -473,7 +473,6 @@
     '<ul class="menu-list">' + item('shop.html', 'Shop') + item('batch-01.html', 'Batch 01', 'The series') + item('index.html', 'The Acpanta world', 'Story & reviews') + '</ul>' +
     '<ul class="menu-list">' + item('shop.html', 'New in') + item('shop.html#t-shirts', 'T-shirts') + item('shop.html#hoodies', 'Hoodies') +
     item('shop.html#sweatshirts', 'Sweatshirts') + item('customisation.html', 'Customisation') + '</ul>' +
-    '<p class="menu-note-title mono">Coming soon</p><ul class="menu-list menu-list-small">' + item('women.html', 'Women') + item('perfume.html', 'Limited perfume') + item('bags.html', 'Bags and small leather goods') + '</ul>' +
     '<ul class="menu-list menu-list-small">' + item('shop.html#search', 'Search') + '<li><a href="saved.html">Saved items <span id="saved-count"></span></a></li>' + item('help.html', 'Help centre') + item('size-guide.html', 'Size guide') + item('care.html', 'Care guide') + item('returns.html', 'Delivery &amp; returns') + item('track.html', 'Track your order') +
     item('about.html', 'About us') + item('contact.html', 'Contact us') + '<li><a href="https://www.instagram.com/acpanta9" target="_blank" rel="noopener">Instagram @acpanta9</a></li></ul>';
   document.body.appendChild(mScrim); document.body.appendChild(menu);
