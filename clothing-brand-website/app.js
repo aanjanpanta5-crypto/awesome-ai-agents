@@ -295,6 +295,25 @@
       '<div class="pdp-care"><h2 class="pdp-h">Care</h2><p class="care-icons" aria-label="Care: wash at 30 degrees inside out, do not tumble dry, do not iron the print"><span aria-hidden="true"><b class="ci">30°</b> Wash inside out</span><span aria-hidden="true"><b class="ci ci-x">⊠</b> No tumble dry</span><span aria-hidden="true"><b class="ci ci-x">✕</b> Don\'t iron the print</span></p><ul><li>Wash cold, inside out, at 30°C max</li><li>Do not tumble dry</li><li>Hang dry only, to keep the fabric weight and fit</li></ul><p>Always check the care label. <a href="care.html?id=' + p.id + '">Full care guide for this piece</a></p></div>') +
       '</div></article>';
   }
+  // Reviews on a product page: only real reviews from reviews.js for this piece, plus a link to write one
+  function productReviews(p) {
+    var host = document.getElementById('pdp'); if (!host || document.getElementById('pdp-reviews')) return;
+    var list = (window.ACPANTA_REVIEWS || []).filter(function (r) { return r && r.text && r.rating >= 1 && r.rating <= 5 && r.product === p.name; });
+    var st = function (n) { var f = Math.round(n); return '<span class="stars" aria-hidden="true">' + '★★★★★'.slice(0, f) + '<span class="stars-off">' + '★★★★★'.slice(f) + '</span></span>'; };
+    var avg = list.reduce(function (t, r) { return t + r.rating; }, 0) / (list.length || 1);
+    var link = 'index.html?review=' + encodeURIComponent(p.name) + '#review-form';
+    var body = list.length ? list.slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); }).map(function (r) {
+      var when = r.date ? new Date(r.date + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+      return '<article class="review-card"><div class="review-top">' + st(r.rating) + '<span class="sr-only">' + r.rating + ' out of 5 stars</span>' + (r.verified ? '<span class="verified mono">✓ Verified buyer</span>' : '') + '</div>' +
+        '<p class="review-text">' + esc(r.text) + '</p><p class="review-meta mono">' + esc(r.name || 'Customer') + (when ? ' · ' + when : '') + '</p>' +
+        (r.height || r.size ? '<p class="review-fit mono">' + (r.height ? 'Height ' + esc(r.height) : '') + (r.height && r.size ? ' · ' : '') + (r.size ? 'Wears size ' + esc(r.size) : '') + '</p>' : '') + '</article>';
+    }).join('') : '<div class="review-empty"><p><b>No reviews of the ' + esc(p.name) + ' yet.</b> Bought one? Be the first to tell people what you think.</p></div>';
+    var sec = document.createElement('section'); sec.id = 'pdp-reviews'; sec.className = 'reviews pdp-reviews';
+    sec.innerHTML = '<div class="wrap"><div class="section-head"><div><h2>Reviews</h2></div>' +
+      (list.length ? '<div class="review-summary">' + st(avg) + '<span class="review-avg">' + avg.toFixed(1) + ' out of 5</span><span class="review-count">' + list.length + (list.length === 1 ? ' review' : ' reviews') + '</span></div>' : '') +
+      '</div><div class="review-list">' + body + '</div><p><a class="btn btn-outline" href="' + link + '">Write a review</a></p></div>';
+    host.insertAdjacentElement('afterend', sec);
+  }
   // Real view counts (how many times a product page was opened). Shown only from 10 views, so a new piece never says "0 views".
   var VIEWS = {}, VIEW_MIN = 10;
   function applyViews() {
@@ -402,6 +421,7 @@
       pdpEl.innerHTML = '<div class="pdp-missing"><h1>We can\'t find that piece</h1><p>It may have sold out or moved. Have a look at everything we have.</p><p><a class="btn btn-accent" href="shop.html">Shop all</a></p></div>';
     } else {
       pdpEl.innerHTML = pdpHTML(P0);
+      productReviews(P0);
       document.title = P0.name + ' · Acpanta';
       // Product data for Google (price, stock, brand)
       try {
@@ -814,6 +834,7 @@
   // Review form: sends to Netlify Forms. Reviews are checked against an order before going up.
   var rForm = $('review-form');
   if (rForm) {
+    try { var rp = new URLSearchParams(location.search).get('review'), rs = rForm.querySelector('select[name=product]'); if (rp && rs) rs.value = rp; } catch (e) {}
     rForm.addEventListener('submit', function (e) {
       e.preventDefault();
       var msg = $('review-msg'), btn = rForm.querySelector('button[type=submit]');
