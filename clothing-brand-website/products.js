@@ -6,7 +6,7 @@
   var SIZES = ['S', 'M', 'L'];
   var BW = [['Black', '#1c1c1c'], ['White', '#f3f3f1']];
   var PRODUCTS = [
-    { id: 'logo-tee', name: 'Logo Tee', cat: 'T-shirts', price: 12.99, shape: 'tee', print: 'logo', spec: '260 GSM · Structured drape · Acpanta logo', colors: [['Black', '#1c1c1c', 'images/logo-tee-black.jpg', 'Model wearing the black Acpanta Logo Tee, logo on the chest'], ['White', '#f3f3f1', 'images/logo-tee-white.jpg', 'Model wearing the white Acpanta Logo Tee, logo on the chest']], sizes: SIZES, stock: 100, badge: 'New' },
+    { id: 'logo-tee', name: 'Logo Tee', cat: 'T-shirts', price: 12.99, shape: 'tee', print: 'logo', spec: '260 GSM · Structured drape · Acpanta logo', colors: [['Black', '#1c1c1c', 'images/logo-tee-black.jpg', 'Model wearing the black Acpanta Logo Tee, logo on the chest'], ['White', '#f3f3f1', 'images/logo-tee-white.jpg', 'White Acpanta Logo Tee laid flat, logo on the chest']], sizes: SIZES, stock: 100, badge: 'New' },
     { id: 'printed-tee', name: 'Printed Tee', cat: 'T-shirts', price: 19.99, shape: 'tee', print: 'graphic', spec: 'Substantial weight · Printed front', colors: BW, sizes: SIZES, stock: 20 },
     { id: 'logo-hoodie', name: 'Heavyweight Logo Hoodie', cat: 'Hoodies', price: 29.99, shape: 'hood', print: 'logo', spec: '430 GSM · Our heaviest piece · Acpanta logo', colors: BW, sizes: SIZES, stock: 20 },
     { id: 'boxy-hoodie', name: 'Boxy Hoodie', cat: 'Hoodies', price: 29.99, shape: 'boxy', spec: '400 GSM cotton · Boxy cut · Back print or plain', variantLabel: 'Design',
