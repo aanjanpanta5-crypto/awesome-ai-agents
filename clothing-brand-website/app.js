@@ -307,7 +307,7 @@
       return '<article class="review-card"><div class="review-top">' + st(r.rating) + '<span class="sr-only">' + r.rating + ' out of 5 stars</span>' + (r.verified ? '<span class="verified mono">✓ Verified buyer</span>' : '') + '</div>' +
         '<p class="review-text">' + esc(r.text) + '</p><p class="review-meta mono">' + esc(r.name || 'Customer') + (when ? ' · ' + when : '') + '</p>' +
         (r.height || r.size ? '<p class="review-fit mono">' + (r.height ? 'Height ' + esc(r.height) : '') + (r.height && r.size ? ' · ' : '') + (r.size ? 'Wears size ' + esc(r.size) : '') + '</p>' : '') + '</article>';
-    }).join('') : '<div class="review-empty"><p><b>No reviews of the ' + esc(p.name) + ' yet.</b> Bought one? Be the first to tell people what you think.</p></div>';
+    }).join('') : '<div class="review-empty"><p><b>No reviews of the ' + esc(p.name) + ' yet.</b> Be the first to tell people what you think.</p></div>';
     var sec = document.createElement('section'); sec.id = 'pdp-reviews'; sec.className = 'reviews pdp-reviews';
     sec.innerHTML = '<div class="wrap"><div class="section-head"><div><h2>Reviews</h2></div>' +
       (list.length ? '<div class="review-summary">' + st(avg) + '<span class="review-avg">' + avg.toFixed(1) + ' out of 5</span><span class="review-count">' + list.length + (list.length === 1 ? ' review' : ' reviews') + '</span></div>' : '') +
@@ -815,7 +815,7 @@
       $('review-summary').innerHTML = '';
       $('review-list').innerHTML =
         '<div class="review-empty"><p><b>No reviews yet.</b> We’re new, and we’d rather show nothing than make something up.</p>' +
-        '<p>Bought something from us? Be the first to write one below.</p></div>';
+        '<p>Tried an Acpanta piece? Be the first to write one below.</p></div>';
     } else {
       var avg = REVIEWS.reduce(function (t, r) { return t + r.rating; }, 0) / REVIEWS.length;
       $('review-summary').innerHTML = stars(avg) + '<span class="review-avg">' + avg.toFixed(1) + ' out of 5</span>' +
