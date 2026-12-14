@@ -305,7 +305,7 @@
     var body = list.length ? list.slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); }).map(function (r) {
       var when = r.date ? new Date(r.date + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
       return '<article class="review-card"><div class="review-top">' + st(r.rating) + '<span class="sr-only">' + r.rating + ' out of 5 stars</span>' + (r.verified ? '<span class="verified mono">✓ Verified buyer</span>' : '') + '</div>' +
-        '<p class="review-text">' + esc(r.text) + '</p><p class="review-meta mono">' + esc(r.name || 'Customer') + (when ? ' · ' + when : '') + '</p>' +
+        '<p class="review-text">' + esc(r.text) + '</p><p class="review-meta mono">' + esc(r.name || 'Customer') + (when ? ' · ' + when : '') + (r.how && !r.verified ? ' · ' + esc(r.how) : '') + '</p>' +
         (r.height || r.size ? '<p class="review-fit mono">' + (r.height ? 'Height ' + esc(r.height) : '') + (r.height && r.size ? ' · ' : '') + (r.size ? 'Wears size ' + esc(r.size) : '') + '</p>' : '') + '</article>';
     }).join('') : '<div class="review-empty"><p><b>No reviews of the ' + esc(p.name) + ' yet.</b> Be the first to tell people what you think.</p></div>';
     var sec = document.createElement('section'); sec.id = 'pdp-reviews'; sec.className = 'reviews pdp-reviews';
@@ -825,7 +825,7 @@
         return '<article class="review-card"><div class="review-top">' + stars(r.rating) + '<span class="sr-only">' + r.rating + ' out of 5 stars</span>' +
           (r.verified ? '<span class="verified mono">✓ Verified buyer</span>' : '') + '</div>' +
           '<p class="review-text">' + esc(r.text) + '</p>' +
-          '<p class="review-meta mono">' + esc(r.name || 'Customer') + (r.product ? ' · ' + esc(r.product) : '') + (when ? ' · ' + when : '') + '</p>' +
+          '<p class="review-meta mono">' + esc(r.name || 'Customer') + (r.product ? ' · ' + esc(r.product) : '') + (when ? ' · ' + when : '') + (r.how && !r.verified ? ' · ' + esc(r.how) : '') + '</p>' +
           (r.height || r.size ? '<p class="review-fit mono">' + (r.height ? 'Height ' + esc(r.height) : '') + (r.height && r.size ? ' · ' : '') + (r.size ? 'Wears size ' + esc(r.size) : '') + '</p>' : '') + '</article>';
       }).join('');
     }

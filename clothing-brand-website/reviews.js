@@ -14,6 +14,8 @@
    name:     first name and initial only (keeps customers' privacy)
    rating:   1 to 5
    date:     the date they sent it, YYYY-MM-DD
+   how:      what they told us in the form, word for word: 'I bought it', 'I was given it by Acpanta' or 'I tried it on or wore it'
+               (shown next to unverified reviews, so readers know how the person knows the piece)
    verified: true only after you've matched it to a real order (leave it out otherwise) */
 (function (root) {
   var REVIEWS = [
