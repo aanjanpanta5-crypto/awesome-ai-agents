@@ -2017,3 +2017,7 @@ html body .steps .n:not(#_):not(#_) { font-variant-numeric: lining-nums !importa
 
 /* View count under the spec line (real numbers only, from 10 views) */
 .views:not(#_) { margin: 2px 0 6px; font-size: .72rem; letter-spacing: .04em; opacity: .65; }
+
+/* Reviews block on product pages */
+.pdp-reviews:not(#_) { padding: 32px 0 8px; margin-top: 24px; }
+.pdp-reviews:not(#_) .section-head { margin-bottom: 16px; }

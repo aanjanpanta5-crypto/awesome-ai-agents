@@ -29,10 +29,11 @@ export default async (request, context) => {
     const site = 'https://acpanta.com';
     const link = `${site}/product.html?id=${encodeURIComponent(p.id)}`;
     const price = `£${Number(p.price) % 1 ? Number(p.price).toFixed(2) : p.price}`;
-    const title = p.name.includes('£') ? `${p.name} · Acpanta` : `${p.name} · ${price} · Acpanta`;
+    const base = p.seoTitle || p.name;
+    const title = base.includes('£') ? `${base} · Acpanta` : `${base} · ${price} · Acpanta`;
     const desc = p.digital
       ? `${p.name} from Acpanta. Emailed within 1 working day, valid for 12 months.`
-      : `${p.name} by Acpanta, London. ${p.spec}. ${price}, free delivery over £35 in Great Britain and 14-day returns.`;
+      : `${p.seoDesc || `${p.name} by Acpanta. ${p.spec}.`} ${price}. Free delivery over £35 in Great Britain and 14-day returns.`;
     const image = p.photo ? `${site}/${p.photo.replace('.jpg', '-large.jpg')}` : `${site}/og-image.jpg`;
 
     let html = await response.text();

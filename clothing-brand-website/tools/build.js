@@ -5,7 +5,7 @@ const path = require('path');
 const PRODUCTS = require('../products.js');
 
 const slim = PRODUCTS.map((p) => ({
-  id: p.id, name: p.name, cat: p.cat, price: p.price, spec: p.spec,
+  id: p.id, name: p.name, cat: p.cat, price: p.price, spec: p.spec, seoTitle: p.seoTitle || null, seoDesc: p.seoDesc || null,
   digital: !!p.digital, photo: (p.colors.find((c) => c[2]) || [])[2] || null,
 }));
 fs.writeFileSync(path.join(__dirname, '..', 'products.json'), JSON.stringify(slim));

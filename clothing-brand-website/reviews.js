@@ -1,8 +1,11 @@
 /* Acpanta customer reviews.
-   ONLY add reviews from real customers. Before marking one verified: true, find their
-   order in the Stripe Dashboard (Payments) and check the name and product match.
-   Never write reviews yourself or for someone else: UK law (DMCC Act 2024) bans fake
-   or unverified reviews presented as genuine.
+   Anyone can send a review through the form on the home page. Add only reviews that
+   were really sent by a person, word for word. Never write a review yourself or for
+   someone else, and never remove a bad review just because it is bad: UK law
+   (DMCC Act 2024) bans fake reviews and hiding negative ones. Remove only spam, abuse,
+   or anything unlawful.
+   Mark verified: true ONLY after finding their order in the Stripe Dashboard (Payments)
+   and checking the name and product match. No match: leave verified out (no tick).
 
    Example (copy, then fill in from a real customer):
    { name: 'Sam T.', product: 'Boxy Hoodie', rating: 5, date: '2026-12-01',
@@ -11,7 +14,9 @@
    name:     first name and initial only (keeps customers' privacy)
    rating:   1 to 5
    date:     the date they sent it, YYYY-MM-DD
-   verified: true only after you've matched it to a real order */
+   how:      what they told us in the form, word for word: 'I bought it', 'I was given it by Acpanta' or 'I tried it on or wore it'
+               (shown next to unverified reviews, so readers know how the person knows the piece)
+   verified: true only after you've matched it to a real order (leave it out otherwise) */
 (function (root) {
   var REVIEWS = [
   ];
