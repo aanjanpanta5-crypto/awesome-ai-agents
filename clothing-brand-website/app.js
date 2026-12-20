@@ -319,7 +319,7 @@
     var host = document.getElementById('pdp'); if (!host || document.getElementById('pdp-story')) return;
     var txt = String(p.story || PRODUCTS.STORY || '').trim(); if (!txt) return;
     var sec = document.createElement('section'); sec.id = 'pdp-story'; sec.className = 'pdp-story';
-    sec.innerHTML = '<div class="wrap"><h2>The story</h2>' + txt.split(/\n\s*\n/).map(function (t) { return '<p>' + esc(t.trim()) + '</p>'; }).join('') + '</div>';
+    sec.innerHTML = '<div class="wrap"><p class="mono story-label">The ' + esc(p.name) + ' story · a short story</p><h2>Take the chance, or lose it.</h2>' + txt.split(/\n\s*\n/).map(function (t) { return '<p>' + esc(t.trim()) + '</p>'; }).join('') + '</div>';
     host.insertAdjacentElement('afterend', sec);
   }
   // Real view counts (how many times a product page was opened). Shown only from 10 views, so a new piece never says "0 views".
