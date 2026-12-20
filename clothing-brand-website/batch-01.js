@@ -7,8 +7,7 @@
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
   var EPISODES = [
-    { title: 'The Logo', id: 'logo-tee', c: 0, photo: 'images/logo-tee-black.jpg', alt: 'Model wearing the black Acpanta Logo Tee, logo on the chest' },
-    { title: 'The Zip', id: 'zip-hoodie', c: 0, photo: 'images/zip-hoodie-black.jpg', alt: 'Model wearing the black Acpanta Zip Hoodie, front view' }
+    { title: 'The Logo', id: 'logo-tee', c: 1, photo: 'images/logo-tee-white-clean.jpg', alt: 'White Acpanta Logo Tee laid flat, logo on the chest' }
   ];
 
   list.innerHTML = EPISODES.map(function (e, i) {
