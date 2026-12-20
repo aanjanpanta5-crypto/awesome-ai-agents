@@ -38,12 +38,22 @@
   var SHARE_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>';
   var ZOOM_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg>';
 
-  // Product picture: the real photo when a variant has one, otherwise the drawing
-  function artFor(p, i) {
+  // Every photo of one colour: its main photo first, then any extra shoot photos for that colour
+  // from gallery in products.js (back, fabric close-up, print close-up, flat lay). Empty = use the drawing.
+  function viewsFor(p, i) {
     var c = p.colors[i] || p.colors[0];
-    if (c[2]) return '<picture><source srcset="' + c[2].replace(/\.jpg$/, '.webp') + '" type="image/webp"><img src="' + c[2] + '" alt="' + esc(c[3] || p.name + ', ' + c[0]) + '" loading="lazy" decoding="async"></picture>';
-    return art(p.shape, c[1], p.print);
+    var extra = ((p.gallery || {})[c[0]] || []).filter(function (v) { return v && /\.jpg$/.test(v[0]); });
+    return (c[2] ? [[c[2], c[3]]] : []).concat(extra);
   }
+  // One photo of a colour (v = which photo). first: the product page's main photo, which loads straight away.
+  function photoHTML(p, i, v, first) {
+    var c = p.colors[i] || p.colors[0], views = viewsFor(p, i), ph = views[v] || views[0];
+    if (!ph) return art(p.shape, c[1], p.print);
+    return '<picture><source srcset="' + ph[0].replace(/\.jpg$/, '.webp') + '" type="image/webp"><img src="' + ph[0] + '" alt="' + esc(ph[1] || p.name + ', ' + c[0]) + '"' +
+      (first ? ' fetchpriority="high" draggable="false"' : ' loading="lazy"') + ' decoding="async"></picture>';
+  }
+  // Product picture: the real photo when a variant has one, otherwise the drawing
+  function artFor(p, i) { return photoHTML(p, i, 0, false); }
   // Sold out: stock 0 for the whole product, or a size listed in soldOut (e.g. soldOut: ['L'])
   function isSoldOut(p) { return typeof p.stock === 'number' && p.stock <= 0; }
   function sizeLeft(p, s) { return p.sizeStock && typeof p.sizeStock[s] === 'number' ? p.sizeStock[s] : null; }
@@ -130,6 +140,19 @@
       try { history.replaceState(null, '', active === 'All' ? location.pathname : '#' + slug(active)); } catch (err) {}
     });
     window.addEventListener('hashchange', function () { active = fromHash(); syncFilters(); renderGrid(); });
+  }
+  // Size filter (shop page): only pieces that come in that size and still have it in stock
+  // (sizes, sizeStock, soldOut and stock in products.js), and that size is picked on each card.
+  var sizeSel = $('size-filter'), sizeActive = '';
+  var SIZE_ORDER = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+  function inSize(p) { return !sizeActive || (!p.digital && p.sizes.indexOf(sizeActive) !== -1 && !sizeSoldOut(p, sizeActive)); }
+  if (sizeSel) {
+    var allSizes = [];
+    PRODUCTS.forEach(function (p) { if (!p.digital) p.sizes.forEach(function (s) { if (allSizes.indexOf(s) === -1) allSizes.push(s); }); });
+    allSizes.sort(function (a, b) { return SIZE_ORDER.indexOf(a) - SIZE_ORDER.indexOf(b); });
+    sizeSel.innerHTML = '<option value="">Any</option>' + allSizes.map(function (s) { return '<option value="' + s + '">' + s + '</option>'; }).join('');
+    sizeSel.parentNode.hidden = allSizes.length < 2;
+    sizeSel.addEventListener('change', function () { sizeActive = this.value; renderGrid(); });
   }
 
   // Measurements for each size (also used by the size guide page).
@@ -267,7 +290,7 @@
   function card(p) {
     var c = p.colors[p.sel];
     return '<article class="card" data-id="' + p.id + '">' +
-      '<div class="art' + (c[2] ? ' has-photo' : '') + '"><a class="art-link" href="' + productLink(p) + '" aria-label="View ' + esc(p.name) + '"></a>' + badgeHTML(p) + artFor(p, p.sel) +
+      '<div class="art' + (viewsFor(p, p.sel).length ? ' has-photo' : '') + '"><a class="art-link" href="' + productLink(p) + '" aria-label="View ' + esc(p.name) + '"></a>' + badgeHTML(p) + artFor(p, p.sel) +
       saveBtn(p, 'save-btn-icon') + '</div>' +
       '<div class="card-top"><h3><a href="' + productLink(p) + '">' + p.name + '</a></h3><span class="price">' + money(p.price) + '</span></div>' +
       '<p class="spec mono">' + p.spec + '</p>' +
@@ -286,14 +309,32 @@
       'Unisex fit. Take your usual size, or use Find my size below.') + '</div>' +
       '<div class="acp-care-pills">' + pills.map(function (t) { return '<span class="acp-pill">' + esc(t) + '</span>'; }).join('') + '</div></div>';
   }
+  // Product page pictures: the chosen photo of the chosen colour, and a row of small photos to switch between
+  // (only when that colour has more than one photo). Swipe the big photo on a phone to see the next one.
+  function pdpMediaHTML(p) {
+    var views = viewsFor(p, p.sel), n = views.length, v = Math.min(p.view || 0, Math.max(n - 1, 0));
+    return '<div class="art' + (n ? ' has-photo' : '') + (n > 1 ? ' has-views' : '') + '" data-zoom>' + badgeHTML(p) + photoHTML(p, p.sel, v, true) +
+      (n > 1 ? '<span class="view-count mono" aria-hidden="true">' + (v + 1) + ' / ' + n + '</span>' : '') +
+      '<button type="button" class="zoom-btn" data-zoom aria-label="Zoom in on ' + esc(p.name) + '">' + ZOOM_ICON + '</button></div>' +
+      (n > 1 ? '<div class="pdp-thumbs" role="group" aria-label="Photos of the ' + esc(p.colors[p.sel][0]) + ' ' + esc(p.name) + '">' + views.map(function (ph, k) {
+        return '<button type="button" class="pdp-thumb" data-view="' + k + '" aria-pressed="' + (k === v) + '" aria-label="Photo ' + (k + 1) + ' of ' + n + (ph[1] ? ': ' + esc(ph[1]) : '') + '"' +
+          ' style="background-image:url(' + ph[0].replace(/\.jpg$/, '-thumb.jpg') + ')"></button>';
+      }).join('') + '</div>' : '');
+  }
+  function showView(p, el, v, focus) {
+    var n = viewsFor(p, p.sel).length, media = el.querySelector('.pdp-media');
+    if (n < 2 || !media) return;
+    p.view = (v + n) % n;
+    media.innerHTML = pdpMediaHTML(p);
+    if (focus) { var b = media.querySelector('[data-view="' + p.view + '"]'); if (b) b.focus(); }
+  }
   // Product page: big picture, all details, size picker and Add to bag
   function pdpHTML(p) {
     var c = p.colors[p.sel];
     var details = p.digital ? ['A code for ' + money(p.price) + ' to spend at acpanta.com', 'Emailed to you within 1 working day of your order', 'Valid for 12 months from purchase', 'Enter the code in the discount box at checkout', 'Spend less than its value? Message us and we\'ll send a new code for the balance', 'Can\'t be exchanged for cash. Unused cards can be cancelled within 14 days for a full refund']
       : (p.details || p.spec.split(' · ').concat(['Unisex fit'])).concat(p.fabric ? ['Fabric: ' + p.fabric] : []).concat(['Sizes ' + p.sizes.join(', ')]);
     return '<article class="card pdp" data-id="' + p.id + '">' +
-      '<div class="pdp-media"><div class="art' + (c[2] ? ' has-photo' : '') + '" data-zoom>' + badgeHTML(p) + artFor(p, p.sel) +
-      '<button type="button" class="zoom-btn" data-zoom aria-label="Zoom in on ' + esc(p.name) + '">' + ZOOM_ICON + '</button></div></div>' +
+      '<div class="pdp-media">' + pdpMediaHTML(p) + '</div>' +
       '<div class="pdp-info">' +
       '<nav class="crumbs mono" aria-label="Breadcrumb"><a href="shop.html">Shop</a> / <a href="shop.html#' + slug(p.cat) + '">' + esc(p.cat) + '</a></nav>' +
       (p.digital ? '<p class="batch-label mono">Digital gift card</p>' : p.drop ? '<p class="batch-label mono">' + esc(p.drop) + '</p>' : '<p class="batch-label mono">Batch 01 · one of 185 pieces</p>') +
@@ -390,23 +431,33 @@
       ? PRODUCTS.filter(function (p) { return p.id !== PID && !p.digital; }).sort(function (a, b) { var cur = byId[PID]; return cur ? (b.cat === cur.cat) - (a.cat === cur.cat) : 0; }).slice(0, 3)
       : grid.dataset.featured
       ? grid.dataset.featured.split(',').map(function (id) { return byId[id]; }).filter(Boolean)
-      : sortList(PRODUCTS.filter(function (p) { return (active === 'All' || p.cat === active) && (!query || matches(p, query)); }));
+      : sortList(PRODUCTS.filter(function (p) { return (active === 'All' || p.cat === active) && (!query || matches(p, query)) && inSize(p); }));
     if (grid.hasAttribute('data-saved') && !list.length) { grid.innerHTML = '<div class="no-results"><p><b>Nothing saved yet.</b></p><p>Tap the ♡ on any piece to save it here for later.</p><p><a class="btn btn-accent" href="shop.html">Browse the shop</a></p></div>'; return; }
+    var where = (active !== 'All' ? ' in ' + active : '') + (sizeActive ? ' in size ' + sizeActive : '');
     grid.innerHTML = list.length ? list.map(card).join('') :
-      '<div class="no-results"><p><b>No items match “' + esc(query) + '”' + (active !== 'All' ? ' in ' + esc(active) : '') + '.</b></p>' +
-      '<p>Try “tee”, “black” or “jacket”, or <button class="link-btn" data-clear-search>show everything</button>.</p></div>';
+      '<div class="no-results"><p><b>' + (query ? 'No items match “' + esc(query) + '”' + esc(where) : 'Nothing' + esc(where) + ' right now') + '.</b></p>' +
+      '<p>' + (query ? 'Try “tee”, “black” or “jacket”, or ' : 'Try another size, or ') + '<button class="link-btn" data-clear-search>show everything</button>.</p></div>';
+    // Size filter on: that size is already picked on every card, ready for Add to bag
+    if (sizeActive) [].forEach.call(grid.querySelectorAll('.card'), function (el) {
+      var sel = el.querySelector('select'), o = sel && sel.querySelector('option[value="' + sizeActive + '"]');
+      if (o && !o.disabled) { sel.value = sizeActive; refreshSize(el); }
+      // ...and it stays picked on the product page
+      [].forEach.call(el.querySelectorAll('a[href^="product.html?id="]'), function (a) { a.href = a.getAttribute('href') + '&size=' + encodeURIComponent(sizeActive); });
+    });
     applyViews();
     var note = $('result-note');
-    if (note) note.textContent = query ? list.length + (list.length === 1 ? ' item' : ' items') + ' for “' + query + '”' + (active !== 'All' ? ' in ' + active : '') : '';
+    if (note) note.textContent = query || sizeActive ? list.length + (list.length === 1 ? ' item' : ' items') + (query ? ' for “' + query + '”' : '') + where : '';
   }
   function onCardClick(e) {
-    if (e.target.closest('[data-clear-search]')) { setQuery(''); active = 'All'; if (filters) syncFilters(); renderGrid(); if ($('q')) $('q').focus(); return; }
+    if (e.target.closest('[data-clear-search]')) { sizeActive = ''; if (sizeSel) sizeSel.value = ''; setQuery(''); active = 'All'; if (filters) syncFilters(); renderGrid(); if ($('q')) $('q').focus(); return; }
     var el = e.target.closest('.card'); if (!el) return;
     var p = byId[el.dataset.id];
     if (e.target.closest('[data-save]')) { toggleSaved(p, el); return; }
     if (e.target.closest('[data-share]')) { shareProduct(p, el); return; }
     if (e.target.closest('[data-copy-link]')) { copyLink(p); return; }
-    if (e.target.closest('[data-zoom]')) { openZoom(p, el); return; }
+    var vb = e.target.closest('[data-view]');
+    if (vb) { showView(p, el, +vb.dataset.view, true); return; }
+    if (e.target.closest('[data-zoom]')) { if (Date.now() - swipedAt > 400) openZoom(p, el); return; }
     var sb = e.target.closest('[data-size-btn]');
     if (sb) {
       var ss = el.querySelector('select');
@@ -416,7 +467,7 @@
     var sw = e.target.closest('[data-sw]');
     if (sw) {
       var size = el.querySelector('select').value;
-      p.sel = +sw.dataset.sw;
+      p.sel = +sw.dataset.sw; p.view = 0;
       el.outerHTML = cardHTML(p, el);
       var fresh = document.querySelector('.card[data-id="' + p.id + '"]');
       fresh.querySelector('select').value = size;
@@ -433,6 +484,21 @@
     }
   }
   if (grid) grid.addEventListener('click', onCardClick);
+  // Swipe the big product photo left or right to see the colour's other photos (a swipe is not a tap, so no zoom)
+  var swipedAt = 0, swipe = null;
+  function onSwipeStart(e) {
+    var a = e.target.closest('.pdp-media .art.has-views');
+    swipe = a && !e.target.closest('button') ? { x: e.clientX, y: e.clientY } : null;
+  }
+  function onSwipeEnd(e) {
+    var s = swipe; swipe = null; if (!s) return;
+    var dx = e.clientX - s.x, dy = e.clientY - s.y;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    var el = e.target.closest('.card'); if (!el) return;
+    var p = byId[el.dataset.id];
+    swipedAt = Date.now();
+    showView(p, el, (p.view || 0) + (dx < 0 ? 1 : -1), false);
+  }
   // Hologram shine and tilt on product pictures, following the mouse or finger
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (grid && !calm) {
@@ -471,6 +537,10 @@
       pdpEl.innerHTML = '<div class="pdp-missing"><h1>We can\'t find that piece</h1><p>It may have sold out or moved. Have a look at everything we have.</p><p><a class="btn btn-accent" href="shop.html">Shop all</a></p></div>';
     } else {
       pdpEl.innerHTML = pdpHTML(P0);
+      // ?size=XL (from the shop's size filter) picks that size, if it's in stock
+      var s0 = (new URLSearchParams(location.search).get('size') || '').replace(/[^A-Za-z]/g, '').toUpperCase(), sel0 = pdpEl.querySelector('select');
+      var o0 = s0 && sel0 && sel0.querySelector('option[value="' + s0 + '"]');
+      if (o0 && !o0.disabled) { sel0.value = s0; refreshSize(pdpEl.querySelector('.card')); }
       productReviews(P0);
       productStory(P0);
       // Keep the search title from products.js (the edge function puts it in <title> too)
@@ -483,7 +553,7 @@
           '@context': 'https://schema.org', '@type': 'Product', name: P0.name, sku: P0.id,
           brand: { '@type': 'Brand', name: 'Acpanta' },
           description: P0.name + ' by Acpanta. ' + P0.spec + '.',
-          image: c0[2] ? 'https://acpanta.com/' + c0[2] : 'https://acpanta.com/og-image.jpg',
+          image: viewsFor(P0, 0).length ? viewsFor(P0, 0).map(function (v) { return 'https://acpanta.com/' + v[0]; }) : 'https://acpanta.com/og-image.jpg',
           url: url0,
           material: P0.fabric || undefined,
           offers: { '@type': 'Offer', url: url0, priceCurrency: 'GBP', price: P0.price.toFixed(2),
@@ -512,6 +582,9 @@
       if (md) md.setAttribute('content', P0.name + ' by Acpanta. ' + P0.spec + '. ' + money(P0.price) + ', free delivery over £35 in Great Britain and 14-day returns.');
       pdpEl.addEventListener('click', onCardClick);
       pdpEl.addEventListener('change', onCardChange);
+      pdpEl.addEventListener('pointerdown', onSwipeStart);
+      pdpEl.addEventListener('pointerup', onSwipeEnd);
+      pdpEl.addEventListener('pointercancel', function () { swipe = null; });
     }
   }
 
@@ -583,36 +656,42 @@
     '<div class="zoom-bottom"><p class="zoom-hint mono" id="zoom-hint">Tap the picture to zoom in</p><div class="zoom-thumbs" id="zoom-thumbs"></div></div>';
   document.body.appendChild(zoomEl);
   var zStage = $('zoom-stage'), zMedia = $('zoom-media');
-  function zoomArt(p, i) {
-    var c = p.colors[i];
-    if (c[2]) return '<picture><source srcset="' + c[2].replace('.jpg', '-large.webp') + '" type="image/webp"><img src="' + c[2].replace('.jpg', '-large.jpg') + '" alt="' + esc(c[3] || p.name + ', ' + c[0]) + '" draggable="false"></picture>';
+  function zoomArt(p, i, v) {
+    var c = p.colors[i], ph = viewsFor(p, i)[v || 0];
+    if (ph) return '<picture><source srcset="' + ph[0].replace(/\.jpg$/, '-large.webp') + '" type="image/webp"><img src="' + ph[0].replace(/\.jpg$/, '-large.jpg') + '" alt="' + esc(ph[1] || p.name + ', ' + c[0]) + '" draggable="false"></picture>';
     return art(p.shape, c[1], p.print);
   }
+  // Arrows, swipes and arrow keys step through the colour's photos when it has several, otherwise through the colours
+  function zoomStep(d) { if (viewsFor(Z.p, Z.i).length > 1) showZoom(Z.i, Z.v + d); else showZoom(Z.i + d, 0); }
   function applyZoom() {
     zMedia.style.transformOrigin = Z.ox + '% ' + Z.oy + '%';
     zMedia.style.transform = Z.zoomed ? 'scale(' + ZSCALE + ')' : 'none';
     zStage.classList.toggle('is-zoomed', Z.zoomed);
     $('zoom-hint').textContent = Z.zoomed ? 'Drag to look around · tap to zoom out' : 'Tap the picture to zoom in';
   }
-  function showZoom(i) {
+  function showZoom(i, v) {
     var p = Z.p, n = p.colors.length;
     Z.i = (i + n) % n; Z.zoomed = false; Z.ox = 50; Z.oy = 50;
-    zMedia.innerHTML = zoomArt(p, Z.i);
+    var views = viewsFor(p, Z.i), nv = views.length, byView = nv > 1;
+    Z.v = nv ? ((v || 0) % nv + nv) % nv : 0;
+    zMedia.innerHTML = zoomArt(p, Z.i, Z.v);
     $('zoom-name').textContent = p.name + ' · ' + money(p.price);
-    $('zoom-variant').textContent = (p.variantLabel || 'Colour') + ': ' + p.colors[Z.i][0];
-    $('zoom-prev').hidden = $('zoom-next').hidden = n < 2;
-    $('zoom-prev').setAttribute('aria-label', 'Previous ' + (p.variantLabel || 'colour').toLowerCase());
-    $('zoom-next').setAttribute('aria-label', 'Next ' + (p.variantLabel || 'colour').toLowerCase());
-    $('zoom-thumbs').innerHTML = n < 2 ? '' : p.colors.map(function (c, k) {
+    $('zoom-variant').textContent = (p.variantLabel || 'Colour') + ': ' + p.colors[Z.i][0] + (byView ? ' · photo ' + (Z.v + 1) + ' of ' + nv : '');
+    $('zoom-prev').hidden = $('zoom-next').hidden = n < 2 && !byView;
+    $('zoom-prev').setAttribute('aria-label', 'Previous ' + (byView ? 'photo' : (p.variantLabel || 'colour').toLowerCase()));
+    $('zoom-next').setAttribute('aria-label', 'Next ' + (byView ? 'photo' : (p.variantLabel || 'colour').toLowerCase()));
+    $('zoom-thumbs').innerHTML = (byView ? '<span class="zoom-views">' + views.map(function (ph, k) {
+      return '<button type="button" class="sw sw-img" data-zv="' + k + '" style="background:#2a2a2a url(' + ph[0].replace(/\.jpg$/, '-thumb.jpg') + ') center 40%/cover" aria-label="Photo ' + (k + 1) + ' of ' + nv + '" aria-pressed="' + (k === Z.v) + '"></button>';
+    }).join('') + '</span>' : '') + (n < 2 ? '' : p.colors.map(function (c, k) {
       var look = c[2] ? 'background:' + c[1] + ' url(' + c[2].replace('.jpg', '-thumb.jpg') + ') center 40%/cover' : 'background:' + c[1];
       return '<button type="button" class="sw' + (c[2] ? ' sw-img' : '') + '" data-zi="' + k + '" style="' + look + '" aria-label="' + esc(c[0]) + '" aria-pressed="' + (k === Z.i) + '"></button>';
-    }).join('');
+    }).join(''));
     applyZoom();
   }
   function openZoom(p, card) {
     Z.p = p; Z.card = card;
     zoomEl.setAttribute('aria-label', p.name);
-    showZoom(p.sel);
+    showZoom(p.sel, card.classList.contains('pdp') ? p.view || 0 : 0);
     zoomEl.hidden = false;
     document.documentElement.classList.add('no-scroll');
     $('zoom-close').focus();
@@ -621,9 +700,10 @@
     zoomEl.hidden = true;
     document.documentElement.classList.remove('no-scroll');
     var p = Z.p, card = Z.card;
-    if (p && card && document.body.contains(card) && p.sel !== Z.i) {
+    var isPdp = card && card.classList.contains('pdp');
+    if (p && card && document.body.contains(card) && (p.sel !== Z.i || (isPdp && (p.view || 0) !== Z.v))) {
       var size = card.querySelector('select').value;
-      p.sel = Z.i; card.outerHTML = cardHTML(p, card);
+      p.sel = Z.i; p.view = isPdp ? Z.v : 0; card.outerHTML = cardHTML(p, card);
       card = document.querySelector('.card[data-id="' + p.id + '"]');
       card.querySelector('select').value = size;
       refreshSize(card);
@@ -631,9 +711,12 @@
     var back = card && card.querySelector('.zoom-btn'); if (back) back.focus();
   }
   $('zoom-close').addEventListener('click', closeZoom);
-  $('zoom-prev').addEventListener('click', function () { showZoom(Z.i - 1); });
-  $('zoom-next').addEventListener('click', function () { showZoom(Z.i + 1); });
-  $('zoom-thumbs').addEventListener('click', function (e) { var b = e.target.closest('[data-zi]'); if (b) showZoom(+b.dataset.zi); });
+  $('zoom-prev').addEventListener('click', function () { zoomStep(-1); });
+  $('zoom-next').addEventListener('click', function () { zoomStep(1); });
+  $('zoom-thumbs').addEventListener('click', function (e) {
+    var v = e.target.closest('[data-zv]'); if (v) { showZoom(Z.i, +v.dataset.zv); return; }
+    var b = e.target.closest('[data-zi]'); if (b) showZoom(+b.dataset.zi, 0);
+  });
   function pct(e) { var r = zStage.getBoundingClientRect(); return [Math.min(100, Math.max(0, (e.clientX - r.left) / r.width * 100)), Math.min(100, Math.max(0, (e.clientY - r.top) / r.height * 100))]; }
   zStage.addEventListener('pointerdown', function (e) {
     Z.start = { x: e.clientX, y: e.clientY, ox: Z.ox, oy: Z.oy }; Z.moved = false;
@@ -657,14 +740,14 @@
     var st = Z.start; Z.start = null; if (!st) return;
     var dx = e.clientX - st.x;
     if (!Z.moved) { var q = pct(e); Z.zoomed = !Z.zoomed; Z.ox = q[0]; Z.oy = q[1]; applyZoom(); }
-    else if (!Z.zoomed && Math.abs(dx) > 50 && Z.p.colors.length > 1) showZoom(Z.i + (dx < 0 ? 1 : -1));
+    else if (!Z.zoomed && Math.abs(dx) > 50 && (Z.p.colors.length > 1 || viewsFor(Z.p, Z.i).length > 1)) zoomStep(dx < 0 ? 1 : -1);
   });
   zStage.addEventListener('pointercancel', function () { Z.start = null; });
   document.addEventListener('keydown', function (e) {
     if (zoomEl.hidden) return;
     if (e.key === 'Escape') closeZoom();
-    else if (e.key === 'ArrowRight') showZoom(Z.i + 1);
-    else if (e.key === 'ArrowLeft') showZoom(Z.i - 1);
+    else if (e.key === 'ArrowRight') zoomStep(1);
+    else if (e.key === 'ArrowLeft') zoomStep(-1);
     else if (e.key === '+' || e.key === '=' || e.key === '-') { Z.zoomed = e.key !== '-'; applyZoom(); }
   });
 

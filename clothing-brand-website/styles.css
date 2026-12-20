@@ -79,7 +79,7 @@ section { padding-block: 72px; }
 .chip { background: transparent; border: 1px solid var(--line); color: var(--ink); padding: 7px 14px; border-radius: 30px; font-size: 0.9rem; }
 .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 28px 22px; }
-.card { display: grid; gap: 12px; min-width: 0; }
+.card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
 .card .art { aspect-ratio: 4/5; max-width: 100%; background: var(--surface); border: 1px solid var(--line); display: grid; place-items: center; position: relative; }
 .card .art svg { width: 72%; height: auto; transition: transform .35s ease; }
 .card:hover .art svg { transform: translateY(-4px) rotate(-1.5deg); }
@@ -2058,3 +2058,15 @@ html body .steps .n:not(#_):not(#_) { font-variant-numeric: lining-nums !importa
 
 /* Size guide: sizes we haven't measured yet */
 td.size-unmeasured { color: var(--muted); font-style: italic; }
+
+/* Product page photo gallery: small photos under the big one (only when a colour has several), swipe on phones */
+.pdp-media .art.has-views { touch-action: pan-y; }
+.view-count { position: absolute; top: 12px; right: 12px; z-index: 2; padding: 3px 9px; border-radius: 20px; background: rgba(11, 11, 11, .72); color: #fff; font-size: .68rem; letter-spacing: .06em; pointer-events: none; }
+.pdp-thumbs { display: flex; gap: 8px; margin-top: 10px; padding: 3px; overflow-x: auto; scrollbar-width: none; }
+.pdp-thumbs::-webkit-scrollbar { display: none; }
+.pdp-thumb { flex: none; width: 56px; aspect-ratio: 4 / 5; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: #2a2a2a center 40% / cover no-repeat; cursor: pointer; }
+.pdp-thumb[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 2px; }
+.zoom-views { display: inline-flex; gap: 10px; margin-right: 16px; }
+
+/* Shop: size filter sits next to Sort by */
+.sort-row { flex-wrap: wrap; gap: 10px 14px; }

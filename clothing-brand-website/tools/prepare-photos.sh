@@ -10,6 +10,10 @@
 #   tools/prepare-photos.sh ~/shoot/IMG_1234.jpg printed-tee-black
 # Then in products.js give that colour its photo and a plain description of what the photo shows:
 #   ['Black', '#1c1c1c', 'images/printed-tee-black.jpg', 'Model wearing the black Printed Tee, front view']
+# Extra photos of the same colour (back, fabric close-up, print close-up, flat lay) go in gallery:
+#   tools/prepare-photos.sh ~/shoot/IMG_1240.jpg printed-tee-black-back
+#   gallery: { Black: [['images/printed-tee-black-back.jpg', 'Back of the black Printed Tee on the model']] }
+# The product page then shows small photos under the big one, and shoppers can swipe between them.
 #
 # Photos are cached on visitors' phones for a week, so this never overwrites an existing name.
 # For a replacement photo, use a new name (e.g. printed-tee-black-2).
