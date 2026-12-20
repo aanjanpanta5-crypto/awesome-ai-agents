@@ -137,6 +137,7 @@
   // While false, no numbers are shown anywhere; customers are asked to message you instead.
   var MEASUREMENTS_READY = true;
   // Each row: [international size, chest flat, body length, sleeve], in cm, measured on real stock.
+  // S, M and L were measured by Anjan on his real stock (confirmed 20 Dec 2026). XL still to measure.
   // null = not measured yet: the size guide says "Not measured yet" and shoppers are sent to WhatsApp.
   // A row only shows when a product in that group really comes in that size (sizes in products.js).
   var SIZE_TABLES = {
