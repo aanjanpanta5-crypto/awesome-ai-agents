@@ -277,7 +277,7 @@
   function pdpHTML(p) {
     var c = p.colors[p.sel];
     var details = p.digital ? ['A code for ' + money(p.price) + ' to spend at acpanta.com', 'Emailed to you within 1 working day of your order', 'Valid for 12 months from purchase', 'Enter the code in the discount box at checkout', 'Spend less than its value? Message us and we\'ll send a new code for the balance', 'Can\'t be exchanged for cash. Unused cards can be cancelled within 14 days for a full refund']
-      : (p.details || p.spec.split(' · ').concat(['Unisex fit'])).concat(['Sizes ' + p.sizes.join(', ')]);
+      : (p.details || p.spec.split(' · ').concat(['Unisex fit'])).concat(p.fabric ? ['Fabric: ' + p.fabric] : []).concat(['Sizes ' + p.sizes.join(', ')]);
     return '<article class="card pdp" data-id="' + p.id + '">' +
       '<div class="pdp-media"><div class="art' + (c[2] ? ' has-photo' : '') + '" data-zoom>' + badgeHTML(p) + artFor(p, p.sel) +
       '<button type="button" class="zoom-btn" data-zoom aria-label="Zoom in on ' + esc(p.name) + '">' + ZOOM_ICON + '</button></div></div>' +
@@ -286,7 +286,7 @@
       (p.digital ? '<p class="batch-label mono">Digital gift card</p>' : p.drop ? '<p class="batch-label mono">' + esc(p.drop) + '</p>' : '<p class="batch-label mono">Batch 01 · one of 185 pieces</p>') +
       '<h1>' + esc(p.name) + '</h1>' +
       '<p class="pdp-price"><span class="price">' + money(p.price) + '</span></p>' +
-      '<p class="spec mono">' + p.spec + '</p>' + (p.model ? '<p class="pdp-model mono">' + esc(p.model) + '</p>' : '') + fitBoxHTML(p) + buyHTML(p) + saveBtn(p, 'save-btn') +
+      '<p class="spec mono">' + p.spec + '</p>' + (p.fabric ? '<p class="pdp-fabric mono">Fabric: ' + esc(p.fabric) + '</p>' : '') + (p.model ? '<p class="pdp-model mono">' + esc(p.model) + '</p>' : '') + fitBoxHTML(p) + buyHTML(p) + saveBtn(p, 'save-btn') +
       (p.digital ? '' : '<details class="size-finder"><summary>' + ICON.ruler + 'Find my size</summary><div class="sf-body"><label>Your chest, measured around the fullest part<span class="sf-row"><input type="number" inputmode="decimal" min="20" max="160" step="0.5" data-sf-chest placeholder="e.g. 100"><select data-sf-unit aria-label="Unit"><option value="cm">cm</option><option value="in">in</option></select></span></label><p class="sf-out" data-sf-out aria-live="polite">Enter your chest to see your size.</p></div></details>') +
       '<div class="share-box"><p class="mono share-title">Share with a friend</p>' +
       '<div class="share-links">' + (p.digital ? '' : '<button type="button" class="share-link" data-story>' + ICON.image + ' Story image</button>') + (navigator.share ? '<button type="button" class="share-link share-native" data-share>' + SHARE_ICON + ' Share</button>' : '') + shareLinksHTML(p) + '</div></div>' +
@@ -459,6 +459,7 @@
           description: P0.name + ' by Acpanta. ' + P0.spec + '.',
           image: c0[2] ? 'https://acpanta.com/' + c0[2] : 'https://acpanta.com/og-image.jpg',
           url: url0,
+          material: P0.fabric || undefined,
           offers: { '@type': 'Offer', url: url0, priceCurrency: 'GBP', price: P0.price.toFixed(2),
             availability: isSoldOut(P0) ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
             itemCondition: 'https://schema.org/NewCondition',

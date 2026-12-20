@@ -1215,7 +1215,7 @@ footer.site .soon { font: 500 .58rem/1 var(--mono); letter-spacing: .06em; text-
 .pay-methods { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
 .pay-methods b { font-weight: 500; border: 1px solid var(--line); border-radius: 4px; padding: 2px 6px; background: #fffdf9; color: var(--ink); }
 .pdp-why { margin: 10px 0 0; padding: 12px 14px; border-left: 3px solid #8a5cff; background: rgba(255,255,255,.55); line-height: 1.6; font-size: .95rem; }
-.pdp-model { margin: 0; color: var(--muted); font-size: .74rem; }
+.pdp-model, .pdp-fabric { margin: 0; color: var(--muted); font-size: .74rem; }
 .review-fit { margin: 0; color: var(--muted); font-size: .68rem; }
 .fit-advice { margin: 0 0 22px; padding: 16px 18px 16px 34px; display: grid; gap: 8px; line-height: 1.6; background: rgba(255,255,255,.5); border: 1px solid var(--line); border-radius: 10px; }
 .fit-advice a { color: var(--accent); }
