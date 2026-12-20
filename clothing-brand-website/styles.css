@@ -2027,3 +2027,17 @@ html body .steps .n:not(#_):not(#_) { font-variant-numeric: lining-nums !importa
 .pdp-story:not(#_) h2 { margin: 0 0 14px; }
 .pdp-story:not(#_) p { max-width: 62ch; line-height: 1.7; margin: 0 0 14px; }
 .pdp-story:not(#_) .story-label { margin: 0 0 6px; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; opacity: .65; }
+
+/* Tappable size buttons on product pages (the dropdown stays hidden and holds the chosen size) */
+.size-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 10px; }
+.size-btn { min-width: 52px; min-height: 44px; padding: 6px 12px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 2px; font: inherit; font-weight: 600; cursor: pointer; }
+.size-btn small { font-size: 11px; font-weight: 400; color: var(--accent); }
+.size-btn:hover:not([disabled]) { border-color: var(--ink); }
+.size-btn[aria-pressed="true"] { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+.size-btn[aria-pressed="true"] small { color: #ffffff; }
+.size-btn[disabled] { opacity: .45; text-decoration: line-through; cursor: not-allowed; }
+.size-btn[disabled] small { text-decoration: none; color: var(--ink); }
+.size-btns.need-size { outline: 2px solid #9a0223; outline-offset: 3px; }
+.pdp .size-btns ~ .buy select { display: none; }
+.card:not(.pdp) .size-btns { display: none !important; }

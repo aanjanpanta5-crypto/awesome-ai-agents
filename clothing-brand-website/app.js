@@ -160,6 +160,8 @@
   function refreshSize(el) {
     var info = el.querySelector('[data-size-info]'), sel = el.querySelector('select');
     if (!info || !sel) return;
+    [].forEach.call(el.querySelectorAll('[data-size-btn]'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.sizeBtn === sel.value)); });
+    var grp = el.querySelector('.size-btns'); if (grp && sel.value) grp.classList.remove('need-size');
     var t = sel.value ? sizeText(byId[el.dataset.id], sel.value) : '';
     var left = sel.value ? sizeLeft(byId[el.dataset.id], sel.value) : null;
     // Low stock: only from real per-size counts (sizeStock in products.js), never made up
@@ -213,6 +215,12 @@
       (p.digital ? '<p class="size-info mono">Emailed to you within 1 working day. Valid for 12 months.</p>' :
       '<p class="size-info mono" data-size-info aria-live="polite">' + (MEASUREMENTS_READY ? 'Pick a size to see its measurements' :
         'Need exact measurements? <a href="https://wa.me/447448795690" target="_blank" rel="noopener">Message us on WhatsApp</a>') + '</p>') +
+      (p.digital ? '' : '<div class="size-btns" role="group" aria-label="Size">' + p.sizes.map(function (s) {
+        var left = sizeLeft(p, s), out = sizeSoldOut(p, s);
+        return '<button type="button" class="size-btn" data-size-btn="' + s + '" aria-pressed="' + (p.sizes.length === 1 && !out) + '"' + (out ? ' disabled' : '') +
+          ' aria-label="Size ' + s + (out ? ', sold out' : left !== null && left <= 5 ? ', ' + left + ' left' : '') + '">' + s +
+          (out ? '<small>Sold out</small>' : left !== null && left <= 5 ? '<small>' + left + ' left</small>' : '') + '</button>';
+      }).join('') + '</div>') +
       '<div class="buy' + (p.digital ? ' buy-digital' : '') + '"><label class="mono" for="size-' + p.id + '" hidden>Size</label><select id="size-' + p.id + '"' + (p.digital ? ' hidden' : '') + '>' +
       (p.sizes.length > 1 ? '<option value="">Select size</option>' : '') +
       p.sizes.map(function (s) { var left = sizeLeft(p, s); return sizeSoldOut(p, s) ? '<option value="' + s + '" disabled>' + s + ' (sold out)</option>' : '<option value="' + s + '">' + s + (left !== null && left <= 5 ? ' (' + left + ' left)' : '') + '</option>'; }).join('') + '</select>' +
@@ -373,6 +381,12 @@
     if (e.target.closest('[data-share]')) { shareProduct(p, el); return; }
     if (e.target.closest('[data-copy-link]')) { copyLink(p); return; }
     if (e.target.closest('[data-zoom]')) { openZoom(p, el); return; }
+    var sb = e.target.closest('[data-size-btn]');
+    if (sb) {
+      var ss = el.querySelector('select');
+      ss.value = sb.dataset.sizeBtn; ss.dispatchEvent(new Event('change', { bubbles: true }));
+      return;
+    }
     var sw = e.target.closest('[data-sw]');
     if (sw) {
       var size = el.querySelector('select').value;
@@ -386,6 +400,8 @@
     }
     if (e.target.closest('[data-add]')) {
       var sel = el.querySelector('select');
+      var grp0 = el.querySelector('.size-btns');
+      if (!sel.value && grp0) { grp0.classList.add('need-size'); var fb = grp0.querySelector('button:not([disabled])'); if (fb) fb.focus(); toast('Pick a size first'); return; }
       if (!sel.value) { sel.classList.add('need-size'); sel.addEventListener('change', function () { sel.classList.remove('need-size'); }, { once: true }); sel.focus(); toast('Pick a size first'); return; }
       addToBag(p, p.sel, sel.value);
     }
@@ -1141,7 +1157,12 @@
     stick.addEventListener('click', function (e) {
       if (!e.target.closest('[data-sticky-add]')) return;
       var card0 = pdpEl.querySelector('.pdp'), sel = card0.querySelector('select');
-      if (sel && !sel.value && !P1.digital) { card0.querySelector('.buy').scrollIntoView({ behavior: 'smooth', block: 'center' }); sel.focus(); toast('Pick a size first'); return; }
+      if (sel && !sel.value && !P1.digital) {
+        var grp1 = card0.querySelector('.size-btns'), fb1 = grp1 && grp1.querySelector('button:not([disabled])');
+        (grp1 || card0.querySelector('.buy')).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (grp1) grp1.classList.add('need-size');
+        (fb1 || sel).focus(); toast('Pick a size first'); return;
+      }
       card0.querySelector('[data-add]').click();
     });
     if ('IntersectionObserver' in window) {
