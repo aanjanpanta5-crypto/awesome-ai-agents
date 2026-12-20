@@ -2021,3 +2021,8 @@ html body .steps .n:not(#_):not(#_) { font-variant-numeric: lining-nums !importa
 /* Reviews block on product pages */
 .pdp-reviews:not(#_) { padding: 32px 0 8px; margin-top: 24px; }
 .pdp-reviews:not(#_) .section-head { margin-bottom: 16px; }
+
+/* The story under the clothes on product pages */
+.pdp-story:not(#_) { padding: 36px 0 12px; margin-top: 24px; border-top: 1px solid var(--line); }
+.pdp-story:not(#_) h2 { margin: 0 0 14px; }
+.pdp-story:not(#_) p { max-width: 62ch; line-height: 1.7; margin: 0 0 14px; }

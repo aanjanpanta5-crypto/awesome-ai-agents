@@ -26,6 +26,9 @@
   ];
   // UK delivery: £3.99, free when the clothing in the order comes to £35 or more (before discount codes)
   PRODUCTS.DELIVERY = { fee: 3.99, freeOver: 35 };
+  // THE STORY shown under every product page. Write it between the backticks (a blank line starts a new paragraph).
+  // Leave it empty and the section stays hidden. To give one piece its own story, add  story: `...`  to that piece.
+  PRODUCTS.STORY = ``;
   if (typeof module !== 'undefined' && module.exports) module.exports = PRODUCTS;
   else root.ACPANTA_PRODUCTS = PRODUCTS;
 })(this);

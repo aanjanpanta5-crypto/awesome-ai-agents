@@ -314,6 +314,14 @@
       '</div><div class="review-list">' + body + '</div><p><a class="btn btn-outline" href="' + link + '">Write a review</a></p></div>';
     host.insertAdjacentElement('afterend', sec);
   }
+  // The brand/product story under the clothes. Text lives in products.js (PRODUCTS.STORY, or story on one piece); hidden while empty.
+  function productStory(p) {
+    var host = document.getElementById('pdp'); if (!host || document.getElementById('pdp-story')) return;
+    var txt = String(p.story || PRODUCTS.STORY || '').trim(); if (!txt) return;
+    var sec = document.createElement('section'); sec.id = 'pdp-story'; sec.className = 'pdp-story';
+    sec.innerHTML = '<div class="wrap"><h2>The story</h2>' + txt.split(/\n\s*\n/).map(function (t) { return '<p>' + esc(t.trim()) + '</p>'; }).join('') + '</div>';
+    host.insertAdjacentElement('afterend', sec);
+  }
   // Real view counts (how many times a product page was opened). Shown only from 10 views, so a new piece never says "0 views".
   var VIEWS = {}, VIEW_MIN = 10;
   function applyViews() {
@@ -422,6 +430,7 @@
     } else {
       pdpEl.innerHTML = pdpHTML(P0);
       productReviews(P0);
+      productStory(P0);
       document.title = P0.name + ' · Acpanta';
       // Product data for Google (price, stock, brand)
       try {
