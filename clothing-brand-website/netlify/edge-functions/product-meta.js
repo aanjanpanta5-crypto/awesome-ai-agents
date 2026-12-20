@@ -60,4 +60,5 @@ export default async (request, context) => {
   }
 };
 
-export const config = { path: '/product.html' };
+// Netlify also serves product.html at /product (shop links are published as /product?id=...)
+export const config = { path: ['/product.html', '/product'] };

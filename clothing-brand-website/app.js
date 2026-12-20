@@ -1357,21 +1357,7 @@
   document.getElementById('track-ask').addEventListener('submit', function (e) { e.preventDefault(); wa.click(); });
 })();
 
-// Business details for Google on the home page (name, logo, social profiles, search box)
-(function () {
-  if (document.body.getAttribute('data-page') !== 'home') return;
-  try {
-    var ld = document.createElement('script'); ld.type = 'application/ld+json';
-    ld.textContent = JSON.stringify([
-      { '@context': 'https://schema.org', '@type': 'Organization', name: 'Acpanta', url: 'https://acpanta.com/',
-        logo: 'https://acpanta.com/logo.png', sameAs: ['https://www.instagram.com/acpanta9'],
-        address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' } },
-      { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Acpanta', url: 'https://acpanta.com/',
-        potentialAction: { '@type': 'SearchAction', target: 'https://acpanta.com/shop.html?q={search_term_string}', 'query-input': 'required name=search_term_string' } }
-    ]);
-    document.head.appendChild(ld);
-  } catch (err) {}
-})();
+// Business details for Google (Organization and WebSite) are in the <head> of index.html and shop.html.
 
 // Customer reviews live on the brand home page (index.html), but acpanta.com/ shows the shop.
 // Netlify publishes links to index.html#reviews as /#reviews, so any page without the reviews
