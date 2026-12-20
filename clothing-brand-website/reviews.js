@@ -16,7 +16,16 @@
    date:     the date they sent it, YYYY-MM-DD
    how:      what they told us in the form, word for word: 'I bought it', 'I was given it by Acpanta' or 'I tried it on or wore it'
                (shown next to unverified reviews, so readers know how the person knows the piece)
-   verified: true only after you've matched it to a real order (leave it out otherwise) */
+   verified: true only after you've matched it to a real order (leave it out otherwise)
+   gifted:   true when Acpanta gave the piece for free (also shown automatically when how is
+               'I was given it by Acpanta'). Shows a "Gifted by Acpanta" label, as UK law expects.
+   reply:    optional reply from Anjan, shown under the review. Only add it once Anjan has approved
+               the exact words. replyDate: 'YYYY-MM-DD' (optional). replyBy: defaults to 'Anjan, founder'.
+
+   Example of a gifted review with a reply (copy, then fill in with the customer's exact words):
+   { name: 'First name I.', product: 'Product name', rating: 5, date: 'YYYY-MM-DD', size: 'M', height: 'their height',
+     text: 'What the customer actually wrote.', gifted: true,
+     reply: 'Anjan\'s approved reply, word for word.', replyDate: 'YYYY-MM-DD' } */
 (function (root) {
   var REVIEWS = [
   ];

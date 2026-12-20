@@ -136,13 +136,20 @@
   // MEASUREMENTS_READY: keep false until SIZE_TABLES holds the REAL measurements of your stock.
   // While false, no numbers are shown anywhere; customers are asked to message you instead.
   var MEASUREMENTS_READY = true;
+  // Each row: [international size, chest flat, body length, sleeve], in cm, measured on real stock.
+  // null = not measured yet: the size guide says "Not measured yet" and shoppers are sent to WhatsApp.
+  // A row only shows when a product in that group really comes in that size (sizes in products.js).
   var SIZE_TABLES = {
-    'size-body-tee': [['S', 53, 71, 22], ['M', 56, 73, 23], ['L', 59, 75, 24]],
-    'size-body-hood': [['S', 58, 70, 60], ['M', 61, 72, 61], ['L', 64, 74, 62]]
+    'size-body-tee': [['S', 53, 71, 22], ['M', 56, 73, 23], ['L', 59, 75, 24], ['XL', null, null, null]],
+    'size-body-hood': [['S', 58, 70, 60], ['M', 61, 72, 61], ['L', 64, 74, 62], ['XL', null, null, null]]
   };
+  function measured(row) { return row.slice(1).every(function (v) { return typeof v === 'number'; }); }
+  function sizeOffered(tableId, size) {
+    return PRODUCTS.some(function (p) { return !p.digital && (tableId === 'size-body-tee') === (p.cat === 'T-shirts') && (p.sizes || []).indexOf(size) !== -1; });
+  }
   // Rough body chest each size suits, worked out from the garment's flat chest width.
   // Tees sit closer; hoodies and sweatshirts are cut roomier.
-  // Body chest each size fits (cm), from Acpanta's own size guide
+  // Body chest each size fits (cm), from Acpanta's own size guide. Add XL only once it's measured.
   var FIT_CHEST = { S: [91, 96], M: [99, 104], L: [107, 112] };
   function fitRange(tableId, row) { return FIT_CHEST[row[0]]; }
 
@@ -150,7 +157,7 @@
   function sizeText(p, size) {
     if (!MEASUREMENTS_READY) return '';
     var id = p.cat === 'T-shirts' ? 'size-body-tee' : 'size-body-hood', rows = SIZE_TABLES[id] || [];
-    for (var i = 0; i < rows.length; i++) if (rows[i][0] === size) {
+    for (var i = 0; i < rows.length; i++) if (rows[i][0] === size && measured(rows[i]) && fitRange(id, rows[i])) {
       var fit = fitRange(id, rows[i]);
       return '<b>Size ' + size + '</b> · chest ' + rows[i][1] + ' cm · length ' + rows[i][2] + ' cm · sleeve ' + rows[i][3] + ' cm' +
         '<br>Best for a body chest of about ' + fit[0] + '–' + fit[1] + ' cm';
@@ -303,6 +310,22 @@
       '<div class="pdp-care"><h2 class="pdp-h">Care</h2><p class="care-icons" aria-label="Care: wash at 30 degrees inside out, do not tumble dry, do not iron the print"><span aria-hidden="true"><b class="ci">30°</b> Wash inside out</span><span aria-hidden="true"><b class="ci ci-x">⊠</b> No tumble dry</span><span aria-hidden="true"><b class="ci ci-x">✕</b> Don\'t iron the print</span></p><ul><li>Wash cold, inside out, at 30°C max</li><li>Do not tumble dry</li><li>Hang dry only, to keep the fabric weight and fit</li></ul><p>Always check the care label. <a href="care.html?id=' + p.id + '">Full care guide for this piece</a></p></div>') +
       '</div></article>';
   }
+  // One review card (home page and product pages). Fields are explained at the top of reviews.js.
+  // gifted: true, or how 'I was given it by Acpanta', shows a "Gifted by Acpanta" label (UK law: say when a piece was free).
+  // reply: Anjan's reply, shown under the review. Add it only once he has approved the exact words.
+  function reviewCardHTML(r, showProduct) {
+    var day = function (d) { return d ? new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''; };
+    var when = day(r.date), full = Math.round(r.rating);
+    var gifted = r.gifted === true || r.how === 'I was given it by Acpanta';
+    return '<article class="review-card"><div class="review-top"><span class="stars" aria-hidden="true">' + '★★★★★'.slice(0, full) + '<span class="stars-off">' + '★★★★★'.slice(full) + '</span></span>' +
+      '<span class="sr-only">' + r.rating + ' out of 5 stars</span>' +
+      (r.verified ? '<span class="verified mono">✓ Verified buyer</span>' : '') + (gifted ? '<span class="gifted mono">Gifted by Acpanta</span>' : '') + '</div>' +
+      '<p class="review-text">' + esc(r.text) + '</p>' +
+      '<p class="review-meta mono">' + esc(r.name || 'Customer') + (showProduct && r.product ? ' · ' + esc(r.product) : '') + (when ? ' · ' + when : '') + (r.how && !r.verified && !gifted ? ' · ' + esc(r.how) : '') + '</p>' +
+      (r.height || r.size ? '<p class="review-fit mono">' + (r.height ? 'Height ' + esc(r.height) : '') + (r.height && r.size ? ' · ' : '') + (r.size ? 'Wears size ' + esc(r.size) : '') + '</p>' : '') +
+      (r.reply ? '<div class="review-reply"><p class="review-reply-by mono">Reply from ' + esc(r.replyBy || 'Anjan, founder') + (r.replyDate ? ' · ' + day(r.replyDate) : '') + '</p><p>' + esc(r.reply) + '</p></div>' : '') +
+      '</article>';
+  }
   // Reviews on a product page: only real reviews from reviews.js for this piece, plus a link to write one
   function productReviews(p) {
     var host = document.getElementById('pdp'); if (!host || document.getElementById('pdp-reviews')) return;
@@ -311,10 +334,7 @@
     var avg = list.reduce(function (t, r) { return t + r.rating; }, 0) / (list.length || 1);
     var link = 'index.html?review=' + encodeURIComponent(p.name) + '#review-form';
     var body = list.length ? list.slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); }).map(function (r) {
-      var when = r.date ? new Date(r.date + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
-      return '<article class="review-card"><div class="review-top">' + st(r.rating) + '<span class="sr-only">' + r.rating + ' out of 5 stars</span>' + (r.verified ? '<span class="verified mono">✓ Verified buyer</span>' : '') + '</div>' +
-        '<p class="review-text">' + esc(r.text) + '</p><p class="review-meta mono">' + esc(r.name || 'Customer') + (when ? ' · ' + when : '') + (r.how && !r.verified ? ' · ' + esc(r.how) : '') + '</p>' +
-        (r.height || r.size ? '<p class="review-fit mono">' + (r.height ? 'Height ' + esc(r.height) : '') + (r.height && r.size ? ' · ' : '') + (r.size ? 'Wears size ' + esc(r.size) : '') + '</p>' : '') + '</article>';
+      return reviewCardHTML(r, false);
     }).join('') : '<div class="review-empty"><p><b>No reviews of the ' + esc(p.name) + ' yet.</b> Be the first to tell people what you think.</p></div>';
     var sec = document.createElement('section'); sec.id = 'pdp-reviews'; sec.className = 'reviews pdp-reviews';
     sec.innerHTML = '<div class="wrap"><div class="section-head"><div><h2>Reviews</h2></div>' +
@@ -812,10 +832,12 @@
   function renderSizes(unit) {
     Object.keys(SIZE_TABLES).forEach(function (id) {
       if (!$(id)) return;
-      $(id).innerHTML = SIZE_TABLES[id].map(function (r) {
+      $(id).innerHTML = SIZE_TABLES[id].filter(function (r) { return sizeOffered(id, r[0]); }).map(function (r) {
+        var fr = fitRange(id, r);
+        if (!measured(r) || !fr) return '<tr><td>' + r[0] + '</td><td colspan="4" class="size-unmeasured">Not measured yet. <a href="https://wa.me/447448795690" target="_blank" rel="noopener">Ask us on WhatsApp</a></td></tr>';
         return '<tr><td>' + r[0] + '</td>' + r.slice(1).map(function (v) {
           return '<td>' + (unit === 'in' ? (v / 2.54).toFixed(1) + '\u2033' : v + ' cm') + '</td>';
-        }).join('') + (function () { var fr = fitRange(id, r); return '<td>' + (unit === 'in' ? (fr[0] / 2.54).toFixed(0) + '\u2013' + (fr[1] / 2.54).toFixed(0) + '\u2033' : fr[0] + '\u2013' + fr[1] + ' cm') + '</td>'; })() + '</tr>';
+        }).join('') + '<td>' + (unit === 'in' ? (fr[0] / 2.54).toFixed(0) + '\u2013' + (fr[1] / 2.54).toFixed(0) + '\u2033' : fr[0] + '\u2013' + fr[1] + ' cm') + '</td></tr>';
       }).join('');
     });
     $('unit-cm').setAttribute('aria-pressed', unit === 'cm');
@@ -849,12 +871,7 @@
       $('review-summary').innerHTML = stars(avg) + '<span class="review-avg">' + avg.toFixed(1) + ' out of 5</span>' +
         '<span class="review-count">' + REVIEWS.length + (REVIEWS.length === 1 ? ' review' : ' reviews') + '</span>';
       $('review-list').innerHTML = REVIEWS.slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); }).map(function (r) {
-        var when = r.date ? new Date(r.date + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
-        return '<article class="review-card"><div class="review-top">' + stars(r.rating) + '<span class="sr-only">' + r.rating + ' out of 5 stars</span>' +
-          (r.verified ? '<span class="verified mono">✓ Verified buyer</span>' : '') + '</div>' +
-          '<p class="review-text">' + esc(r.text) + '</p>' +
-          '<p class="review-meta mono">' + esc(r.name || 'Customer') + (r.product ? ' · ' + esc(r.product) : '') + (when ? ' · ' + when : '') + (r.how && !r.verified ? ' · ' + esc(r.how) : '') + '</p>' +
-          (r.height || r.size ? '<p class="review-fit mono">' + (r.height ? 'Height ' + esc(r.height) : '') + (r.height && r.size ? ' · ' : '') + (r.size ? 'Wears size ' + esc(r.size) : '') + '</p>' : '') + '</article>';
+        return reviewCardHTML(r, true);
       }).join('');
     }
   }
@@ -1102,7 +1119,11 @@
 
   // Find my size: compares body chest with each size's "fits chest" range
   function sizeAdvice(p, chestCm) {
-    var boxy = p.cat !== 'T-shirts', order = ['S', 'M', 'L'], pick = null, between = null;
+    var boxy = p.cat !== 'T-shirts', pick = null, between = null;
+    var order = ['S', 'M', 'L', 'XL'].filter(function (s) { return p.sizes.indexOf(s) !== -1 && FIT_CHEST[s]; });
+    var unmeasured = p.sizes.filter(function (s) { return !FIT_CHEST[s]; });
+    var ask = '<a href="https://wa.me/447448795690" target="_blank" rel="noopener">Ask us on WhatsApp</a>';
+    if (!order.length) return 'We haven\'t published measurements for this piece yet. ' + ask + ' and we\'ll help you choose.';
     for (var i = 0; i < order.length; i++) {
       var r = FIT_CHEST[order[i]];
       if (chestCm >= r[0] && chestCm <= r[1]) { pick = order[i]; break; }
@@ -1110,8 +1131,9 @@
     }
     if (pick) return '<b>We recommend ' + pick + '.</b> ' + (boxy ? 'That gives the relaxed, boxy fit. Size down for a closer, standard fit.' : 'True to size, with a clean everyday drape.');
     if (between) return '<b>You\'re between ' + between[0] + ' and ' + between[1] + '.</b> Pick ' + between[0] + ' for a closer fit or ' + between[1] + (boxy ? ' for the full boxy look.' : ' for a relaxed fit.');
-    if (chestCm < FIT_CHEST.S[0]) return '<b>S is our smallest size</b> and will fit you loosely. <a href="https://wa.me/447448795690" target="_blank" rel="noopener">Ask us on WhatsApp</a> if you\'re unsure.';
-    return '<b>L is our largest size</b> and may be snug on you. <a href="https://wa.me/447448795690" target="_blank" rel="noopener">Ask us on WhatsApp</a> and we\'ll help.';
+    if (chestCm < FIT_CHEST[order[0]][0]) return '<b>' + order[0] + ' is our smallest size</b> and will fit you loosely. ' + ask + ' if you\'re unsure.';
+    if (unmeasured.length) return '<b>' + order[order.length - 1] + ' may be snug on you.</b> This piece also comes in ' + unmeasured.join(' and ') + ', but we haven\'t published its measurements yet. ' + ask + ' and we\'ll help.';
+    return '<b>' + order[order.length - 1] + ' is our largest size</b> and may be snug on you. ' + ask + ' and we\'ll help.';
   }
   document.addEventListener('input', function (e) {
     var box = e.target.closest && e.target.closest('.size-finder'); if (!box) return;
@@ -1123,7 +1145,7 @@
     out.innerHTML = sizeAdvice(p, cm);
     // Remember it on this device, and pick the recommended size if none is chosen yet
     try { localStorage.setItem('acpanta-chest', JSON.stringify({ v: v, unit: unit })); } catch (err) {}
-    var rec = /We recommend (S|M|L)\./.exec(out.textContent), sel = el.querySelector('select[id^="size-"]');
+    var rec = /We recommend (S|M|L|XL)\./.exec(out.textContent), sel = el.querySelector('select[id^="size-"]');
     if (rec && sel && !sel.value) {
       var opt = sel.querySelector('option[value="' + rec[1] + '"]');
       if (opt && !opt.disabled) { sel.value = rec[1]; sel.dispatchEvent(new Event('change', { bubbles: true })); }

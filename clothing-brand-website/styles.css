@@ -2041,3 +2041,20 @@ html body .steps .n:not(#_):not(#_) { font-variant-numeric: lining-nums !importa
 .size-btns.need-size { outline: 2px solid #9a0223; outline-offset: 3px; }
 .pdp .size-btns ~ .buy select { display: none; }
 .card:not(.pdp) .size-btns { display: none !important; }
+
+/* Our story: the approved founder story (about.html) and its short version on the home page */
+.motto-copy .story-quote { margin: 18px 0; padding-left: 14px; border-left: 3px solid #9a0223; font-style: italic; font-weight: 600; }
+.story-strip { border-bottom: 1px solid var(--line); text-align: center; }
+.story-strip .wrap { max-width: 760px; display: grid; justify-items: center; gap: 12px; }
+.story-strip h2 { margin: 0; }
+.story-strip p { margin: 0; font-size: 1.08rem; line-height: 1.7; max-width: 60ch; }
+.story-strip .btn { margin-top: 6px; }
+
+/* Review cards: "Gifted by Acpanta" label and a reply from the founder */
+.gifted { font-size: .68rem; color: #5b3a00; background: #fff1d6; padding: 3px 8px; border-radius: 999px; }
+.review-reply { margin: 2px 0 0; padding: 10px 12px; border-left: 3px solid var(--ink); background: rgba(0,0,0,.03); border-radius: 0 8px 8px 0; display: grid; gap: 4px; }
+.review-reply p { margin: 0; line-height: 1.6; font-size: .95rem; }
+.review-reply .review-reply-by { color: var(--muted); font-size: .7rem; }
+
+/* Size guide: sizes we haven't measured yet */
+td.size-unmeasured { color: var(--muted); font-style: italic; }
