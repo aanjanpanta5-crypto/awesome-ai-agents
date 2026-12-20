@@ -431,7 +431,8 @@
       pdpEl.innerHTML = pdpHTML(P0);
       productReviews(P0);
       productStory(P0);
-      document.title = P0.name + ' · Acpanta';
+      // Keep the search title from products.js (the edge function puts it in <title> too)
+      document.title = (P0.seoTitle || P0.name) + ' · Acpanta';
       // Product data for Google (price, stock, brand)
       try {
         var ld = document.createElement('script'); ld.type = 'application/ld+json';
@@ -717,6 +718,7 @@
     var count = 0, sub = 0;
     bag.forEach(function (l) { count += l.qty; sub += l.qty * byId[l.id].price; });
     $('bag-count').textContent = count;
+    $('bag-count').hidden = count === 0; // no "0" bubble on an empty bag
     $('lines').innerHTML = bag.length ? bag.map(function (l, i) {
       var p = byId[l.id], c = p.colors[l.color];
       return '<div class="line"><div class="thumb">' + artFor(p, l.color) + '</div><div class="meta"><b>' + p.name + '</b>' +
@@ -1369,4 +1371,16 @@
     ]);
     document.head.appendChild(ld);
   } catch (err) {}
+})();
+
+// Customer reviews live on the brand home page (index.html), but acpanta.com/ shows the shop.
+// Netlify publishes links to index.html#reviews as /#reviews, so any page without the reviews
+// section sends #reviews and #review-form on to index.html (links made here are not rewritten).
+(function () {
+  function toReviews() {
+    var h = location.hash;
+    if ((h === '#reviews' || h === '#review-form') && !document.getElementById(h.slice(1))) location.replace('index.html' + h);
+  }
+  toReviews();
+  window.addEventListener('hashchange', toReviews);
 })();
