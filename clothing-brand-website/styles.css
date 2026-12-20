@@ -2070,3 +2070,25 @@ td.size-unmeasured { color: var(--muted); font-style: italic; }
 
 /* Shop: size filter sits next to Sort by */
 .sort-row { flex-wrap: wrap; gap: 10px 14px; }
+
+/* Bag: free delivery progress bar */
+.free-away { display: grid; gap: 6px; }
+.free-away b { color: var(--ink); }
+.free-bar { display: block; height: 6px; border-radius: 6px; background: var(--line); overflow: hidden; }
+.free-bar i { display: block; height: 100%; border-radius: 6px; background: var(--accent); transition: width .3s ease; }
+.free-bar.is-full i { background: #1f7a4a; }
+.free-done { color: #1f7a4a; font-weight: 600; }
+.xsell .xsell-free { display: block; color: #1f7a4a; font-weight: 600; font-size: .78rem; }
+@media (prefers-reduced-motion: reduce) { .free-bar i { transition: none; } }
+
+/* Home: how heavy is each piece (from products.js) */
+.weight-scale { margin-top: 36px; max-width: 780px; }
+.weight-scale h3 { margin: 0 0 6px; font-size: 1.35rem; }
+.weight-scale > p { margin: 0 0 16px; color: var(--muted); line-height: 1.55; }
+.weight-scale ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.weight-scale li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 4px 12px; align-items: center; }
+.ws-gsm { font-size: .78rem; font-weight: 600; }
+.ws-bar { display: block; height: 10px; border-radius: 6px; background: var(--line); overflow: hidden; }
+.ws-bar i { display: block; height: 100%; border-radius: 6px; background: var(--accent); }
+.ws-names { grid-column: 2; font-size: .9rem; line-height: 1.5; }
+.ws-names a { color: inherit; text-underline-offset: 3px; }

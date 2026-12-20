@@ -154,6 +154,22 @@
     sizeSel.parentNode.hidden = allSizes.length < 2;
     sizeSel.addEventListener('change', function () { sizeActive = this.value; renderGrid(); });
   }
+  // Home page: how heavy each piece is, grouped by GSM. Only pieces whose GSM is written in products.js
+  // (spec or details) appear, so a piece shows up here as soon as its real GSM is added.
+  var wScale = $('weight-scale');
+  if (wScale) {
+    var byGsm = {};
+    PRODUCTS.forEach(function (p) { var g = !p.digital && gsmOf(p); if (g) (byGsm[g] = byGsm[g] || []).push(p); });
+    var gsms = Object.keys(byGsm).map(Number).sort(function (a, b) { return a - b; });
+    if (gsms.length > 1) {
+      wScale.innerHTML = '<h3>How heavy is each piece?</h3><p>GSM means grams per square metre of fabric. The higher the number, the thicker and heavier the piece feels.</p>' +
+        '<ul>' + gsms.map(function (g) {
+          return '<li><span class="ws-gsm mono">' + g + ' GSM</span><span class="ws-bar" aria-hidden="true"><i style="width:' + Math.round(g / gsms[gsms.length - 1] * 100) + '%"></i></span>' +
+            '<span class="ws-names">' + byGsm[g].map(function (p) { return '<a href="' + productLink(p) + '">' + esc(p.name) + '</a>'; }).join(', ') + '</span></li>';
+        }).join('') + '</ul>';
+      wScale.hidden = false;
+    }
+  }
 
   // Measurements for each size (also used by the size guide page).
   // MEASUREMENTS_READY: keep false until SIZE_TABLES holds the REAL measurements of your stock.
@@ -855,21 +871,27 @@
         '<span class="price">' + money(p.price * l.qty) + '</span></div>';
     }).join('') : '<p class="empty">Your bag is empty. Pick a size on any piece and add it here.</p>';
     var extra = $('bag-extra');
-    if (extra) {
-      var look = completeTheLook();
-      extra.innerHTML = '<p class="batch-note">Batch 01 · 185 pieces</p><p class="dispatch-line">' + ICON.box + 'Packed by hand in London · dispatched in 1–2 working days · tracked</p>' +
-        (bag.some(function (l) { return byId[l.id] && !byId[l.id].digital; }) ? '<p class="eta-line">' + ICON.cal + etaText() + '</p>' : '') +
-        (look ? '<a class="xsell" href="' + productLink(look.p) + '"><span class="xsell-art">' + artFor(look.p, look.c) + '</span><span><b>Complete the look</b><span>' + esc(look.p.name) + ' · ' + esc(look.p.colors[look.c][0]) + ' · ' + money(look.p.price) + '</span></span><span class="xsell-go">View →</span></a>' : '');
-    }
     // Delivery: £3.99, free once the clothing (not gift cards) reaches £35
     var goods = bag.reduce(function (a, l) { return a + (byId[l.id].digital ? 0 : l.qty * byId[l.id].price); }, 0);
     var ship = goods === 0 ? 0 : goods >= DELIVERY.freeOver ? 0 : DELIVERY.fee;
+    if (extra) {
+      var look = completeTheLook();
+      // Say so when the suggested piece would take the bag to free delivery
+      var unlocks = look && ship && goods + look.p.price >= DELIVERY.freeOver;
+      extra.innerHTML = '<p class="batch-note">Batch 01 · 185 pieces</p><p class="dispatch-line">' + ICON.box + 'Packed by hand in London · dispatched in 1–2 working days · tracked</p>' +
+        (bag.some(function (l) { return byId[l.id] && !byId[l.id].digital; }) ? '<p class="eta-line">' + ICON.cal + etaText() + '</p>' : '') +
+        (look ? '<a class="xsell" href="' + productLink(look.p) + '"><span class="xsell-art">' + artFor(look.p, look.c) + '</span><span><b>Complete the look</b><span>' + esc(look.p.name) + ' · ' + esc(look.p.colors[look.c][0]) + ' · ' + money(look.p.price) + '</span>' +
+          (unlocks ? '<span class="xsell-free">Adding it gets you free delivery</span>' : '') + '</span><span class="xsell-go">View →</span></a>' : '');
+    }
     $('subtotal').textContent = money(sub);
     $('shipping').textContent = sub === 0 ? '—' : goods === 0 ? 'Emailed' : ship ? money(ship) : 'Free';
     $('total').textContent = money(Math.round((sub + ship) * 100) / 100);
+    // Free delivery progress: how far the clothing in the bag is from £35, as words and a bar
     var away = $('free-away');
     if (!away) { away = document.createElement('p'); away.id = 'free-away'; away.className = 'free-away mono'; $('shipping').parentNode.insertAdjacentElement('afterend', away); }
-    away.textContent = ship ? 'Add ' + money(Math.round((DELIVERY.freeOver - goods) * 100) / 100) + ' more for free delivery' : '';
+    away.innerHTML = !goods ? '' : ship
+      ? '<span>Add <b>' + money(Math.round((DELIVERY.freeOver - goods) * 100) / 100) + '</b> more for free delivery</span><span class="free-bar" aria-hidden="true"><i style="width:' + Math.round(goods / DELIVERY.freeOver * 100) + '%"></i></span>'
+      : '<span class="free-done">✓ You\'ve got free delivery</span><span class="free-bar is-full" aria-hidden="true"><i style="width:100%"></i></span>';
     $('checkout').disabled = !bag.length;
     $('checkout-msg').textContent = '';
   }
