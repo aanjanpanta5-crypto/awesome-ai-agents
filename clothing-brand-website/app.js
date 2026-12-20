@@ -1370,3 +1370,9 @@
   toReviews();
   window.addEventListener('hashchange', toReviews);
 })();
+
+// "Shop all N pieces" on the home page counts the pieces in products.js, so it never goes out of date
+(function () {
+  var a = document.getElementById('shop-all'), n = (window.ACPANTA_PRODUCTS || []).length;
+  if (a && n) a.textContent = 'Shop all ' + n + ' pieces';
+})();

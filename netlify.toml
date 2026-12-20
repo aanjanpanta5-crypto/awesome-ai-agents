@@ -11,7 +11,7 @@
 [functions]
   node_bundler = "esbuild"
 
-# acpanta.com opens straight on the shop; the brand home page stays at /index.html
+# acpanta.com opens on the brand home page (index.html); the full range is at /shop
 [[redirects]]
   from = "/women.html"
   to = "/shop.html"
@@ -36,12 +36,6 @@
   from = "/rail.html"
   to = "/shop.html"
   status = 301
-
-[[redirects]]
-  from = "/"
-  to = "/shop.html"
-  status = 200
-  force = true
 
 # Build scripts are for deploys only, not for visitors
 [[redirects]]
