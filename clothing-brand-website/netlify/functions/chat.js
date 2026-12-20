@@ -109,7 +109,9 @@ exports.handler = async (event) => {
   try {
     const client = exports._client || new Anthropic({ timeout: 20000, maxRetries: 1 });
     const response = await client.beta.messages.create({
-      model: process.env.CHAT_MODEL || 'claude-opus-5-5', // set CHAT_MODEL in Netlify to use a cheaper model
+      // Haiku 5.5 keeps short shop answers cheap ($0.10 in / $0.50 out per million tokens, vs $4 / $20 for Opus 5.5).
+      // Set CHAT_MODEL in Netlify to use another model.
+      model: process.env.CHAT_MODEL || 'claude-haiku-5-5',
       max_tokens: 400, // answers are two to four sentences
       output_config: { effort: 'low' },
       betas: ['server-side-fallback-2026-07-01'],
