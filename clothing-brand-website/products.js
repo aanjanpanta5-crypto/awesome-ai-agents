@@ -12,7 +12,7 @@ One Monday Sam stopped planning and placed the first small trade they'd been afr
 
 The chance doesn't come back with the same price tag. Take it small, take it early, and keep going.
 
-Logo Tee: 260 GSM, structured drape, the Acpanta logo on the chest. Start here.`, seoTitle: 'Heavyweight Logo T-Shirt UK · 260 GSM', seoDesc: 'Heavyweight 260 GSM T-shirt with the Acpanta logo on the chest, in black or white. Sizes S to L.', name: 'Logo Tee', cat: 'T-shirts', price: 12.99, shape: 'tee', print: 'logo', spec: '260 GSM · Structured drape · Acpanta logo', colors: [['Black', '#1c1c1c', 'images/logo-tee-black.jpg', 'Model wearing the black Acpanta Logo Tee, logo on the chest'], ['White', '#f3f3f1', 'images/logo-tee-white-clean.jpg', 'White Acpanta Logo Tee laid flat, logo on the chest']], sizes: SIZES, stock: 100, badge: 'New' },
+Logo Tee: 260 GSM, structured drape, the Acpanta logo on the chest. Start here.`, seoTitle: 'Heavyweight Logo T-Shirt UK · 260 GSM', seoDesc: 'Heavyweight 260 GSM T-shirt with the Acpanta logo on the chest, in black or white. Sizes S to L.', name: 'Logo Tee', cat: 'T-shirts', price: 12.99, shape: 'tee', print: 'logo', spec: '260 GSM · Structured drape · Acpanta logo', colors: [['Black', '#1c1c1c'], ['White', '#f3f3f1', 'images/logo-tee-white-clean.jpg', 'White Acpanta Logo Tee laid flat, logo on the chest']], sizes: SIZES, stock: 100, badge: 'New' },
     { id: 'printed-tee', story: `Maya wrote the rules on a sticky note and never broke them: small size, clear exit, no revenge trades. Everyone said Maya was too careful, and Maya let them talk.
 
 Then one day the setup Maya had waited a whole month for appeared, exactly as drawn. Everyone else was looking the other way. Maya took it.
@@ -61,21 +61,21 @@ A year later Rin saw someone else selling almost exactly what had been pictured,
 
 You won't feel ready. Nobody does. Take the risk, or lose the chance.
 
-Take The Risk Hoodie: 400 GSM cotton, boxy cut, with the Take The Risk back print.`, seoTitle: 'Take The Risk Heavyweight Boxy Hoodie UK · 400 GSM', seoDesc: '400 GSM heavyweight cotton boxy hoodie with the Take The Risk back print.', name: 'Take The Risk Hoodie', cat: 'Hoodies', price: 29.99, shape: 'boxy', spec: '400 GSM cotton · Boxy cut · Back print', variantLabel: 'Design', colors: [['Take The Risk', '#1c1c1c', 'images/take-the-risk-hoodie.jpg', 'Model wearing the black Take The Risk hoodie, back view with the dice and question mark print']], sizes: SIZES, stock: 20, badge: 'New', drop: 'New drop' },
+Take The Risk Hoodie: 400 GSM cotton, boxy cut, with the Take The Risk back print.`, seoTitle: 'Take The Risk Heavyweight Boxy Hoodie UK · 400 GSM', seoDesc: '400 GSM heavyweight cotton boxy hoodie with the Take The Risk back print.', name: 'Take The Risk Hoodie', cat: 'Hoodies', price: 29.99, shape: 'boxy', spec: '400 GSM cotton · Boxy cut · Back print', variantLabel: 'Design', colors: [['Take The Risk', '#1c1c1c']], sizes: SIZES, stock: 20, badge: 'New', drop: 'New drop' },
     { id: 'plain-hoodie', story: `Omar didn't need a slogan on the chest. Omar needed quiet. Screens off at six, the same walk every evening, the same plain hoodie on the hook by the door.
 
 Those were the days Omar made the best decisions: no noise, no panic, nothing to prove to anyone.
 
 Sometimes the edge isn't a new strategy. It's a calm mind and a routine you keep.
 
-Plain Hoodie: 430 GSM, no print, nothing but weight. For the days you work in silence.`, seoTitle: 'Plain Heavyweight Hoodie UK · 430 GSM', seoDesc: '430 GSM heavyweight plain hoodie, no print, in black or white. Sizes S to XL.', name: 'Plain Hoodie', cat: 'Hoodies', price: 29.99, shape: 'hood', spec: '430 GSM · Plain, no print', colors: [['Black', '#1c1c1c', 'images/plain-hoodie-black.jpg', 'Model wearing the black Acpanta Plain Hoodie, front view'], ['White', '#f3f3f1', 'images/plain-hoodie-white.jpg', 'Model wearing the white Acpanta Plain Hoodie, front view']], sizes: ['S', 'M', 'L', 'XL'], sizeStock: { S: 5, M: 5, L: 5, XL: 5 }, stock: 20, badge: 'New', drop: 'New drop' },
+Plain Hoodie: 430 GSM, no print, nothing but weight. For the days you work in silence.`, seoTitle: 'Plain Heavyweight Hoodie UK · 430 GSM', seoDesc: '430 GSM heavyweight plain hoodie, no print, in black or white. Sizes S to XL.', name: 'Plain Hoodie', cat: 'Hoodies', price: 29.99, shape: 'hood', spec: '430 GSM · Plain, no print', colors: [['Black', '#1c1c1c'], ['White', '#f3f3f1']], sizes: ['S', 'M', 'L', 'XL'], sizeStock: { S: 5, M: 5, L: 5, XL: 5 }, stock: 20, badge: 'New', drop: 'New drop' },
     { id: 'zip-hoodie', story: `Tara's job was fast and the mornings were faster. Zip up, out the door, no time to overthink. Tara learned to treat decisions the same way: quick to start, quick to correct.
 
 Tara's trades weren't always right. But Tara never sat frozen, and a small wrong move fixed in a minute cost far less than a perfect one never made.
 
 Start before you feel ready. Adjust on the move.
 
-Zip Hoodie: full zip, Acpanta logo print. Easy on, easy off, ready to go.`, seoTitle: 'Zip Hoodie UK · Full Zip with Logo', seoDesc: 'Full-zip hoodie with the Acpanta logo print.', name: 'Zip Hoodie', cat: 'Hoodies', price: 15.99, shape: 'zip', print: 'logo', spec: 'Full zip · Acpanta logo print', colors: [['Black', '#1c1c1c', 'images/zip-hoodie-black.jpg', 'Model wearing the black Acpanta Zip Hoodie, front view'], ['White', '#f3f3f1']], sizes: SIZES, stock: 20 },
+Zip Hoodie: full zip, Acpanta logo print. Easy on, easy off, ready to go.`, seoTitle: 'Zip Hoodie UK · Full Zip with Logo', seoDesc: 'Full-zip hoodie with the Acpanta logo print.', name: 'Zip Hoodie', cat: 'Hoodies', price: 15.99, shape: 'zip', print: 'logo', spec: 'Full zip · Acpanta logo print', colors: [['Black', '#1c1c1c'], ['White', '#f3f3f1']], sizes: SIZES, stock: 20 },
     { id: 'sweatshirt', story: `Ben worked through every market cycle with the same steady habit: small, repeated, unglamorous. No big calls, no heroic days.
 
 Ben's friends chased the loud wins and burned out. Ben kept showing up in the in-between, and after a few years the quiet compounding had done what the noise never could.
