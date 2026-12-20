@@ -150,15 +150,20 @@
   }
   // Rough body chest each size suits, worked out from the garment's flat chest width.
   // Tees sit closer; hoodies and sweatshirts are cut roomier.
-  // Body chest each size fits (cm), from Acpanta's own size guide. Add XL only once it's measured.
-  var FIT_CHEST = { S: [91, 96], M: [99, 104], L: [107, 112] };
+  // Body chest each size fits (cm), from Acpanta's own size guide (international sizes).
+  // XL follows the same 8 cm steps; Anjan approved showing it on 20 Dec 2026.
+  var FIT_CHEST = { S: [91, 96], M: [99, 104], L: [107, 112], XL: [115, 120] };
   function fitRange(tableId, row) { return FIT_CHEST[row[0]]; }
 
   // Text shown on a product card and in the bag once a size is picked
   function sizeText(p, size) {
     if (!MEASUREMENTS_READY) return '';
     var id = p.cat === 'T-shirts' ? 'size-body-tee' : 'size-body-hood', rows = SIZE_TABLES[id] || [];
-    for (var i = 0; i < rows.length; i++) if (rows[i][0] === size && measured(rows[i]) && fitRange(id, rows[i])) {
+    for (var i = 0; i < rows.length; i++) if (rows[i][0] === size && !measured(rows[i]) && fitRange(id, rows[i])) {
+      var fr0 = fitRange(id, rows[i]);
+      return '<b>Size ' + size + '</b> · best for a body chest of about ' + fr0[0] + '–' + fr0[1] + ' cm' +
+        '<br>Chest, length and sleeve not measured yet. <a href="https://wa.me/447448795690" target="_blank" rel="noopener">Ask us on WhatsApp</a>';
+    } else if (rows[i][0] === size && measured(rows[i]) && fitRange(id, rows[i])) {
       var fit = fitRange(id, rows[i]);
       return '<b>Size ' + size + '</b> · chest ' + rows[i][1] + ' cm · length ' + rows[i][2] + ' cm · sleeve ' + rows[i][3] + ' cm' +
         '<br>Best for a body chest of about ' + fit[0] + '–' + fit[1] + ' cm';
@@ -835,7 +840,9 @@
       if (!$(id)) return;
       $(id).innerHTML = SIZE_TABLES[id].filter(function (r) { return sizeOffered(id, r[0]); }).map(function (r) {
         var fr = fitRange(id, r);
-        if (!measured(r) || !fr) return '<tr><td>' + r[0] + '</td><td colspan="4" class="size-unmeasured">Not measured yet. <a href="https://wa.me/447448795690" target="_blank" rel="noopener">Ask us on WhatsApp</a></td></tr>';
+        var fitCell = fr ? '<td>' + (unit === 'in' ? (fr[0] / 2.54).toFixed(0) + '\u2013' + (fr[1] / 2.54).toFixed(0) + '\u2033' : fr[0] + '\u2013' + fr[1] + ' cm') + '</td>' : '<td class="size-unmeasured">Not measured yet</td>';
+        if (!measured(r)) return '<tr><td>' + r[0] + '</td><td colspan="3" class="size-unmeasured">Not measured yet. <a href="https://wa.me/447448795690" target="_blank" rel="noopener">Ask us on WhatsApp</a></td>' + fitCell + '</tr>';
+        if (!fr) return '<tr><td>' + r[0] + '</td><td colspan="4" class="size-unmeasured">Not measured yet. <a href="https://wa.me/447448795690" target="_blank" rel="noopener">Ask us on WhatsApp</a></td></tr>';
         return '<tr><td>' + r[0] + '</td>' + r.slice(1).map(function (v) {
           return '<td>' + (unit === 'in' ? (v / 2.54).toFixed(1) + '\u2033' : v + ' cm') + '</td>';
         }).join('') + '<td>' + (unit === 'in' ? (fr[0] / 2.54).toFixed(0) + '\u2013' + (fr[1] / 2.54).toFixed(0) + '\u2033' : fr[0] + '\u2013' + fr[1] + ' cm') + '</td></tr>';
