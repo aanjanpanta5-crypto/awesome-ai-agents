@@ -57,9 +57,29 @@
           <a class="btn btn-ghost btn-holo" href="about.html"><span>Our story</span></a>
         </div>
       </div>
-      <div class="hero-seal" aria-hidden="true"><img src="logo.svg" alt="" width="120" height="67"></div>
+      <!-- Hero photo: the real white Logo Tee laid flat (the ✓ front photo in docs/PHOTOS.md). Keep AI-made pictures out of this spot; swap in another real product photo when there is one. -->
+      <a class="hero-shot" href="product.html?id=logo-tee">
+        <picture>
+          <source type="image/webp" srcset="images/logo-tee-white-clean.webp 720w, images/logo-tee-white-clean-large.webp 1080w" sizes="(max-width: 820px) 92vw, 420px">
+          <img src="images/logo-tee-white-clean.jpg" srcset="images/logo-tee-white-clean.jpg 720w, images/logo-tee-white-clean-large.jpg 1080w" sizes="(max-width: 820px) 92vw, 420px" alt="The white Acpanta Logo Tee laid flat, logo on the chest" width="720" height="900" fetchpriority="high">
+        </picture>
+        <span class="hero-shot-tag">Logo Tee · White</span>
+      </a>
     </div>
   </div>
+
+  <section id="featured">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>New in</h2>
+          <p>Thick tees and hoodies with our logo on. Delivery is £3.99, or free over £35 in Great Britain.</p>
+        </div>
+      </div>
+      <div class="grid" id="grid" data-featured="logo-tee,zip-hoodie,plain-hoodie,take-the-risk-hoodie"><article class="card static-card"><a href="product.html?id=logo-tee"><picture><source srcset="images/logo-tee-white-clean.webp" type="image/webp"><img src="images/logo-tee-white-clean.jpg" alt="Logo Tee" width="400" height="500" loading="lazy"></picture></a><div class="card-top"><h3><a href="product.html?id=logo-tee">Logo Tee</a></h3><span class="price">£12.99</span></div><p class="spec">260 GSM · Structured drape · Acpanta logo</p></article><article class="card static-card"><a href="product.html?id=zip-hoodie"></a><div class="card-top"><h3><a href="product.html?id=zip-hoodie">Zip Hoodie</a></h3><span class="price">£15.99</span></div><p class="spec">Full zip · Acpanta logo print</p></article><article class="card static-card"><a href="product.html?id=plain-hoodie"></a><div class="card-top"><h3><a href="product.html?id=plain-hoodie">Plain Hoodie</a></h3><span class="price">£29.99</span></div><p class="spec">430 GSM · Plain, no print</p></article><article class="card static-card"><a href="product.html?id=take-the-risk-hoodie"></a><div class="card-top"><h3><a href="product.html?id=take-the-risk-hoodie">Take The Risk Hoodie</a></h3><span class="price">£29.99</span></div><p class="spec">400 GSM cotton · Boxy cut · Back print</p></article></div><!-- /grid -->
+      <div class="more"><a class="btn btn-outline" href="shop.html" id="shop-all">Shop all 10 pieces</a></div>
+    </div>
+  </section>
 
   <section class="batch-strip" aria-label="Batch 01 stock">
     <div class="wrap">
@@ -102,19 +122,6 @@
     </div>
   </section>
 
-  <section id="featured">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2>New in</h2>
-          <p>Thick tees and hoodies with our logo on. Delivery is £3.99, or free over £35 in Great Britain.</p>
-        </div>
-      </div>
-      <div class="grid" id="grid" data-featured="logo-tee,zip-hoodie,plain-hoodie,take-the-risk-hoodie"><article class="card static-card"><a href="product.html?id=logo-tee"><picture><source srcset="images/logo-tee-white-clean.webp" type="image/webp"><img src="images/logo-tee-white-clean.jpg" alt="Logo Tee" width="400" height="500" loading="lazy"></picture></a><div class="card-top"><h3><a href="product.html?id=logo-tee">Logo Tee</a></h3><span class="price">£12.99</span></div><p class="spec">260 GSM · Structured drape · Acpanta logo</p></article><article class="card static-card"><a href="product.html?id=zip-hoodie"></a><div class="card-top"><h3><a href="product.html?id=zip-hoodie">Zip Hoodie</a></h3><span class="price">£15.99</span></div><p class="spec">Full zip · Acpanta logo print</p></article><article class="card static-card"><a href="product.html?id=plain-hoodie"></a><div class="card-top"><h3><a href="product.html?id=plain-hoodie">Plain Hoodie</a></h3><span class="price">£29.99</span></div><p class="spec">430 GSM · Plain, no print</p></article><article class="card static-card"><a href="product.html?id=take-the-risk-hoodie"></a><div class="card-top"><h3><a href="product.html?id=take-the-risk-hoodie">Take The Risk Hoodie</a></h3><span class="price">£29.99</span></div><p class="spec">400 GSM cotton · Boxy cut · Back print</p></article></div><!-- /grid -->
-      <div class="more"><a class="btn btn-outline" href="shop.html" id="shop-all">Shop all 10 pieces</a></div>
-    </div>
-  </section>
-
   <section class="lookbook" id="lookbook" hidden aria-labelledby="lookbook-heading">
     <div class="wrap">
       <div class="section-head"><div>
@@ -137,6 +144,9 @@
       </div>
       <div class="review-list" id="review-list"><div class="review-empty"><p><b>No reviews yet.</b> We’re new, and we’d rather show nothing than make something up.</p><p>Bought something from us? Be the first to write one below.</p></div></div>
 
+      <!-- The form stays closed until someone asks for it. Links to #review-form (from product pages) open it: see app.js. -->
+      <details class="review-write" id="write-review">
+      <summary class="btn btn-outline">Write a review</summary>
       <form class="review-form" id="review-form" name="review" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="./#reviews">
         <input type="hidden" name="form-name" value="review">
         <p class="hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
@@ -156,6 +166,7 @@
         <button class="btn btn-accent" type="submit">Send my review</button>
         <p class="form-msg" id="review-msg" role="status"></p>
       </form>
+      </details>
     </div>
   </section>
 
