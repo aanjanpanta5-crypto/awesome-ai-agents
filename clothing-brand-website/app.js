@@ -571,7 +571,7 @@
           '@context': 'https://schema.org', '@type': 'Product', name: P0.name, sku: P0.id,
           brand: { '@type': 'Brand', name: 'Acpanta' },
           description: P0.name + ' by Acpanta. ' + P0.spec + '.',
-          image: viewsFor(P0, 0).length ? viewsFor(P0, 0).map(function (v) { return 'https://acpanta.com/' + v[0]; }) : 'https://acpanta.com/og-image.jpg',
+          image: (function (real) { return real.length ? real.map(function (v) { return 'https://acpanta.com/' + v[0]; }) : 'https://acpanta.com/og-image.jpg'; })(viewsFor(P0, 0).filter(function (v) { return v[2] !== 'ai'; })),
           url: url0,
           material: P0.fabric || undefined,
           offers: { '@type': 'Offer', url: url0, priceCurrency: 'GBP', price: P0.price.toFixed(2),
