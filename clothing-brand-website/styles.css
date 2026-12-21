@@ -1442,6 +1442,8 @@ main:focus { outline: none; }
 .acp-fit-box { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 14px 0; margin: 14px 0; font-size: .9rem; line-height: 1.5; }
 .acp-fit-box strong { font-weight: 600; }
 .acp-care-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.buy-assure { margin: 10px 0 0; font-size: .74rem; color: var(--muted, #666); line-height: 1.5; }
+.buy-assure a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .acp-pill { font-family: "IBM Plex Mono", monospace; font-size: 11px; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); letter-spacing: .03em; }
 
 .join .acp-vip-eyebrow { display: block; font-family: "IBM Plex Mono", monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .16em; opacity: .7; margin-bottom: 8px; }

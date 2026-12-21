@@ -9,10 +9,11 @@
 # Usage (from the clothing-brand-website folder):
 #   tools/prepare-photos.sh ~/shoot/IMG_1234.jpg printed-tee-black
 # Then in products.js give that colour its photo and a plain description of what the photo shows:
-#   ['Black', '#1c1c1c', 'images/printed-tee-black.jpg', 'Model wearing the black Printed Tee, front view']
-# Extra photos of the same colour (back, fabric close-up, print close-up, flat lay) go in gallery:
+#   ['Black', '#1c1c1c', 'images/printed-tee-black.jpg', 'Front of the black Printed Tee']
+# Extra photos of the same colour (back, fabric close-up, logo or print close-up, inside label) go in gallery:
 #   tools/prepare-photos.sh ~/shoot/IMG_1240.jpg printed-tee-black-back
-#   gallery: { Black: [['images/printed-tee-black-back.jpg', 'Back of the black Printed Tee on the model']] }
+#   gallery: { Black: [['images/printed-tee-black-back.jpg', 'Back of the black Printed Tee']] }
+# docs/PHOTOS.md lists every name and description for all 10 pieces (run node tools/check-site.js --photos to refresh it).
 # The product page then shows small photos under the big one, and shoppers can swipe between them.
 #
 # Photos are cached on visitors' phones for a week, so this never overwrites an existing name.
@@ -27,6 +28,7 @@ src=$1
 name=$2
 if [ ! -f "$src" ]; then echo "No photo at $src" >&2; exit 1; fi
 if ! [[ $name =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then echo "NAME must be lowercase letters, numbers and dashes, like printed-tee-black" >&2; exit 1; fi
+if grep -qx "$name" "$(dirname "$0")/retired-photo-names.txt"; then echo "$name was used for an older photo that phones may still have saved. Use $name-2 instead." >&2; exit 1; fi
 command -v convert >/dev/null || { echo "Needs ImageMagick (the convert command)" >&2; exit 1; }
 
 dir=$(cd "$(dirname "$0")/.." && pwd)/images

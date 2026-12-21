@@ -29,6 +29,8 @@ The standalone `stats-section.html` and `rotating-hero.html` demos live in `extr
 
 The policy pages are a starting draft for a UK sole trader. Fill in any highlighted `[...]` detail and have them checked before taking orders.
 
+How-to guides for repeated jobs (adding product facts, shoot photos, reviews, checking the site, going live) are in `docs/WORKFLOWS.md`. `node tools/check-site.js` checks the whole site and lists what's still missing; `docs/PHOTOS.md` is the photo shot list.
+
 Shared files:
 
 - `reviews.js`: real customer reviews shown on the home page (see below)

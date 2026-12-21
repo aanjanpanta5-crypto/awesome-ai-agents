@@ -277,6 +277,8 @@
       (p.sizes.length > 1 ? '<option value="">Select size</option>' : '') +
       p.sizes.map(function (s) { var left = sizeLeft(p, s); return sizeSoldOut(p, s) ? '<option value="' + s + '" disabled>' + s + ' (sold out)</option>' : '<option value="' + s + '">' + s + (left !== null && left <= 5 ? ' (' + left + ' left)' : '') + '</option>'; }).join('') + '</select>' +
       (isSoldOut(p) ? '<button class="add" data-add disabled aria-disabled="true">Sold out</button>' : '<button class="add" data-add>Add to bag</button>') + '</div>' +
+      // Delivery and returns right under Add to bag, so nobody has to scroll to find them
+      (p.digital ? '' : '<p class="buy-assure mono">Delivery ' + money(DELIVERY.fee) + ', free over ' + money(DELIVERY.freeOver) + ' · Great Britain · <a href="returns.html">14-day returns</a></p>') +
       (isSoldOut(p) || (p.soldOut || []).length ? '<a class="notify-link mono" href="https://wa.me/447448795690?text=' +
         encodeURIComponent('Hi Acpanta, please tell me when the ' + p.name + ' is back' + (isSoldOut(p) ? '' : ' in ' + p.soldOut.join('/')) + '.') +
         '" target="_blank" rel="noopener">' + (isSoldOut(p) ? 'Sold out. Tell me when it\'s back' : (p.soldOut.join(', ') + ' sold out. Tell me when it\'s back')) + '</a>' : '');
@@ -317,13 +319,13 @@
   function fitBoxHTML(p) {
     if (p.digital) return '';
     var boxy = p.shape === 'boxy';
-    var pills = ['Substantial weight · Structured drape'];
+    // The weight pill only shows when products.js backs it up: a real GSM, or 'Substantial weight' in the spec
+    var pills = gsmOf(p) >= 260 || /substantial weight/i.test(p.spec) ? ['Substantial weight · Structured drape'] : [];
     if ((p.details || []).some(function (d) { return /pre-shrunk/i.test(d); })) pills.push('Pre-shrunk');
-    pills.push('Free delivery over £35 in Great Britain');
     return '<div class="acp-fit-box"><div><strong>Fit note:</strong> ' + (boxy ?
       'Boxy, wide cut. Take your normal size for a relaxed drape, or size down for a closer fit.' :
       'Unisex fit. Take your usual size, or use Find my size below.') + '</div>' +
-      '<div class="acp-care-pills">' + pills.map(function (t) { return '<span class="acp-pill">' + esc(t) + '</span>'; }).join('') + '</div></div>';
+      (pills.length ? '<div class="acp-care-pills">' + pills.map(function (t) { return '<span class="acp-pill">' + esc(t) + '</span>'; }).join('') + '</div>' : '') + '</div>';
   }
   // Product page pictures: the chosen photo of the chosen colour, and a row of small photos to switch between
   // (only when that colour has more than one photo). Swipe the big photo on a phone to see the next one.

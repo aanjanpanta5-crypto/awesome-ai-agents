@@ -1,0 +1,9 @@
+# Photo names that were on acpanta.com before. Visitors' phones keep photos for up to a week,
+# so a new photo with one of these names could still show the old picture. Never reuse them.
+# tools/prepare-photos.sh refuses these names, and tools/check-site.js suggests NAME-2 instead.
+# Removed 20 Dec 2026 (photos of a person; the new photos are product-only):
+logo-tee-black
+plain-hoodie-black
+plain-hoodie-white
+take-the-risk-hoodie
+zip-hoodie-black

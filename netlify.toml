@@ -44,6 +44,13 @@
   status = 404
   force = true
 
+# Working notes (photo list, how-to guides) are for Anjan and his AIs, not for visitors
+[[redirects]]
+  from = "/docs/*"
+  to = "/404"
+  status = 404
+  force = true
+
 # Test files are for the owner and developers only, not for visitors
 [[redirects]]
   from = "/tests/*"
