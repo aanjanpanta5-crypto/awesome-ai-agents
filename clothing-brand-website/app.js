@@ -309,13 +309,33 @@
       '<label class="consent"><input type="checkbox" name="consent" value="yes" required> Email me once when this is back. Nothing else.</label>' +
       '<button class="btn btn-accent" type="submit">Notify me</button><p class="form-msg" role="status"></p></form></details>';
   }
-  // Pairs well with (product page): the natural partner piece, if it isn't sold out
+  // Delivery and returns in full on the product page, word for word from returns.html (change both together)
+  function policyHTML() {
+    return '<details class="pdp-policy"><summary>Delivery</summary><ul>' +
+      '<li>' + money(DELIVERY.fee) + ', free on orders over ' + money(DELIVERY.freeOver) + '</li>' +
+      '<li>Great Britain only (England, Scotland and Wales). Not Northern Ireland, the Channel Islands or the Isle of Man yet</li>' +
+      '<li>Packed by hand and dispatched within 1–2 working days</li>' +
+      '<li>Tracked with Royal Mail or Evri, 2–4 working days from dispatch. Your tracking link comes by email</li>' +
+      '</ul><p><a href="returns.html#delivery">Full delivery policy</a></p></details>' +
+      '<details class="pdp-policy"><summary>Returns &amp; exchanges</summary><ul>' +
+      '<li>Tell us within 14 days of delivery, then post it back within 14 days of telling us</li>' +
+      '<li>Unworn and unwashed, with the tags on. Trying it on to check the size is fine</li>' +
+      '<li>Return postage is yours to pay, unless the item is faulty or wrong</li>' +
+      '<li>Different size? If it\'s in stock we send it once your return arrives, with nothing extra to pay</li>' +
+      '<li>Message us first by email or WhatsApp and we\'ll send the return address</li>' +
+      '</ul><p><a href="returns.html#returns">Full returns policy</a></p></details>';
+  }
+  // Pairs well with (product page): the natural partner piece, if it isn't sold out.
+  // When the two together reach free delivery (and this piece alone doesn't), it says so: a true sum, worked out here.
   function pairHTML(p) {
     var q = byId[PAIRS[p.id]];
     if (!q || isSoldOut(q)) return '';
     var ci = q.colors[p.sel] && p.variantLabel !== 'Design' ? p.sel : 0;
+    var both = Math.round((p.price + q.price) * 100) / 100;
+    var free = !p.digital && !q.digital && p.price < DELIVERY.freeOver && both >= DELIVERY.freeOver;
     return '<a class="pair-card" href="' + productLink(q) + (ci ? '&c=' + ci : '') + '"><span class="pair-art">' + artFor(q, ci) + '</span>' +
-      '<span><span class="mono pair-kicker">Pairs well with</span><b>' + esc(q.name) + '</b><span>' + esc(q.colors[ci][0]) + ' · ' + money(q.price) + '</span></span><span aria-hidden="true">→</span></a>';
+      '<span><span class="mono pair-kicker">Pairs well with</span><b>' + esc(q.name) + '</b><span>' + esc(q.colors[ci][0]) + ' · ' + money(q.price) + '</span>' +
+      (free ? '<em class="pair-free">Both for ' + money(both) + ' · free delivery</em>' : '') + '</span><span aria-hidden="true">→</span></a>';
   }
   function card(p) {
     var c = p.colors[p.sel];
@@ -370,7 +390,8 @@
       (p.digital ? '<p class="batch-label mono">Digital gift card</p>' : p.drop ? '<p class="batch-label mono">' + esc(p.drop) + '</p>' : '<p class="batch-label mono">Batch 01 · one of 185 pieces</p>') +
       '<h1>' + esc(p.name) + '</h1>' +
       '<p class="pdp-price"><span class="price">' + money(p.price) + '</span></p>' +
-      '<p class="spec mono">' + p.spec + '</p>' + (p.fabric ? '<p class="pdp-fabric mono">Fabric: ' + esc(p.fabric) + '</p>' : '') + (p.model ? '<p class="pdp-model mono">' + esc(p.model) + '</p>' : '') + fitBoxHTML(p) + buyHTML(p) + saveBtn(p, 'save-btn') +
+      // Weight and fabric together in one bold line, only once the fabric is in products.js (e.g. "430 GSM · 100% cotton")
+      '<p class="spec mono">' + p.spec + '</p>' + (p.fabric ? '<p class="pdp-fabric"><b>' + (gsmOf(p) ? gsmOf(p) + ' GSM · ' : 'Fabric: ') + esc(p.fabric) + '</b></p>' : '') + (p.model ? '<p class="pdp-model mono">' + esc(p.model) + '</p>' : '') + fitBoxHTML(p) + buyHTML(p) + saveBtn(p, 'save-btn') +
       (p.digital ? '' : '<details class="size-finder"><summary>' + ICON.ruler + 'Find my size</summary><div class="sf-body"><label>Your chest, measured around the fullest part<span class="sf-row"><input type="number" inputmode="decimal" min="20" max="160" step="0.5" data-sf-chest placeholder="e.g. 100"><select data-sf-unit aria-label="Unit"><option value="cm">cm</option><option value="in">in</option></select></span></label><p class="sf-out" data-sf-out aria-live="polite">Enter your chest to see your size.</p></div></details>') +
       '<div class="share-box"><p class="mono share-title">Share with a friend</p>' +
       '<div class="share-links">' + (p.digital ? '' : '<button type="button" class="share-link" data-story>' + ICON.image + ' Story image</button>') + (navigator.share ? '<button type="button" class="share-link share-native" data-share>' + SHARE_ICON + ' Share</button>' : '') + shareLinksHTML(p) + '</div></div>' +
@@ -382,7 +403,8 @@
       (p.digital ? '<ul class="pdp-perks mono"><li>Emailed, no delivery needed</li><li>Valid 12 months</li><li>Secure checkout by Stripe</li></ul>' :
       '<p class="dispatch-line">' + ICON.box + 'Packed by hand · dispatched in 1–2 working days · tracked</p>' +
       '<p class="eta-line">' + ICON.cal + etaText() + '</p>' +
-      '<ul class="pdp-perks mono"><li>Delivery ' + money(DELIVERY.fee) + ', free over ' + money(DELIVERY.freeOver) + '</li><li>14-day returns</li><li>Secure checkout by Stripe</li></ul>') +
+      '<ul class="pdp-perks mono"><li>Delivery ' + money(DELIVERY.fee) + ', free over ' + money(DELIVERY.freeOver) + '</li><li>14-day returns</li><li>Secure checkout by Stripe</li></ul>' +
+      policyHTML()) +
       (p.digital ? '' :
       '<div class="pdp-care"><h2 class="pdp-h">Care</h2><p class="care-icons" aria-label="Care: wash at 30 degrees inside out, do not tumble dry, do not iron the print"><span aria-hidden="true"><b class="ci">30°</b> Wash inside out</span><span aria-hidden="true"><b class="ci ci-x">⊠</b> No tumble dry</span><span aria-hidden="true"><b class="ci ci-x">✕</b> Don\'t iron the print</span></p><ul><li>Wash cold, inside out, at 30°C max</li><li>Do not tumble dry</li><li>Hang dry only, to keep the fabric weight and fit</li></ul><p>Always check the care label. <a href="care.html?id=' + p.id + '">Full care guide for this piece</a></p></div>') +
       '</div></article>';
@@ -413,10 +435,16 @@
     var body = list.length ? list.slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); }).map(function (r) {
       return reviewCardHTML(r, false);
     }).join('') : '<div class="review-empty"><p><b>No reviews of the ' + esc(p.name) + ' yet.</b> Be the first to tell people what you think.</p></div>';
+    // How many reviews gave 5, 4, 3, 2 and 1 stars: drawn only from real reviews, so it stays hidden until there is one
+    var bars = list.length ? '<div class="review-bars" role="list" aria-label="Reviews by star rating">' + [5, 4, 3, 2, 1].map(function (s) {
+      var n = list.filter(function (r) { return Math.round(r.rating) === s; }).length;
+      return '<div class="rb-row" role="listitem"><span class="rb-label">' + s + ' ★</span><span class="rb-track" aria-hidden="true"><span class="rb-fill" style="width:' + Math.round(n / list.length * 100) + '%"></span></span>' +
+        '<span class="rb-n">' + n + '</span><span class="sr-only">' + n + (n === 1 ? ' review' : ' reviews') + ' with ' + s + (s === 1 ? ' star' : ' stars') + '</span></div>';
+    }).join('') + '</div>' : '';
     var sec = document.createElement('section'); sec.id = 'pdp-reviews'; sec.className = 'reviews pdp-reviews';
     sec.innerHTML = '<div class="wrap"><div class="section-head"><div><h2>Reviews</h2></div>' +
       (list.length ? '<div class="review-summary">' + st(avg) + '<span class="review-avg">' + avg.toFixed(1) + ' out of 5</span><span class="review-count">' + list.length + (list.length === 1 ? ' review' : ' reviews') + '</span></div>' : '') +
-      '</div><div class="review-list">' + body + '</div><p><a class="btn btn-outline" href="' + link + '">Write a review</a></p></div>';
+      '</div>' + bars + '<div class="review-list">' + body + '</div><p><a class="btn btn-outline" href="' + link + '">Write a review</a></p></div>';
     host.insertAdjacentElement('afterend', sec);
   }
   // The brand/product story under the clothes. Text lives in products.js (PRODUCTS.STORY, or story on one piece); hidden while empty.
