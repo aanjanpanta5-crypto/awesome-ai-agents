@@ -1035,6 +1035,15 @@
   var rForm = $('review-form');
   if (rForm) {
     try { var rp = new URLSearchParams(location.search).get('review'), rs = rForm.querySelector('select[name=product]'); if (rp && rs) rs.value = rp; } catch (e) {}
+    // The form sits closed behind a "Write a review" button. A link to #review-form or #write-review
+    // (product pages use index.html?review=Name#review-form) opens it and scrolls to it.
+    var rWrap = rForm.closest('details');
+    var openReviewForm = function () {
+      if (!rWrap || !/^#(review-form|write-review)$/.test(location.hash)) return;
+      rWrap.open = true; rForm.scrollIntoView({ block: 'start' });
+    };
+    openReviewForm();
+    window.addEventListener('hashchange', openReviewForm);
     rForm.addEventListener('submit', function (e) {
       e.preventDefault();
       var msg = $('review-msg'), btn = rForm.querySelector('button[type=submit]');
