@@ -64,6 +64,18 @@
     return p.badge || '';
   }
 
+  // Free visitor counts: Cloudflare Web Analytics. No cookies, nothing stored on the visitor's phone.
+  // Off until Anjan's free Cloudflare account gives the site token (see docs/WORKFLOWS.md, "Turn on visitor counts").
+  // Counts only the real shop (acpanta.com), not Netlify previews.
+  var CF_ANALYTICS_TOKEN = '';
+  if (CF_ANALYTICS_TOKEN && /(^|\.)acpanta\.com$/.test(location.hostname)) {
+    var cfBeacon = document.createElement('script');
+    cfBeacon.defer = true;
+    cfBeacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    cfBeacon.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_ANALYTICS_TOKEN }));
+    document.head.appendChild(cfBeacon);
+  }
+
   var PRODUCTS = window.ACPANTA_PRODUCTS || [];
   var byId = {}; PRODUCTS.forEach(function (p) { byId[p.id] = p; p.sel = 0; });
   // Complete the look: each piece's natural partner (tee with its hoodie, and so on)
@@ -368,7 +380,7 @@
       '<h2 class="pdp-h">Details</h2><ul class="pdp-list">' + details.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' +
       (p.why ? '<p class="pdp-why">' + esc(p.why) + '</p>' : '') +
       (p.digital ? '<ul class="pdp-perks mono"><li>Emailed, no delivery needed</li><li>Valid 12 months</li><li>Secure checkout by Stripe</li></ul>' :
-      '<p class="dispatch-line">' + ICON.box + 'Packed by hand in London · dispatched in 1–2 working days · tracked</p>' +
+      '<p class="dispatch-line">' + ICON.box + 'Packed by hand · dispatched in 1–2 working days · tracked</p>' +
       '<p class="eta-line">' + ICON.cal + etaText() + '</p>' +
       '<ul class="pdp-perks mono"><li>Delivery ' + money(DELIVERY.fee) + ', free over ' + money(DELIVERY.freeOver) + '</li><li>14-day returns</li><li>Secure checkout by Stripe</li></ul>') +
       (p.digital ? '' :
@@ -880,7 +892,7 @@
       var look = completeTheLook();
       // Say so when the suggested piece would take the bag to free delivery
       var unlocks = look && ship && goods + look.p.price >= DELIVERY.freeOver;
-      extra.innerHTML = '<p class="batch-note">Batch 01 · 185 pieces</p><p class="dispatch-line">' + ICON.box + 'Packed by hand in London · dispatched in 1–2 working days · tracked</p>' +
+      extra.innerHTML = '<p class="batch-note">Batch 01 · 185 pieces</p><p class="dispatch-line">' + ICON.box + 'Packed by hand · dispatched in 1–2 working days · tracked</p>' +
         (bag.some(function (l) { return byId[l.id] && !byId[l.id].digital; }) ? '<p class="eta-line">' + ICON.cal + etaText() + '</p>' : '') +
         (look ? '<a class="xsell" href="' + productLink(look.p) + '"><span class="xsell-art">' + artFor(look.p, look.c) + '</span><span><b>Complete the look</b><span>' + esc(look.p.name) + ' · ' + esc(look.p.colors[look.c][0]) + ' · ' + money(look.p.price) + '</span>' +
           (unlocks ? '<span class="xsell-free">Adding it gets you free delivery</span>' : '') + '</span><span class="xsell-go">View →</span></a>' : '');
@@ -1190,7 +1202,7 @@
   var REFERRAL_CODE = 'FRIEND10', REFERRAL_READY = false;
   if ($('refer')) {
     var shopUrl = new URL('shop.html', location.href).href;
-    var rText = REFERRAL_READY ? 'I just got something from Acpanta, heavyweight tees and hoodies made in London. Use code ' + REFERRAL_CODE + ' for 10% off your first order: ' : 'I just got something from Acpanta, heavyweight tees and hoodies made in London. Have a look: ';
+    var rText = REFERRAL_READY ? 'I just got something from Acpanta, heavyweight tees and hoodies, packed by hand. Use code ' + REFERRAL_CODE + ' for 10% off your first order: ' : 'I just got something from Acpanta, heavyweight tees and hoodies, packed by hand. Have a look: ';
     $('refer-code').hidden = !REFERRAL_READY;
     $('refer-code').innerHTML = 'Your friend gets <b>10% off</b> their first order with code <b class="code">' + REFERRAL_CODE + '</b>';
     $('refer-wa').href = 'https://wa.me/?text=' + encodeURIComponent(rText + shopUrl);
@@ -1201,7 +1213,7 @@
     });
   }
 
-  // "Worn in London" lookbook (home page): real customer photos from lookbook.js, hidden until there are some
+  // "Worn by you" lookbook (home page): real customer photos from lookbook.js, hidden until there are some
   if ($('lookbook')) {
     var LOOK = (window.ACPANTA_LOOKBOOK || []).filter(function (l) { return l && l.photo && l.permission; });
     if (LOOK.length) {

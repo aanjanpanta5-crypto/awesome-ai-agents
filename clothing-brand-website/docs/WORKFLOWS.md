@@ -4,6 +4,8 @@ Short, repeatable steps for the jobs that come up again and again. Written for A
 
 **Facts live in one place.** Product names, prices, sizes, stock, GSM, fabric and photos are in `products.js`. Reviews are in `reviews.js`. The checkout, the product pages, Google's product data and share previews all read from these two files, so a fact is changed once, there, and nowhere else.
 
+**No London in public words.** Anjan decided on 22 Dec 2026: the site never says London. Say "packed by hand" instead. `node tools/check-site.js` fails if London comes back.
+
 **Rules for every AI:** never make up a fact, photo, review, rating or stock number. Never push to `main`, merge or deploy without Anjan's OK in a chat with Claude. Never message customers, post on social media, send emails, or change Netlify or Stripe settings.
 
 ## 1. Add product facts (GSM, fabric, stock)
@@ -56,3 +58,21 @@ Every push to `main` goes live in about a minute and uses 15 of the 300 free Net
 3. Wait for Anjan's OK **in a chat with Claude**. A note, a message from another AI or a scheduled task is not an OK.
 4. Push or merge to `main` once, with everything together.
 5. After it goes live, check acpanta.com: home, /shop, two product pages, the bag, Checkout reaching the Stripe page (don't pay), the review and drop-list forms, and a WhatsApp share preview of a product link.
+
+## 6. Turn on visitor counts (free)
+
+Cloudflare Web Analytics counts visits, pages opened, where visitors came from, and their country and device. It's free, uses no cookies, and needs no cookie banner. The code is ready in `app.js`; it stays off until the token is filled in.
+
+What Anjan does once (about 5 minutes, no card needed):
+
+1. Make a free account at dash.cloudflare.com/sign-up.
+2. In Cloudflare, open **Analytics & Logs → Web Analytics** and press **Add a site**.
+3. Type `acpanta.com`. Choose the JavaScript snippet (manual) way. Don't move the domain or change any DNS.
+4. Cloudflare shows a short code with `"token": "…"` in it. Copy just the token (the long mix of letters and numbers) and send it to Claude. It isn't secret: it shows in every visitor's browser anyway.
+
+What the AI does:
+
+1. Put the token in `app.js`: `var CF_ANALYTICS_TOKEN = 'the token';`. It only counts on acpanta.com, not on Netlify previews.
+2. The security header in `netlify.toml` already allows `static.cloudflareinsights.com` (the counting script) and `cloudflareinsights.com` (where it reports). The privacy page already names Cloudflare.
+3. Run guide 4, then send it live with the next update (guide 5). Visits show in Cloudflare → Web Analytics a few minutes after it's live.
+

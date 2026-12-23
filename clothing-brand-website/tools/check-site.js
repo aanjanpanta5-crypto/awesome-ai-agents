@@ -116,6 +116,18 @@ for (const r of REVIEWS) {
   if (/given it by Acpanta/i.test(r.how || '') && r.verified) notes.push(`Review by ${r.name}: gifted pieces can't be a verified purchase; check it`);
   if (r.reply && !r.replyDate) notes.push(`Review by ${r.name}: has a founder reply without a date (fine, just checking it was approved)`);
 }
+// Anjan's decision (22 Dec 2026): no London anywhere a visitor, Google or the chat assistant can see. "Packed by hand" instead.
+const PUBLIC_TEXT = [...pages, 'app.js', 'products.js', 'reviews.js', 'batch-01.js', 'lookbook.js', 'llms.txt', 'site.webmanifest', 'feed.xml', 'tools/make-feed.js', 'netlify/functions/chat.js', 'netlify/edge-functions/product-meta.js'];
+for (const f of PUBLIC_TEXT) {
+  if (!exists(f)) continue;
+  const n = (fs.readFileSync(path.join(ROOT, f), 'utf8').match(/london/gi) || []).length;
+  if (n) problems.push(`${f}: says London ${n} time(s); Anjan decided the site never says London (use "packed by hand")`);
+}
+// Free visitor counts (Cloudflare Web Analytics): code is ready in app.js, off until the token is in
+const cfToken = (/var CF_ANALYTICS_TOKEN = '([^']*)'/.exec(fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8')) || [])[1];
+const privacyNamesCloudflare = /Cloudflare/.test(fs.readFileSync(path.join(ROOT, 'privacy.html'), 'utf8'));
+if (cfToken === '') waiting.push('Visitor counts: the free Cloudflare Web Analytics token (docs/WORKFLOWS.md, guide 6). The privacy page already names Cloudflare, so add the token before going live, or take Cloudflare out of the privacy page');
+else if (cfToken && !privacyNamesCloudflare) problems.push('Visitor counts are on (Cloudflare token in app.js), but the privacy page doesn\'t say so');
 if (!REVIEWS.length) notes.push('Reviews: none on the site yet (Sam\'s gifted review waits for Anjan\'s OK on the exact words)');
 
 // ---------- 5. Stock ----------
