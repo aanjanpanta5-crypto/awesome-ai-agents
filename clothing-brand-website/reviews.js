@@ -28,6 +28,9 @@
      reply: 'Anjan\'s approved reply, word for word.', replyDate: 'YYYY-MM-DD' } */
 (function (root) {
   var REVIEWS = [
+    // Sam's gifted review: exact consented words, approved by Anjan on 23 Dec 2026 (via Muse in Jetpost). Keep the spelling as Sam wrote it.
+    { name: 'Sam', product: 'Zip Hoodie', rating: 5, size: 'M', height: '175 cm',
+      text: 'Quality is banging smoth soft feels so premium', gifted: true }
   ];
   if (typeof module !== 'undefined' && module.exports) module.exports = REVIEWS;
   else root.ACPANTA_REVIEWS = REVIEWS;
