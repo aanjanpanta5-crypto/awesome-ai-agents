@@ -1250,7 +1250,7 @@
     });
   }
 
-  // "Worn by you" lookbook (home page): real customer photos from lookbook.js, hidden until there are some
+  // "Worn by customers" lookbook (home page): real customer photos from lookbook.js, hidden until there are some
   if ($('lookbook')) {
     var LOOK = (window.ACPANTA_LOOKBOOK || []).filter(function (l) { return l && l.photo && l.permission; });
     if (LOOK.length) {

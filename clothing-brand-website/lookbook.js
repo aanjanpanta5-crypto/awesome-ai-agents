@@ -1,4 +1,4 @@
-/* "Worn by you": real customers wearing Acpanta, shown on the home page.
+/* "Worn by customers": real customers wearing Acpanta, shown on the home page.
    ONLY add photos you have permission to use. Put the photo in images/lookbook/ and add a line below.
 
    Example:
