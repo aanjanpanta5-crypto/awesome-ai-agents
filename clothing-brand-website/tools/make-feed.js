@@ -52,7 +52,7 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
   <channel>
     <title>Acpanta</title>
     <link>${SITE}</link>
-    <description>Acpanta heavyweight tees and hoodies, made in small batches and posted from London.</description>
+    <description>Acpanta heavyweight tees and hoodies, made in small batches and posted from the UK.</description>
 ${items.join('\n')}
   </channel>
 </rss>
