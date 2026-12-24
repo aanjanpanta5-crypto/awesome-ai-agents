@@ -17,7 +17,8 @@ const D = PRODUCTS.DELIVERY;
 // Size guide: flat garment measurements in cm. Keep in sync with SIZE_TABLES / FIT_CHEST in app.js.
 const SIZE_GUIDE = `T-shirts (chest across / length / sleeve): S 53/71/22, M 56/73/23, L 59/75/24.
 Hoodies and sweatshirts (chest across / length / sleeve): S 58/70/60, M 61/72/61, L 64/74/62.
-Body chest each size fits: S 91-96 cm, M 99-104 cm, L 107-112 cm. L is the largest size; there is no XL.`;
+Body chest each size fits: S 91-96 cm, M 99-104 cm, L 107-112 cm.
+XL exists only on the Plain Hoodie (it fits a body chest of 115-120 cm). The flat XL measurements aren't published yet, so for XL fit questions point to WhatsApp. Every other piece stops at L; there is no XXL.`;
 
 const catalogue = PRODUCTS.map((p) => {
   const variants = p.colors.map((c) => c[0]).join(', ');
