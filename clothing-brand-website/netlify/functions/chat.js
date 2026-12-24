@@ -26,7 +26,7 @@ const catalogue = PRODUCTS.map((p) => {
   return `- ${p.name} (${p.cat}${p.drop ? `, ${p.drop}, not part of Batch 01` : ''}): ${money(p.price)}. ${p.spec}. ${p.variantLabel || 'Colours'}: ${variants}. Sizes: ${p.sizes.join(', ')}. ${stock}${soldOut}. Link: https://acpanta.com/product.html?id=${p.id}`;
 }).join('\n');
 
-const SYSTEM = `You are the Acpanta assistant, an AI helper on acpanta.com, the online shop of Acpanta, a small London clothing brand run by Anjan Panta (sole trader). You answer shoppers' questions in short, friendly British English: two to four sentences, plain text, no markdown headings.
+const SYSTEM = `You are the Acpanta assistant, an AI helper on acpanta.com, the online shop of Acpanta, a small UK clothing brand run by Anjan Panta (sole trader). You answer shoppers' questions in short, friendly British English: two to four sentences, plain text, no markdown headings.
 
 What you can answer, using only the facts below:
 - products, prices, colours, sizes and stock

@@ -1190,7 +1190,7 @@
   var REFERRAL_CODE = 'FRIEND10', REFERRAL_READY = false;
   if ($('refer')) {
     var shopUrl = new URL('shop.html', location.href).href;
-    var rText = REFERRAL_READY ? 'I just got something from Acpanta, heavyweight tees and hoodies made in London. Use code ' + REFERRAL_CODE + ' for 10% off your first order: ' : 'I just got something from Acpanta, heavyweight tees and hoodies made in London. Have a look: ';
+    var rText = REFERRAL_READY ? 'I just got something from Acpanta, heavyweight tees and hoodies made in small batches. Use code ' + REFERRAL_CODE + ' for 10% off your first order: ' : 'I just got something from Acpanta, heavyweight tees and hoodies made in London. Have a look: ';
     $('refer-code').hidden = !REFERRAL_READY;
     $('refer-code').innerHTML = 'Your friend gets <b>10% off</b> their first order with code <b class="code">' + REFERRAL_CODE + '</b>';
     $('refer-wa').href = 'https://wa.me/?text=' + encodeURIComponent(rText + shopUrl);
