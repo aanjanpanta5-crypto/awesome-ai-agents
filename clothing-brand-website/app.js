@@ -726,12 +726,19 @@
       return '<button type="button" class="sw' + (c[2] ? ' sw-img' : '') + '" data-zi="' + k + '" style="' + look + '" aria-label="' + esc(c[0]) + '" aria-pressed="' + (k === Z.i) + '"></button>';
     }).join(''));
     applyZoom();
+    centreThumb();
+  }
+  // With many photos the little pictures scroll sideways; keep the one you are on in the middle
+  function centreThumb() {
+    var th = $('zoom-thumbs'), on = th && th.querySelector('[aria-pressed="true"][data-zv], [aria-pressed="true"]');
+    if (on && th.clientWidth) th.scrollLeft = on.offsetLeft - (th.clientWidth - on.offsetWidth) / 2;
   }
   function openZoom(p, card) {
     Z.p = p; Z.card = card;
     zoomEl.setAttribute('aria-label', p.name);
     showZoom(p.sel, card.classList.contains('pdp') ? p.view || 0 : 0);
     zoomEl.hidden = false;
+    centreThumb();
     document.documentElement.classList.add('no-scroll');
     $('zoom-close').focus();
   }

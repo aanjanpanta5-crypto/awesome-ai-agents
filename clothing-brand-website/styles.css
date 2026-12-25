@@ -2156,3 +2156,11 @@ header.site:has(.menu-btn) nav.main { display: none; }
   .sw::after { content: ""; position: absolute; inset: -11px; border-radius: 50%; }
   .save-btn-icon { width: 44px; height: 44px; }
 }
+
+/* Photo viewer on phones: the page stays exactly as wide as the screen, and many small photos scroll sideways
+   (before, 8 to 19 small photos made the viewer wider than the phone, so the big photo was cut off) */
+.zoom { grid-template-columns: minmax(0, 1fr); }
+.zoom-top, .zoom-bottom, .zoom-stage { min-width: 0; max-width: 100%; }
+.zoom-thumbs { position: relative; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 4px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.zoom-thumbs::-webkit-scrollbar { display: none; }
+.zoom-thumbs .sw, .zoom-views { flex: none; }
