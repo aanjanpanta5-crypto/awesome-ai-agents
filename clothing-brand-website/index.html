@@ -157,7 +157,7 @@
       <!-- The form stays closed until someone asks for it. Links to #review-form (from product pages) open it: see app.js. -->
       <details class="review-write" id="write-review">
       <summary class="btn btn-outline">Write a review</summary>
-      <form class="review-form" id="review-form" name="review" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="./#reviews">
+      <form class="review-form" id="review-form" name="review" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" action="./#reviews">
         <input type="hidden" name="form-name" value="review">
         <p class="hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <h3>Write a review</h3>
@@ -171,7 +171,9 @@
           <label>Size you bought<select name="size"><option value="">Choose</option><option>S</option><option>M</option><option>L</option></select></label>
           <label class="rv-wide">Email <small>Optional. Add the one you used at checkout to get the ✓ Verified buyer tick</small><input type="email" name="email" maxlength="120" autocomplete="email" placeholder="you@example.com"><small>Never shown on the site.</small></label>
           <label class="rv-wide">Your review<textarea name="review" required minlength="10" maxlength="1000" rows="5" placeholder="Fit, feel, quality, delivery..."></textarea></label>
+          <label class="rv-wide">Add a photo <small>Optional. You wearing it, or the piece itself</small><input type="file" name="photo" accept="image/*"></label>
         </div>
+        <label class="rv-consent" id="photo-ok" hidden><input type="checkbox" name="photo-permission" value="yes"> I took this photo or have permission to share it, anyone in it is happy to be shown, and Acpanta can show it on this website.</label>
         <label class="rv-consent"><input type="checkbox" name="consent" value="yes" required> I'm happy for my first name and initial, rating and review to be shown on this website.</label>
         <button class="btn btn-accent" type="submit">Send my review</button>
         <p class="form-msg" id="review-msg" role="status"></p>

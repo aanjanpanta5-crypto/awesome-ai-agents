@@ -113,6 +113,8 @@ for (const js of ['app.js', 'batch-01.js', 'lookbook.js']) {
 const everything = pages.map((f) => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n') + fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
 if (/aggregateRating/i.test(everything) && !REVIEWS.length) problems.push('Star rating data for Google is on the site, but there are no real reviews in reviews.js');
 for (const r of REVIEWS) {
+  if (r.photo && !exists(r.photo)) problems.push(`Review by ${r.name}: ${r.photo} is not in the folder`);
+  if (r.photo && r.photoOk !== true) notes.push(`Review by ${r.name}: has a photo but no permission (photoOk), so it stays hidden`);
   if (/given it by Acpanta/i.test(r.how || '') && r.verified) notes.push(`Review by ${r.name}: gifted pieces can't be a verified purchase; check it`);
   if (r.reply && !r.replyDate) notes.push(`Review by ${r.name}: has a founder reply without a date (fine, just checking it was approved)`);
 }

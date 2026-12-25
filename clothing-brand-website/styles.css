@@ -2169,3 +2169,20 @@ header.site:has(.menu-btn) nav.main { display: none; }
 @media (pointer: coarse) {
   .crumbs a { display: inline-block; padding-block: 14px; margin-block: -14px; }
 }
+
+/* Product page: delivery line, fabric facts; review photos */
+.pdp-free { margin: 0; font-size: .8rem; color: var(--accent); }
+.fabric-proof { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 20px; margin-block: 8px; }
+.fabric-proof .pdp-h { margin-top: 0; }
+.fabric-proof p { margin: 0 0 10px; }
+.fp-gsm b { font-size: 2.2rem; line-height: 1; }
+.fp-track { position: relative; height: 8px; background: var(--line); border-radius: 8px; margin-bottom: 8px; }
+.fp-track i { display: block; height: 100%; background: var(--accent); border-radius: 8px; }
+.fp-track span { position: absolute; top: -4px; width: 2px; height: 16px; background: var(--ink); }
+.fabric-proof .fp-key { font-size: .75rem; color: var(--muted); }
+.fp-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.fp-shots figure { margin: 0; }
+.fp-shots img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
+.fp-shots figcaption { font-size: .8rem; color: var(--muted); }
+.review-photo { width: 100%; max-height: 420px; object-fit: cover; border-radius: 8px; }
+.rv-consent[hidden] { display: none; }

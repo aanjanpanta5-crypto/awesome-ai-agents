@@ -308,6 +308,27 @@
   }
   // Pairs well with (product page): the natural partner piece, if it isn't sold out.
   // When the two together reach free delivery (and this piece alone doesn't), it says so: a true sum, worked out here.
+  // One true line under the price: this piece ships free, or how much more gets there
+  function freeLineHTML(p) {
+    if (p.digital) return '';
+    return '<p class="pdp-free mono">' + (reachesFree(p.price) ? '✓ Free delivery on this piece' :
+      'Delivery ' + money(DELIVERY.fee) + ' · add ' + money(Math.round((DELIVERY.freeOver - p.price) * 100) / 100) + ' more for free delivery') + '</p>';
+  }
+  // The fabric: weight on a scale, what it's made of, and real close-ups. Only facts from products.js.
+  // Hidden until the piece has its GSM. AI-made pictures are never shown here: they can't prove what the cloth looks like.
+  function fabricHTML(p) {
+    var g = gsmOf(p); if (p.digital || !g) return '';
+    var shots = viewsFor(p, p.sel).filter(function (v) { return v[2] !== 'ai' && /-(fabric|print|label)\.jpg$/.test(v[0]); });
+    var facts = (p.fabric ? [p.fabric] : []).concat((p.details || []).filter(function (d) { return /pre-shrunk|colour-fast|burr-free/i.test(d); }));
+    return '<section class="fabric-proof" aria-labelledby="fabric-h"><h2 class="pdp-h" id="fabric-h">The fabric</h2>' +
+      '<p class="fp-gsm"><b>' + g + '</b> GSM</p>' +
+      '<div class="fp-track" aria-hidden="true"><i style="width:' + Math.min(100, Math.round(g / 450 * 100)) + '%"></i><span style="left:' + Math.round(150 / 450 * 100) + '%"></span></div>' +
+      '<p class="fp-key mono">The line marks a typical light tee, about 150 GSM</p>' +
+      '<p>GSM means grams per square metre. The higher the number, the thicker and heavier the piece feels.</p>' +
+      (facts.length ? '<ul class="pdp-list">' + facts.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' : '') +
+      (shots.length ? '<div class="fp-shots">' + shots.map(function (v) { return '<figure><img src="' + v[0] + '" alt="' + esc(v[1]) + '" loading="lazy" decoding="async"><figcaption>' + esc(v[1]) + '</figcaption></figure>'; }).join('') + '</div>' : '') +
+      '</section>';
+  }
   function pairHTML(p) {
     var q = byId[PAIRS[p.id]];
     if (!q || isSoldOut(q)) return '';
@@ -371,7 +392,7 @@
       '<nav class="crumbs mono" aria-label="Breadcrumb"><a href="shop.html">Shop</a> / <a href="shop.html#' + slug(p.cat) + '">' + esc(p.cat) + '</a></nav>' +
       (p.digital ? '<p class="batch-label mono">Digital gift card</p>' : p.drop ? '<p class="batch-label mono">' + esc(p.drop) + '</p>' : '<p class="batch-label mono">Batch 01 · one of 185 pieces</p>') +
       '<h1>' + esc(p.name) + '</h1>' +
-      '<p class="pdp-price"><span class="price">' + money(p.price) + '</span></p>' +
+      '<p class="pdp-price"><span class="price">' + money(p.price) + '</span></p>' + freeLineHTML(p) +
       // Weight and fabric together in one bold line, only once the fabric is in products.js (e.g. "430 GSM · 100% cotton")
       '<p class="spec mono">' + p.spec + '</p>' + (p.fabric ? '<p class="pdp-fabric"><b>' + (gsmOf(p) ? gsmOf(p) + ' GSM · ' : 'Fabric: ') + esc(p.fabric) + '</b></p>' : '') + (p.model ? '<p class="pdp-model mono">' + esc(p.model) + '</p>' : '') + (p.sizeNote ? '<p class="pdp-model mono">' + esc(p.sizeNote) + '</p>' : '') + fitBoxHTML(p) + buyHTML(p) + saveBtn(p, 'save-btn') +
       (p.digital || p.noSizeFinder ? '' : '<details class="size-finder"><summary>' + ICON.ruler + 'Find my size</summary><div class="sf-body"><label>Your chest, measured around the fullest part<span class="sf-row"><input type="number" inputmode="decimal" min="20" max="160" step="0.5" data-sf-chest placeholder="e.g. 100"><select data-sf-unit aria-label="Unit"><option value="cm">cm</option><option value="in">in</option></select></span></label><p class="sf-out" data-sf-out aria-live="polite">Enter your chest to see your size.</p></div></details>') +
@@ -379,7 +400,7 @@
       '<div class="share-links">' + (p.digital ? '' : '<button type="button" class="share-link" data-story>' + ICON.image + ' Story image</button>') + (navigator.share ? '<button type="button" class="share-link share-native" data-share>' + SHARE_ICON + ' Share</button>' : '') + shareLinksHTML(p) + '</div></div>' +
       (p.digital ? '' : '<a class="wa-help" href="https://wa.me/447448795690?text=' + encodeURIComponent('Hi Acpanta, I\'m looking at the ' + p.name + ' and need sizing help.') + '" target="_blank" rel="noopener">' + ICON.chat + 'Need sizing help? Chat with us on WhatsApp</a>' +
       '<p class="pdp-guide"><a href="size-guide.html">Size guide</a></p>') +
-      restockHTML(p) + pairHTML(p) +
+      restockHTML(p) + pairHTML(p) + fabricHTML(p) +
       '<h2 class="pdp-h">Details</h2><ul class="pdp-list">' + details.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' +
       (p.why ? '<p class="pdp-why">' + esc(p.why) + '</p>' : '') +
       (p.digital ? '<ul class="pdp-perks mono"><li>Emailed, no delivery needed</li><li>Valid 12 months</li><li>Secure checkout by Stripe</li></ul>' :
@@ -402,6 +423,7 @@
     return '<article class="review-card"><div class="review-top"><span class="stars" aria-hidden="true">' + '★★★★★'.slice(0, full) + '<span class="stars-off">' + '★★★★★'.slice(full) + '</span></span>' +
       '<span class="sr-only">' + r.rating + ' out of 5 stars</span>' +
       (r.verified ? '<span class="verified mono">✓ Verified buyer</span>' : '') + (gifted ? '<span class="gifted mono">Gifted by Acpanta</span>' : '') + '</div>' +
+      (r.photo && r.photoOk === true ? '<img class="review-photo" src="' + esc(r.photo) + '" alt="' + esc(r.photoAlt || 'Photo sent with this review') + '" loading="lazy" decoding="async">' : '') +
       '<p class="review-text">' + esc(r.text) + '</p>' +
       '<p class="review-meta mono">' + esc(r.name || 'Customer') + (showProduct && r.product ? ' · ' + esc(r.product) : '') + (when ? ' · ' + when : '') + (r.how && !r.verified && !gifted ? ' · ' + esc(r.how) : '') + '</p>' +
       (r.height || r.size ? '<p class="review-fit mono">' + (r.height ? 'Height ' + esc(r.height) : '') + (r.height && r.size ? ' · ' : '') + (r.size ? 'Wears size ' + esc(r.size) : '') + '</p>' : '') +
@@ -1014,7 +1036,22 @@
 
   // Review form: sends to Netlify Forms. Reviews are checked against an order before going up.
   var rForm = $('review-form');
+  // Makes a smaller copy of the customer's photo on their own phone before it is sent: quicker to upload,
+  // under Netlify's 8 MB limit, and without the hidden location that phones save inside photos.
+  function smallPhoto(file) {
+    return createImageBitmap(file).then(function (im) {
+      var k = Math.min(1, 1600 / Math.max(im.width, im.height)), cv = document.createElement('canvas');
+      cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
+      cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+      return new Promise(function (ok, bad) { cv.toBlob(function (b) { if (b) ok(b); else bad(new Error('photo')); }, 'image/jpeg', 0.85); });
+    }).catch(function () { throw new Error('photo'); });
+  }
   if (rForm) {
+    // The photo permission box appears, and must be ticked, only when a photo is chosen
+    var rPhoto = rForm.elements.photo, rPerm = rForm.elements['photo-permission'];
+    var syncPhoto = function () { var has = rPhoto.files.length > 0; $('photo-ok').hidden = !has; rPerm.required = has; if (!has) rPerm.checked = false; };
+    rPhoto.addEventListener('change', syncPhoto);
+    rForm.addEventListener('reset', function () { setTimeout(syncPhoto, 0); });
     try { var rp = new URLSearchParams(location.search).get('review'), rs = rForm.querySelector('select[name=product]'); if (rp && rs) rs.value = rp; } catch (e) {}
     // The form sits closed behind a "Write a review" button. A link to #review-form or #write-review
     // (product pages use index.html?review=Name#review-form) opens it and scrolls to it.
@@ -1031,15 +1068,18 @@
       msg.className = 'form-msg';
       if (!rForm.checkValidity()) { rForm.reportValidity(); return; }
       btn.disabled = true; msg.textContent = 'Sending…';
-      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(new FormData(rForm)).toString() })
+      var data = new FormData(rForm), pic = rPhoto.files[0];
+      data.delete('photo');
+      (pic ? smallPhoto(pic).then(function (b) { data.append('photo', b, 'review-photo.jpg'); }) : Promise.resolve())
+        .then(function () { return fetch('/', { method: 'POST', body: data }); })
         .then(function (r) { if (!r.ok) throw new Error('bad'); })
         .then(function () {
           rForm.reset(); msg.className = 'form-msg ok';
           msg.textContent = 'Thank you. We’ll check it against your order and post it here soon.';
         })
-        .catch(function () {
+        .catch(function (err) {
           msg.className = 'form-msg err';
+          if (err && err.message === 'photo') { msg.textContent = 'We couldn’t read that photo. Try a JPG or PNG, or send your review without it.'; return; }
           msg.innerHTML = 'Sorry, that didn’t send. Please try again, or send your review on <a href="https://wa.me/447448795690" target="_blank" rel="noopener">WhatsApp</a>.';
         })
         .then(function () { btn.disabled = false; });

@@ -43,6 +43,20 @@
   to = "/shop.html"
   status = 301
 
+# DRAFT creator page: hidden until Anjan approves the terms on it. To publish: remove these two rules,
+# the noindex tag and the highlights in creators.html, name the form in privacy.html, and link it in the footers.
+[[redirects]]
+  from = "/creators"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/creators.html"
+  to = "/404"
+  status = 404
+  force = true
+
 # Build scripts are for deploys only, not for visitors
 [[redirects]]
   from = "/tools/*"

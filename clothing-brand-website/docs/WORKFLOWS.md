@@ -34,6 +34,7 @@ Photos are product-only: laid flat or on a hanger, no model.
 1. Only a review a real person sent, word for word. Never write or edit one.
 2. Add it to `reviews.js` with first name and initial only.
 3. `verified: true` only after finding the order in Stripe (Payments) and checking the name and product match.
+   Photo sent too? Only if they ticked the photo box: make it with `tools/prepare-photos.sh`, then add `photo: 'images/NAME.jpg', photoOk: true`.
 4. Given the piece for free? `gifted: true`. The site shows "Gifted by Acpanta", as UK law expects.
 5. A founder reply goes in `reply` only after Anjan approves the exact words.
 6. No star rating data for Google until real reviews are on the page.
