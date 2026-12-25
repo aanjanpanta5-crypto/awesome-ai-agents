@@ -33,7 +33,7 @@ export default async (request, context) => {
     const title = base.includes('£') ? `${base} · Acpanta` : `${base} · ${price} · Acpanta`;
     const desc = p.digital
       ? `${p.name} from Acpanta. Emailed within 1 working day, valid for 12 months.`
-      : `${p.seoDesc || `${p.name} by Acpanta. ${p.spec}.`} ${price}. Free delivery over £35 in Great Britain and 14-day returns.`;
+      : `${p.seoDesc || `${p.name} by Acpanta. ${p.spec}.`} ${price}. Free delivery from £34.99 in Great Britain and 14-day returns.`;
     const image = p.photo ? `${site}/${p.photo.replace('.jpg', '-large.jpg')}` : `${site}/og-image.jpg`;
 
     let html = await response.text();

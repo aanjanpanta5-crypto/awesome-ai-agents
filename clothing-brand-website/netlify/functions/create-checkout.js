@@ -96,10 +96,10 @@ exports.handler = async (event) => {
   params.append('custom_fields[0][text][maximum_length]', '200');
   // Gift-card-only orders are emailed, so they skip the delivery address
   const physical = items.some((item) => !(find(item.id) && find(item.id).digital));
-  // £3.99 delivery, free when the clothing comes to £35 or more (same rule as the bag, from products.js)
+  // £3.99 delivery, free when the clothing comes to £34.99 or more (same rule as the bag, from products.js)
   const D = PRODUCTS.DELIVERY;
   const goods = items.reduce((a, item) => { const p = find(item.id); return a + (p && !p.digital ? p.price * Number(item.qty) : 0); }, 0);
-  const shipPence = goods >= D.freeOver ? 0 : Math.round(D.fee * 100);
+  const shipPence = Math.round(goods * 100) >= Math.round(D.freeOver * 100) ? 0 : Math.round(D.fee * 100);
   if (physical) {
   params.append('shipping_address_collection[allowed_countries][0]', 'GB');
   params.append('shipping_options[0][shipping_rate_data][type]', 'fixed_amount');
@@ -112,7 +112,7 @@ exports.handler = async (event) => {
   params.append('shipping_options[0][shipping_rate_data][delivery_estimate][maximum][unit]', 'business_day');
   params.append('shipping_options[0][shipping_rate_data][delivery_estimate][maximum][value]', '6');
   }
-  params.append('custom_text[submit][message]', 'Free delivery over £35 in Great Britain. 14 days to return. See acpanta.com/returns.html');
+  params.append('custom_text[submit][message]', 'Free delivery from £34.99 in Great Britain. 14 days to return. See acpanta.com/returns.html');
 
   let res;
   try {

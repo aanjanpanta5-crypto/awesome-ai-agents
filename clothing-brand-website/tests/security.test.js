@@ -71,6 +71,11 @@ test('delivery: shown fee below the free-delivery limit, free at or above it', a
   assert.equal(sent.params.get('shipping_options[0][shipping_rate_data][fixed_amount][amount]'), String(Math.round(D.fee * 100)));
   sent = null; await call([{ ...ok, qty: 3 }]); // three tees, over the limit
   assert.equal(sent.params.get('shipping_options[0][shipping_rate_data][fixed_amount][amount]'), '0');
+  sent = null; await call([{ id: 'plain-hoodie', size: 'L', color: 0, qty: 1 }]); // one £34.99 hoodie: free delivery starts at £34.99
+  assert.equal(D.freeOver, 34.99);
+  assert.equal(sent.params.get('shipping_options[0][shipping_rate_data][fixed_amount][amount]'), '0');
+  sent = null; await call([{ ...ok, qty: 2 }]); // two £15.99 tees = £31.98, still under
+  assert.equal(sent.params.get('shipping_options[0][shipping_rate_data][fixed_amount][amount]'), String(Math.round(D.fee * 100)));
 });
 
 test('checkout only ships to the UK and promises 3 to 6 working days', async () => {

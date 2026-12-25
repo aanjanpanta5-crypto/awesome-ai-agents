@@ -293,8 +293,8 @@ Heavyweight Sweatshirt: 320 GSM, soft structured drape, for the steady days.`, s
     return p.colors.length > 0;
   });
   PRODUCTS.WAITING = WAITING;
-  // UK delivery: £3.99, free when the clothing in the order comes to £35 or more (before discount codes)
-  PRODUCTS.DELIVERY = { fee: 3.99, freeOver: 35 };
+  // UK delivery: £3.99, free when the clothing in the order comes to £34.99 or more (before discount codes)
+  PRODUCTS.DELIVERY = { fee: 3.99, freeOver: 34.99 }; // free delivery from £34.99 (Anjan, 25 Dec 2026): one £34.99 hoodie ships free
   // THE STORY shown under every product page. Write it between the backticks (a blank line starts a new paragraph).
   // Leave it empty and the section stays hidden. To give one piece its own story, add  story: `...`  to that piece.
   PRODUCTS.STORY = ``;

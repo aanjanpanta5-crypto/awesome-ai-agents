@@ -61,7 +61,9 @@
     'pleasures-hoodie': 'logo-tee', 'take-the-risk-hoodie': 'logo-tee', 'plain-hoodie': 'logo-tee', 'boxy-jeans': 'logo-tee',
     'plain-tee': 'zip-hoodie', 'reborn-tee': 'zip-hoodie', 'tiger-tee': 'zip-hoodie', 'phoenix-tee': 'zip-hoodie', 'lotus-tee': 'zip-hoodie',
     'richest-hoodie': 'logo-tee', 'gangster-hoodie': 'logo-tee' };
-  var DELIVERY = PRODUCTS.DELIVERY || { fee: 3.99, freeOver: 35 };
+  var DELIVERY = PRODUCTS.DELIVERY || { fee: 3.99, freeOver: 34.99 };
+  // Free delivery is worked out in pence, so sums like 15.99 + 19 never miss by a rounding crumb
+  function reachesFree(pounds) { return Math.round(pounds * 100) >= Math.round(DELIVERY.freeOver * 100); }
   var money = function (n) { return '£' + (n % 1 ? n.toFixed(2) : n); };
   window.ACPANTA_MONEY = money;
   var $ = function (id) { return document.getElementById(id); };
@@ -269,7 +271,7 @@
       p.sizes.map(function (s) { var left = sizeLeft(p, s); return sizeSoldOut(p, s) ? '<option value="' + s + '" disabled>' + s + ' (sold out)</option>' : '<option value="' + s + '">' + s + (left !== null && left <= 5 ? ' (' + left + ' left)' : '') + '</option>'; }).join('') + '</select>' +
       (isSoldOut(p) ? '<button class="add" data-add disabled aria-disabled="true">Sold out</button>' : '<button class="add" data-add>Add to bag</button>') + '</div>' +
       // Delivery and returns right under Add to bag, so nobody has to scroll to find them
-      (p.digital ? '' : '<p class="buy-assure mono">Delivery ' + money(DELIVERY.fee) + ', free over ' + money(DELIVERY.freeOver) + ' · Great Britain · <a href="returns.html">14-day returns</a></p>') +
+      (p.digital ? '' : '<p class="buy-assure mono">Delivery ' + money(DELIVERY.fee) + ', free from ' + money(DELIVERY.freeOver) + ' · Great Britain · <a href="returns.html">14-day returns</a></p>') +
       (isSoldOut(p) || (p.soldOut || []).length ? '<a class="notify-link mono" href="https://wa.me/447448795690?text=' +
         encodeURIComponent('Hi Acpanta, please tell me when the ' + p.name + ' is back' + (isSoldOut(p) ? '' : ' in ' + p.soldOut.join('/')) + '.') +
         '" target="_blank" rel="noopener">' + (isSoldOut(p) ? 'Sold out. Tell me when it\'s back' : (p.soldOut.join(', ') + ' sold out. Tell me when it\'s back')) + '</a>' : '');
@@ -291,7 +293,7 @@
   // Delivery and returns in full on the product page, word for word from returns.html (change both together)
   function policyHTML() {
     return '<details class="pdp-policy"><summary>Delivery</summary><ul>' +
-      '<li>' + money(DELIVERY.fee) + ', free on orders over ' + money(DELIVERY.freeOver) + '</li>' +
+      '<li>' + money(DELIVERY.fee) + ', free on orders from ' + money(DELIVERY.freeOver) + '</li>' +
       '<li>Great Britain only (England, Scotland and Wales). Not Northern Ireland, the Channel Islands or the Isle of Man yet</li>' +
       '<li>Packed by hand and dispatched within 1–2 working days</li>' +
       '<li>Tracked with Royal Mail or Evri, 2–4 working days from dispatch. Your tracking link comes by email</li>' +
@@ -311,7 +313,7 @@
     if (!q || isSoldOut(q)) return '';
     var ci = q.colors[p.sel] && p.variantLabel !== 'Design' ? p.sel : 0;
     var both = Math.round((p.price + q.price) * 100) / 100;
-    var free = !p.digital && !q.digital && p.price < DELIVERY.freeOver && both >= DELIVERY.freeOver;
+    var free = !p.digital && !q.digital && !reachesFree(p.price) && reachesFree(both);
     return '<a class="pair-card" href="' + productLink(q) + (ci ? '&c=' + ci : '') + '"><span class="pair-art">' + artFor(q, ci) + '</span>' +
       '<span><span class="mono pair-kicker">Pairs well with</span><b>' + esc(q.name) + '</b><span>' + esc(q.colors[ci][0]) + ' · ' + money(q.price) + '</span>' +
       (free ? '<em class="pair-free">Both for ' + money(both) + ' · free delivery</em>' : '') + '</span><span aria-hidden="true">→</span></a>';
@@ -383,7 +385,7 @@
       (p.digital ? '<ul class="pdp-perks mono"><li>Emailed, no delivery needed</li><li>Valid 12 months</li><li>Secure checkout by Stripe</li></ul>' :
       '<p class="dispatch-line">' + ICON.box + 'Packed by hand · dispatched in 1–2 working days · tracked</p>' +
       '<p class="eta-line">' + ICON.cal + etaText() + '</p>' +
-      '<ul class="pdp-perks mono"><li>Delivery ' + money(DELIVERY.fee) + ', free over ' + money(DELIVERY.freeOver) + '</li><li>14-day returns</li><li>Secure checkout by Stripe</li></ul>' +
+      '<ul class="pdp-perks mono"><li>Delivery ' + money(DELIVERY.fee) + ', free from ' + money(DELIVERY.freeOver) + '</li><li>14-day returns</li><li>Secure checkout by Stripe</li></ul>' +
       policyHTML()) +
       (p.digital ? '' : p.care === 'label' ?
       '<div class="pdp-care"><h2 class="pdp-h">Care</h2><p>Always check the care label.</p></div>' :
@@ -600,7 +602,7 @@
             itemCondition: 'https://schema.org/NewCondition',
             seller: { '@type': 'Organization', name: 'Acpanta' },
             shippingDetails: P0.digital ? undefined : { '@type': 'OfferShippingDetails',
-              shippingRate: { '@type': 'MonetaryAmount', value: P0.price >= DELIVERY.freeOver ? 0 : DELIVERY.fee, currency: 'GBP' },
+              shippingRate: { '@type': 'MonetaryAmount', value: reachesFree(P0.price) ? 0 : DELIVERY.fee, currency: 'GBP' },
               shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'GB' },
               deliveryTime: { '@type': 'ShippingDeliveryTime',
                 handlingTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 2, unitCode: 'DAY' },
@@ -618,7 +620,7 @@
         document.head.appendChild(bc);
       } catch (err) {}
       var md = document.querySelector('meta[name="description"]');
-      if (md) md.setAttribute('content', P0.name + ' by Acpanta. ' + P0.spec + '. ' + money(P0.price) + ', free delivery over £35 in Great Britain and 14-day returns.');
+      if (md) md.setAttribute('content', P0.name + ' by Acpanta. ' + P0.spec + '. ' + money(P0.price) + ', free delivery from £34.99 in Great Britain and 14-day returns.');
       pdpEl.addEventListener('click', onCardClick);
       pdpEl.addEventListener('change', onCardChange);
       pdpEl.addEventListener('pointerdown', onSwipeStart);
@@ -892,13 +894,13 @@
         '<span class="price">' + money(p.price * l.qty) + '</span></div>';
     }).join('') : '<p class="empty">Your bag is empty. Pick a size on any piece and add it here.</p>';
     var extra = $('bag-extra');
-    // Delivery: £3.99, free once the clothing (not gift cards) reaches £35
+    // Delivery: £3.99, free once the clothing (not gift cards) reaches £34.99
     var goods = bag.reduce(function (a, l) { return a + (byId[l.id].digital ? 0 : l.qty * byId[l.id].price); }, 0);
-    var ship = goods === 0 ? 0 : goods >= DELIVERY.freeOver ? 0 : DELIVERY.fee;
+    var ship = goods === 0 ? 0 : reachesFree(goods) ? 0 : DELIVERY.fee;
     if (extra) {
       var look = completeTheLook();
       // Say so when the suggested piece would take the bag to free delivery
-      var unlocks = look && ship && goods + look.p.price >= DELIVERY.freeOver;
+      var unlocks = look && ship && reachesFree(goods + look.p.price);
       extra.innerHTML = '<p class="batch-note">Batch 01 · 185 pieces</p><p class="dispatch-line">' + ICON.box + 'Packed by hand · dispatched in 1–2 working days · tracked</p>' +
         (bag.some(function (l) { return byId[l.id] && !byId[l.id].digital; }) ? '<p class="eta-line">' + ICON.cal + etaText() + '</p>' : '') +
         (look ? '<a class="xsell" href="' + productLink(look.p) + '"><span class="xsell-art">' + artFor(look.p, look.c) + '</span><span><b>Complete the look</b><span>' + esc(look.p.name) + ' · ' + esc(look.p.colors[look.c][0]) + ' · ' + money(look.p.price) + '</span>' +
@@ -907,7 +909,7 @@
     $('subtotal').textContent = money(sub);
     $('shipping').textContent = sub === 0 ? '—' : goods === 0 ? 'Emailed' : ship ? money(ship) : 'Free';
     $('total').textContent = money(Math.round((sub + ship) * 100) / 100);
-    // Free delivery progress: how far the clothing in the bag is from £35, as words and a bar
+    // Free delivery progress: how far the clothing in the bag is from £34.99, as words and a bar
     var away = $('free-away');
     if (!away) { away = document.createElement('p'); away.id = 'free-away'; away.className = 'free-away mono'; $('shipping').parentNode.insertAdjacentElement('afterend', away); }
     away.innerHTML = !goods ? '' : ship
