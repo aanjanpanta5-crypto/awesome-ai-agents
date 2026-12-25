@@ -36,8 +36,20 @@
   function isSoldOut(p) { return typeof p.stock === 'number' && p.stock <= 0; }
   function sizeLeft(p, s) { return p.sizeStock && typeof p.sizeStock[s] === 'number' ? p.sizeStock[s] : null; }
   function sizeSoldOut(p, s) { return isSoldOut(p) || (p.soldOut || []).indexOf(s) !== -1 || sizeLeft(p, s) === 0; }
+  // Sale: only when products.js has a real old price (was). See the note there.
+  function onSale(p) { return typeof p.was === 'number' && p.was > p.price; }
+  function priceHTML(p) {
+    if (!onSale(p)) return '<span class="price">' + money(p.price) + '</span>';
+    return '<span class="price is-sale"><span class="sr-only">Now </span>' + money(p.price) + '</span> <s class="was-price"><span class="sr-only">Was </span>' + money(p.was) + '</s>';
+  }
+  // Stock in plain words, only when products.js has a real number for the piece
+  function stockHTML(p) {
+    if (p.digital || typeof p.stock !== 'number') return '';
+    return p.stock <= 0 ? '<span class="st-out">Sold out</span>' : p.stock <= 5 ? '<span class="st-low">Only ' + p.stock + ' left</span>' : '<span class="st-in">In stock</span>';
+  }
   function badgeFor(p) {
     if (isSoldOut(p)) return 'Sold out';
+    if (onSale(p)) return 'Sale -' + Math.round((1 - p.price / p.was) * 100) + '%';
     if (typeof p.stock === 'number' && p.stock <= 5) return 'Only ' + p.stock + ' left';
     return p.badge || '';
   }
@@ -242,13 +254,21 @@
     copyLink(p);
   }
   function cardHTML(p, el) { return el && el.classList.contains('pdp') ? pdpHTML(p) : card(p); }
-  function badgeHTML(p) { return badgeFor(p) ? '<span class="badge mono' + (/^Only/.test(badgeFor(p)) ? '' : ' holo') + '">' + badgeFor(p) + '</span>' : ''; }
+  function badgeHTML(p) { return badgeFor(p) ? '<span class="badge mono' + (/^(Only|Sale)/.test(badgeFor(p)) ? '' : ' holo') + '">' + badgeFor(p) + '</span>' : ''; }
   // Estimated delivery dates: post in 1-2 working days, then 2-4 working days with Royal Mail (weekends skipped)
-  function addWorkingDays(d, n) { d = new Date(d); while (n > 0) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) n--; } return d; }
+  // UK bank holidays (England and Wales, gov.uk) don't count as working days. Add 2028 before the end of 2027.
+  var BANK_HOLIDAYS = ['2026-12-25', '2026-12-28', '2027-01-01', '2027-03-26', '2027-03-29', '2027-05-03', '2027-05-31', '2027-08-30', '2027-12-27', '2027-12-28', '2028-01-03'];
+  function isWorkingDay(d) {
+    var two = function (x) { return (x < 10 ? '0' : '') + x; };
+    return d.getDay() % 6 !== 0 && BANK_HOLIDAYS.indexOf(d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate())) === -1;
+  }
+  function addWorkingDays(d, n) { d = new Date(d); while (n > 0) { d.setDate(d.getDate() + 1); if (isWorkingDay(d)) n--; } return d; }
   function etaText() {
     var now = new Date(), f = function (d) { return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); };
     return 'Estimated delivery: <b>' + f(addWorkingDays(now, 3)) + ' – ' + f(addWorkingDays(now, 6)) + '</b>';
   }
+  // Home and shop: "Order today" with the real estimated dates, in place of "3 to 6 working days"
+  [].forEach.call(document.querySelectorAll('[data-eta]'), function (el) { el.innerHTML = etaText().replace('Estimated delivery:', 'Order today, estimated delivery'); });
   // Colour/design swatches, size measurements, size picker and Add to bag (product cards and product pages)
   function buyHTML(p) {
     var c = p.colors[p.sel];
@@ -344,8 +364,9 @@
     return '<article class="card" data-id="' + p.id + '">' +
       '<div class="art' + (viewsFor(p, p.sel).length ? ' has-photo' : '') + '"><a class="art-link" href="' + productLink(p) + '" aria-label="View ' + esc(p.name) + '"></a>' + badgeHTML(p) + artFor(p, p.sel) +
       saveBtn(p, 'save-btn-icon') + '</div>' +
-      '<div class="card-top"><h3><a href="' + productLink(p) + '">' + p.name + '</a></h3><span class="price">' + money(p.price) + '</span></div>' +
+      '<div class="card-top"><h3><a href="' + productLink(p) + '">' + p.name + '</a></h3><span class="card-prices">' + priceHTML(p) + '</span></div>' +
       '<p class="spec mono">' + p.spec + '</p>' +
+      '<p class="card-facts">' + [stockHTML(p), !p.digital && reachesFree(p.price) ? '<span class="st-free">Free delivery</span>' : ''].filter(Boolean).join(' · ') + '</p>' +
       (p.details ? '<details class="pdetails"><summary>Details</summary><ul>' + p.details.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul></details>' : '') +
       buyHTML(p) + '<a class="view-link mono" href="' + productLink(p) + '">View details</a></article>';
   }
@@ -392,7 +413,7 @@
       '<nav class="crumbs mono" aria-label="Breadcrumb"><a href="shop.html">Shop</a> / <a href="shop.html#' + slug(p.cat) + '">' + esc(p.cat) + '</a></nav>' +
       (p.digital ? '<p class="batch-label mono">Digital gift card</p>' : p.drop ? '<p class="batch-label mono">' + esc(p.drop) + '</p>' : '<p class="batch-label mono">Batch 01 · one of 185 pieces</p>') +
       '<h1>' + esc(p.name) + '</h1>' +
-      '<p class="pdp-price"><span class="price">' + money(p.price) + '</span></p>' + freeLineHTML(p) +
+      '<p class="pdp-price">' + priceHTML(p) + '</p>' + (stockHTML(p) ? '<p class="card-facts">' + stockHTML(p) + '</p>' : '') + freeLineHTML(p) +
       // Weight and fabric together in one bold line, only once the fabric is in products.js (e.g. "430 GSM · 100% cotton")
       '<p class="spec mono">' + p.spec + '</p>' + (p.fabric ? '<p class="pdp-fabric"><b>' + (gsmOf(p) ? gsmOf(p) + ' GSM · ' : 'Fabric: ') + esc(p.fabric) + '</b></p>' : '') + (p.model ? '<p class="pdp-model mono">' + esc(p.model) + '</p>' : '') + (p.sizeNote ? '<p class="pdp-model mono">' + esc(p.sizeNote) + '</p>' : '') + fitBoxHTML(p) + buyHTML(p) + saveBtn(p, 'save-btn') +
       (p.digital || p.noSizeFinder ? '' : '<details class="size-finder"><summary>' + ICON.ruler + 'Find my size</summary><div class="sf-body"><label>Your chest, measured around the fullest part<span class="sf-row"><input type="number" inputmode="decimal" min="20" max="160" step="0.5" data-sf-chest placeholder="e.g. 100"><select data-sf-unit aria-label="Unit"><option value="cm">cm</option><option value="in">in</option></select></span></label><p class="sf-out" data-sf-out aria-live="polite">Enter your chest to see your size.</p></div></details>') +
@@ -486,8 +507,14 @@
       }).catch(function () {});
     } catch (e) { /* no counts, no problem */ }
   }
+  // The closed Filter button says what is switched on, so nobody wonders where pieces went
+  function filterLabel() {
+    var on = [active === 'All' ? '' : active, sizeActive ? 'Size ' + sizeActive : '', sortBy === 'featured' ? '' : sortBy === 'price-asc' ? 'Low to high' : 'High to low'].filter(Boolean);
+    if ($('filter-on')) $('filter-on').textContent = on.length ? on.join(' · ') : '';
+  }
   function renderGrid() {
     if (!grid) return;
+    filterLabel();
     var list = grid.hasAttribute('data-saved')
       ? SAVED.map(function (id) { return byId[id]; }).filter(Boolean)
       : grid.hasAttribute('data-related')

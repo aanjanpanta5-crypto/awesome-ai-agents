@@ -23,7 +23,7 @@ const staticCard = (p) => {
   const photo = lead ? lead[0] : (p.colors.find((c) => c[2]) || [])[2] || ((((p.gallery || {})[first[0]] || [])[0]) || [])[0];
   const link = `product.html?id=${encodeURIComponent(p.id)}`;
   return `<article class="card static-card"><a href="${link}">${photo ? `<picture><source srcset="${esc(photo.replace(/\.jpg$/, '.webp'))}" type="image/webp"><img src="${esc(photo)}" alt="${esc(p.name)}" width="400" height="500" loading="lazy"></picture>` : ''}</a>` +
-    `<div class="card-top"><h3><a href="${link}">${esc(p.name)}</a></h3><span class="price">${money(p.price)}</span></div><p class="spec">${esc(p.spec)}</p></article>`;
+    `<div class="card-top"><h3><a href="${link}">${esc(p.name)}</a></h3>${p.was > p.price ? `<span class="card-prices"><span class="price is-sale">${money(p.price)}</span> <s class="was-price">${money(p.was)}</s></span>` : `<span class="price">${money(p.price)}</span>`}</div><p class="spec">${esc(p.spec)}</p></article>`;
 };
 for (const file of ['shop.html', 'index.html']) {
   const f = path.join(__dirname, '..', file);
@@ -47,4 +47,17 @@ for (const file of ['shop.html', 'index.html']) {
   xml = xml.replace('</urlset>', `${lines}\n</urlset>`);
   fs.writeFileSync(f, xml);
   console.log(`sitemap.xml: ${PRODUCTS.filter((p) => !p.digital).length} product links`);
+}
+
+// Writes the real reviews into the home page too, so Google and readers without JavaScript don't see "No reviews yet"
+{
+  const REVIEWS = require('../reviews.js').filter((r) => r && r.text && r.rating >= 1 && r.rating <= 5);
+  const f = path.join(__dirname, '..', 'index.html');
+  const html = fs.readFileSync(f, 'utf8');
+  const area = /(<div class="review-list" id="review-list">)[\s\S]*?(<\/div><!-- \/review-list -->)/;
+  if (REVIEWS.length && area.test(html)) {
+    const cards = REVIEWS.map((r) => `<article class="review-card"><p>${r.rating} out of 5 stars${r.gifted || r.how === 'I was given it by Acpanta' ? ' · Gifted by Acpanta' : r.verified ? ' · Verified buyer' : ''}</p><p class="review-text">${esc(r.text)}</p><p class="review-meta mono">${esc(r.name || 'Customer')} · ${esc(r.product || '')}</p></article>`).join('');
+    fs.writeFileSync(f, html.replace(area, (m, a, b) => a + cards + b));
+    console.log(`index.html: ${REVIEWS.length} review(s) written for readers without JavaScript`);
+  }
 }

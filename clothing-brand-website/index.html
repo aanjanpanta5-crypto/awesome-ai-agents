@@ -73,6 +73,7 @@
     <ul class="wrap mono" aria-label="Delivery, returns, packing and payment">
       <li>Free delivery from £34.99 in Great Britain</li>
       <li><a href="returns.html">14-day returns</a></li>
+      <li data-eta>Delivery in 3 to 6 working days</li>
       <li>Packed by hand</li>
       <li>Secure checkout by Stripe: card, Apple Pay or Google Pay</li>
     </ul>
@@ -98,6 +99,45 @@
         <div class="acp-progress-track" role="progressbar" aria-label="Pieces left in Batch 01" aria-valuemin="0" aria-valuemax="185"><div class="acp-progress-fill" data-batch-fill></div></div>
         <div class="acp-batch-sub">Our first batch is just 185 pieces across every style. We update this count as pieces sell.</div>
       </div>
+    </div>
+  </section>
+
+  <section id="reviews" class="reviews">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Customer reviews</h2>
+          <p>Anyone can write a review. A green ✓ Verified buyer tick means we matched it to a real order. We read each review before it goes up, to keep out spam and abuse.</p>
+        </div>
+        <div class="review-summary" id="review-summary" aria-live="polite"></div>
+      </div>
+      <div class="review-list" id="review-list"><article class="review-card"><p>5 out of 5 stars · Gifted by Acpanta</p><p class="review-text">Quality is banging smoth soft feels so premium</p><p class="review-meta mono">Sam · Zip Hoodie</p></article></div><!-- /review-list -->
+
+      <!-- The form stays closed until someone asks for it. Links to #review-form (from product pages) open it: see app.js. -->
+      <details class="review-write" id="write-review">
+      <summary class="btn btn-outline">Write a review</summary>
+      <form class="review-form" id="review-form" name="review" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" action="./#reviews">
+        <input type="hidden" name="form-name" value="review">
+        <p class="hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <h3>Write a review</h3>
+        <p class="review-form-note">Tried or bought an Acpanta piece? Tell everyone what you think. Friends and family can write one too, but only if you've really tried the piece, and please say how you know it. We read every review before it goes up, usually within a few days. If you bought from us and add your order email, we'll mark it ✓ Verified buyer.</p>
+        <fieldset class="rv-rating"><legend>Your rating</legend><div class="rv-stars"><input type="radio" id="rv-star5" name="rating" value="5" required><label for="rv-star5" title="5 stars">★<span class="sr-only">5 stars</span></label><input type="radio" id="rv-star4" name="rating" value="4" required><label for="rv-star4" title="4 stars">★<span class="sr-only">4 stars</span></label><input type="radio" id="rv-star3" name="rating" value="3" required><label for="rv-star3" title="3 stars">★<span class="sr-only">3 stars</span></label><input type="radio" id="rv-star2" name="rating" value="2" required><label for="rv-star2" title="2 stars">★<span class="sr-only">2 stars</span></label><input type="radio" id="rv-star1" name="rating" value="1" required><label for="rv-star1" title="1 star">★<span class="sr-only">1 star</span></label></div></fieldset>
+        <div class="rv-grid">
+          <label>First name and initial<input name="name" required maxlength="40" autocomplete="name" placeholder="e.g. Sam T."></label>
+          <label>Which piece is it about?<select name="product" required><option value="">Choose one</option><option>Logo Tee</option><option>Plain Tee</option><option>Reborn Tee</option><option>Tiger Tee</option><option>Phoenix Tee</option><option>Lotus Tee</option><option>Boxy Hoodie</option><option>Plain Hoodie</option><option>Pleasures Hoodie</option><option>Take The Risk Hoodie</option><option>Richest Hoodie</option><option>Gangster Hoodie</option><option>Zip Hoodie</option><option>Heavyweight Sweatshirt</option><option>Boxy Fit Jeans</option></select></label>
+          <label>How do you know this piece?<select name="how" required><option value="">Choose one</option><option>I bought it</option><option>I was given it by Acpanta</option><option>I tried it on or wore it</option></select></label>
+          <label>Your height <small>Optional, helps others with fit</small><input name="height" maxlength="20" placeholder="e.g. 5ft 10in or 178 cm"></label>
+          <label>Size you bought<select name="size"><option value="">Choose</option><option>S</option><option>M</option><option>L</option></select></label>
+          <label class="rv-wide">Email <small>Optional. Add the one you used at checkout to get the ✓ Verified buyer tick</small><input type="email" name="email" maxlength="120" autocomplete="email" placeholder="you@example.com"><small>Never shown on the site.</small></label>
+          <label class="rv-wide">Your review<textarea name="review" required minlength="10" maxlength="1000" rows="5" placeholder="Fit, feel, quality, delivery..."></textarea></label>
+          <label class="rv-wide">Add a photo <small>Optional. You wearing it, or the piece itself</small><input type="file" name="photo" accept="image/*"></label>
+        </div>
+        <label class="rv-consent" id="photo-ok" hidden><input type="checkbox" name="photo-permission" value="yes"> I took this photo or have permission to share it, anyone in it is happy to be shown, and Acpanta can show it on this website.</label>
+        <label class="rv-consent"><input type="checkbox" name="consent" value="yes" required> I'm happy for my first name and initial, rating and review to be shown on this website.</label>
+        <button class="btn btn-accent" type="submit">Send my review</button>
+        <p class="form-msg" id="review-msg" role="status"></p>
+      </form>
+      </details>
     </div>
   </section>
 
@@ -143,44 +183,6 @@
     </div>
   </section>
 
-  <section id="reviews" class="reviews">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2>Customer reviews</h2>
-          <p>Anyone can write a review. A green ✓ Verified buyer tick means we matched it to a real order. We read each review before it goes up, to keep out spam and abuse.</p>
-        </div>
-        <div class="review-summary" id="review-summary" aria-live="polite"></div>
-      </div>
-      <div class="review-list" id="review-list"><div class="review-empty"><p><b>No reviews yet.</b> We’re new, and we’d rather show nothing than make something up.</p><p>Bought something from us? Be the first to write one below.</p></div></div>
-
-      <!-- The form stays closed until someone asks for it. Links to #review-form (from product pages) open it: see app.js. -->
-      <details class="review-write" id="write-review">
-      <summary class="btn btn-outline">Write a review</summary>
-      <form class="review-form" id="review-form" name="review" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" action="./#reviews">
-        <input type="hidden" name="form-name" value="review">
-        <p class="hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-        <h3>Write a review</h3>
-        <p class="review-form-note">Tried or bought an Acpanta piece? Tell everyone what you think. Friends and family can write one too, but only if you've really tried the piece, and please say how you know it. We read every review before it goes up, usually within a few days. If you bought from us and add your order email, we'll mark it ✓ Verified buyer.</p>
-        <fieldset class="rv-rating"><legend>Your rating</legend><div class="rv-stars"><input type="radio" id="rv-star5" name="rating" value="5" required><label for="rv-star5" title="5 stars">★<span class="sr-only">5 stars</span></label><input type="radio" id="rv-star4" name="rating" value="4" required><label for="rv-star4" title="4 stars">★<span class="sr-only">4 stars</span></label><input type="radio" id="rv-star3" name="rating" value="3" required><label for="rv-star3" title="3 stars">★<span class="sr-only">3 stars</span></label><input type="radio" id="rv-star2" name="rating" value="2" required><label for="rv-star2" title="2 stars">★<span class="sr-only">2 stars</span></label><input type="radio" id="rv-star1" name="rating" value="1" required><label for="rv-star1" title="1 star">★<span class="sr-only">1 star</span></label></div></fieldset>
-        <div class="rv-grid">
-          <label>First name and initial<input name="name" required maxlength="40" autocomplete="name" placeholder="e.g. Sam T."></label>
-          <label>Which piece is it about?<select name="product" required><option value="">Choose one</option><option>Logo Tee</option><option>Plain Tee</option><option>Reborn Tee</option><option>Tiger Tee</option><option>Phoenix Tee</option><option>Lotus Tee</option><option>Boxy Hoodie</option><option>Plain Hoodie</option><option>Pleasures Hoodie</option><option>Take The Risk Hoodie</option><option>Richest Hoodie</option><option>Gangster Hoodie</option><option>Zip Hoodie</option><option>Heavyweight Sweatshirt</option><option>Boxy Fit Jeans</option></select></label>
-          <label>How do you know this piece?<select name="how" required><option value="">Choose one</option><option>I bought it</option><option>I was given it by Acpanta</option><option>I tried it on or wore it</option></select></label>
-          <label>Your height <small>Optional, helps others with fit</small><input name="height" maxlength="20" placeholder="e.g. 5ft 10in or 178 cm"></label>
-          <label>Size you bought<select name="size"><option value="">Choose</option><option>S</option><option>M</option><option>L</option></select></label>
-          <label class="rv-wide">Email <small>Optional. Add the one you used at checkout to get the ✓ Verified buyer tick</small><input type="email" name="email" maxlength="120" autocomplete="email" placeholder="you@example.com"><small>Never shown on the site.</small></label>
-          <label class="rv-wide">Your review<textarea name="review" required minlength="10" maxlength="1000" rows="5" placeholder="Fit, feel, quality, delivery..."></textarea></label>
-          <label class="rv-wide">Add a photo <small>Optional. You wearing it, or the piece itself</small><input type="file" name="photo" accept="image/*"></label>
-        </div>
-        <label class="rv-consent" id="photo-ok" hidden><input type="checkbox" name="photo-permission" value="yes"> I took this photo or have permission to share it, anyone in it is happy to be shown, and Acpanta can show it on this website.</label>
-        <label class="rv-consent"><input type="checkbox" name="consent" value="yes" required> I'm happy for my first name and initial, rating and review to be shown on this website.</label>
-        <button class="btn btn-accent" type="submit">Send my review</button>
-        <p class="form-msg" id="review-msg" role="status"></p>
-      </form>
-      </details>
-    </div>
-  </section>
 
 
   <section class="join" id="follow-ig">

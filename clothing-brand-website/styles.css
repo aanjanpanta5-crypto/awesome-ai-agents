@@ -2186,3 +2186,30 @@ header.site:has(.menu-btn) nav.main { display: none; }
 .fp-shots figcaption { font-size: .8rem; color: var(--muted); }
 .review-photo { width: 100%; max-height: 420px; object-fit: cover; border-radius: 8px; }
 .rv-consent[hidden] { display: none; }
+
+/* ---------- Photo first: bigger pictures, less text, clear prices ---------- */
+.card-prices { white-space: nowrap; }
+html body .price.is-sale:not(#_):not(#_) { color: #c8001a !important; -webkit-text-fill-color: #c8001a !important; background: none !important; }
+.batch-strip { padding-bottom: 32px; }
+.was-price { color: var(--muted); font-size: .88em; margin-left: 4px; }
+.card:not(.pdp) .price { font-size: 1.05rem !important; font-weight: 700; }
+.card:not(.pdp) .buy-assure { display: none; }
+.card-facts { margin: 0; font-size: .82rem; font-weight: 600; }
+.card-facts:empty { display: none; }
+.st-in, .st-free { color: #17663a; }
+.st-low, .st-out { color: #c8001a; }
+.filter-box { margin: 0 0 12px; }
+.filter-box > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 0 16px; border: 1px solid var(--ink); border-radius: 8px; font-weight: 600; }
+.filter-box > summary::-webkit-details-marker { display: none; }
+.filter-box > summary::after { content: "+"; font-size: 1.4rem; font-weight: 400; }
+.filter-box[open] > summary::after { content: "\2212"; }
+.filter-box > summary b { margin-left: auto; color: var(--accent); font-size: .85rem; }
+.filter-box[open] > summary { margin-bottom: 14px; }
+.shop-eta { margin: 0 0 14px; font-size: .88rem; color: var(--muted); }
+.shop-eta b { color: var(--ink); }
+.trust-strip li b { margin-left: -4px; }
+@media (max-width: 600px) {
+  .shop-top .grid, #featured .grid { margin-inline: -16px; gap: 28px 4px; }
+  .shop-top .card:not(.pdp) .art, #featured .card:not(.pdp) .art { border: 0; border-radius: 0; aspect-ratio: 4 / 5; }
+  .shop-top .card:not(.pdp) > :not(.art), #featured .card:not(.pdp) > :not(.art) { margin-inline: 12px; }
+}

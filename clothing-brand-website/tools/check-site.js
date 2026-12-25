@@ -148,6 +148,8 @@ for (const p of SHOP) {
     const extra = Object.keys(p.sizeStock).filter((s) => !p.sizes.includes(s));
     if (extra.length) problems.push(`${p.name}: stock listed for ${extra.join(', ')}, which isn't one of its sizes`);
   }
+  if (p.was !== undefined && !(p.was > p.price)) problems.push(`${p.name}: the old price (was) must be higher than the price`);
+  if (p.was !== undefined && !p.wasDates) problems.push(`${p.name}: has an old price (was) but no wasDates saying when it was really sold at that price`);
   if (typeof p.stock === 'number' && p.stock <= 0) notes.push(`${p.name}: sold out`);
   else if (typeof p.stock === 'number' && p.stock <= 5) notes.push(`${p.name}: only ${p.stock} left`);
   else if (typeof p.stock !== 'number') notes.push(`${p.name}: no stock number written down yet, so the shop does not limit how many can be ordered. Add one before going live`);
