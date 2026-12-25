@@ -2173,3 +2173,10 @@ td.size-unmeasured { color: var(--muted); font-style: italic; }
 .g-nav { top: 50%; transform: translateY(-50%); width: 44px; height: 56px; font-size: 2rem; line-height: 1; }
 .g-prev { left: 6px; } .g-next { right: 6px; }
 .g-x:hover, .g-nav:hover, .g-x:focus-visible, .g-nav:focus-visible { background: rgba(255, 255, 255, .28); }
+
+/* Phones: colour dots and the heart get a 44px tap area (the dots look the same, only the area you can tap grows) */
+@media (pointer: coarse) {
+  .sw { position: relative; }
+  .sw::after { content: ""; position: absolute; inset: -11px; border-radius: 50%; }
+  .save-btn-icon { width: 44px; height: 44px; }
+}
