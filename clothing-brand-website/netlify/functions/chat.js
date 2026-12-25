@@ -18,7 +18,8 @@ const D = PRODUCTS.DELIVERY;
 const SIZE_GUIDE = `T-shirts (chest across / length / sleeve): S 53/71/22, M 56/73/23, L 59/75/24.
 Hoodies and sweatshirts (chest across / length / sleeve): S 58/70/60, M 61/72/61, L 64/74/62.
 Body chest each size fits: S 91-96 cm, M 99-104 cm, L 107-112 cm.
-XL exists only on the Plain Hoodie (it fits a body chest of 115-120 cm). The flat XL measurements aren't published yet, so for XL fit questions point to WhatsApp. Every other piece stops at L; there is no XXL.`;
+XL is not available for now (Anjan, 25 Dec 2026). Every piece stops at L; there is no XXL. For XL questions, point to WhatsApp.
+Fabric: the pieces are 100% cotton, from 240 to 430 GSM depending on the piece. Jeans fabric is not written down yet.`;
 
 const catalogue = PRODUCTS.map((p) => {
   const variants = p.colors.map((c) => c[0]).join(', ');

@@ -1,9 +1,9 @@
 # Acpanta
-> Clothing brand (est. 2026) selling heavyweight cotton T-shirts, hoodies and sweatshirts, 260–430 GSM, made in small batches and posted from the UK. Batch 01 is 185 pieces.
+> Clothing brand (est. 2026) selling heavyweight cotton T-shirts, hoodies and sweatshirts, 240–430 GSM, made in small batches and posted from the UK. Batch 01 is 185 pieces.
 
 ## Shop
 - [Home](https://acpanta.com/): the brand, Batch 01 and customer reviews
-- [Shop](https://acpanta.com/shop.html): 15 pieces, £15.99–£34.99. Sizes S–L (Plain Hoodie S–XL, jeans 29–32)
+- [Shop](https://acpanta.com/shop.html): 15 pieces, £15.99–£34.99. Sizes S–L (jeans 29–32)
 - [Batch 01](https://acpanta.com/batch-01.html): the current series
 - [Size guide](https://acpanta.com/size-guide.html)
 - [Delivery & returns](https://acpanta.com/returns.html): £3.99, free over £35. Great Britain only (England, Scotland, Wales). Dispatched in 1–2 working days, then 2–4 working days, tracked. 14-day returns.

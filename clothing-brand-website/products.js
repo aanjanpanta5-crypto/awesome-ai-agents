@@ -13,7 +13,7 @@
   var SIZES = ['S', 'M', 'L'];
   var BW = [['Black', '#1c1c1c'], ['White', '#f3f3f1']];
   var PRODUCTS = [
-    { id: 'logo-tee', story: `Sam had watched the same market for two years. Every morning Sam made a list, every evening Sam said tomorrow. The list got longer. The account stayed small.
+    { id: 'logo-tee', fabric: '100% cotton', story: `Sam had watched the same market for two years. Every morning Sam made a list, every evening Sam said tomorrow. The list got longer. The account stayed small.
 
 One Monday Sam stopped planning and placed the first small trade they'd been afraid of. It lost. They placed the next one anyway. By spring they had something they'd never had before: experience, and proof that they could stand it.
 
@@ -39,21 +39,21 @@ Logo Tee: 260 GSM, structured drape, the Acpanta logo on the chest. Start here.`
         ['images/logo-tee-white-folded.jpg', 'The white Logo Tee folded, logo on the chest', 'ai'],
         ['images/logo-tee-white-logo-flat.jpg', 'The white Logo Tee laid flat, Acpanta logo on the chest', 'ai']
       ] }, sizes: SIZES, stock: 100, badge: 'New' },
-    { id: 'printed-tee', hidden: true, story: `Maya wrote the rules on a sticky note and never broke them: small size, clear exit, no revenge trades. Everyone said Maya was too careful, and Maya let them talk.
+    { id: 'printed-tee', fabric: '100% cotton', hidden: true, story: `Maya wrote the rules on a sticky note and never broke them: small size, clear exit, no revenge trades. Everyone said Maya was too careful, and Maya let them talk.
 
 Then one day the setup Maya had waited a whole month for appeared, exactly as drawn. Everyone else was looking the other way. Maya took it.
 
 Patience is not the same as hiding. The trader who waits and then acts beats the one who only ever watches.
 
 Printed Tee: substantial weight, print on the front, for the days you want it said out loud.`, seoTitle: 'Printed T-Shirt UK · Substantial Weight', seoDesc: 'Substantial-weight printed T-shirt from Acpanta, with the print on the front.', name: 'Printed Tee', cat: 'T-shirts', price: 19.99, shape: 'tee', print: 'graphic', spec: 'Substantial weight · Printed front', colors: BW, sizes: SIZES, stock: 20 },
-    { id: 'logo-hoodie', hidden: true, story: `Arjun lost three trades in a row on a cold Tuesday and almost closed the screen for good. Instead Arjun did something simple: put on the heaviest hoodie in the house, made tea, and wrote down what had actually gone wrong.
+    { id: 'logo-hoodie', fabric: '100% cotton', hidden: true, story: `Arjun lost three trades in a row on a cold Tuesday and almost closed the screen for good. Instead Arjun did something simple: put on the heaviest hoodie in the house, made tea, and wrote down what had actually gone wrong.
 
 Not the market. Arjun. Entered too early, ignored the stop, chased.
 
 Arjun fixed the one thing. The next week looked different. The comeback usually starts with the boring decision to stay in the room.
 
 Heavyweight Logo Hoodie: 430 GSM, our heaviest piece, for the long cold days.`, seoTitle: 'Heavyweight Logo Hoodie UK · 430 GSM', seoDesc: 'Our heaviest piece: a 430 GSM heavyweight hoodie with the Acpanta logo.', name: 'Heavyweight Logo Hoodie', cat: 'Hoodies', price: 34.99, shape: 'hood', print: 'logo', spec: '430 GSM · Our heaviest piece · Acpanta logo', colors: BW, sizes: SIZES, stock: 20 },
-    { id: 'boxy-hoodie', hiddenColors: ['Don\'t Look Back'], story: `Leo kept two versions of the same person: the one who planned, and the one who did. The planner was brilliant. The doer was nowhere.
+    { id: 'boxy-hoodie', fabric: '100% cotton', hiddenColors: ['Don\'t Look Back'], story: `Leo kept two versions of the same person: the one who planned, and the one who did. The planner was brilliant. The doer was nowhere.
 
 So Leo made one rule: act on the plan within sixty seconds, or delete it. It felt reckless for a week. Then it felt like momentum.
 
@@ -85,28 +85,28 @@ Boxy Hoodie: 400 GSM cotton, boxy cut, pre-shrunk and bio-washed. Choose Light U
       ]
     },
       sizes: SIZES, stock: 20 },
-    { id: 'pleasures-hoodie', story: `Nia traded all week and never once treated themself to anything. Every win went straight back into the account, every Friday felt like another Monday.
+    { id: 'pleasures-hoodie', fabric: '100% cotton', story: `Nia traded all week and never once treated themself to anything. Every win went straight back into the account, every Friday felt like another Monday.
 
 A mentor said one thing to Nia: the work is for a life, not instead of one. So with the next profit, Nia spent a slice on something long wanted, and went back to work lighter.
 
 Discipline and reward belong together. Earn it, enjoy it, repeat it.
 
 Pleasures Hoodie: 400 GSM cotton, boxy cut, back print. A reminder to enjoy the climb.`, seoTitle: 'Pleasures Heavyweight Boxy Hoodie UK · 400 GSM', seoDesc: '400 GSM heavyweight cotton boxy hoodie with the Pleasures back print.', name: 'Pleasures Hoodie', cat: 'Hoodies', price: 34.99, shape: 'boxy', spec: '400 GSM cotton · Boxy cut · Back print', variantLabel: 'Design', colors: [['Pleasures', '#1c1c1c']], gallery: { 'Pleasures': [['images/pleasures-hoodie-back-worn.jpg', 'The Pleasures Hoodie being worn, back, showing the Pleasures print', 'ai']] }, sizes: SIZES, stock: 20, badge: 'New', drop: 'New drop' },
-    { id: 'dice-hoodie', hidden: true, story: `Kabir loved the thrill. Big size, no stop, hope doing the work. Two wins in a row felt invincible. Then most of it was gone in one afternoon.
+    { id: 'dice-hoodie', fabric: '100% cotton', hidden: true, story: `Kabir loved the thrill. Big size, no stop, hope doing the work. Two wins in a row felt invincible. Then most of it was gone in one afternoon.
 
 That evening Kabir set a rule that changed everything: the risk on any single trade could never be more than Kabir was happy to lose.
 
 Taking a chance isn't throwing the dice blindly. It's choosing a bet you can survive and then letting it play out.
 
 Dice Hoodie: 400 GSM cotton, boxy cut, back print. Smart risk, not blind luck.`, seoTitle: 'Dice Heavyweight Boxy Hoodie UK · 400 GSM', seoDesc: '400 GSM heavyweight cotton boxy hoodie with the Dice back print.', name: 'Dice Hoodie', cat: 'Hoodies', price: 34.99, shape: 'boxy', spec: '400 GSM cotton · Boxy cut · Back print', variantLabel: 'Design', colors: [['Dice', '#1c1c1c']], sizes: SIZES, stock: 20, badge: 'New', drop: 'New drop' },
-    { id: 'take-the-risk-hoodie', story: `Rin had the idea for months. A small brand, a few pieces, a website. Every time Rin opened the page to start, there was a reason to close it. Not ready. Not enough money. Not the right time.
+    { id: 'take-the-risk-hoodie', fabric: '100% cotton', story: `Rin had the idea for months. A small brand, a few pieces, a website. Every time Rin opened the page to start, there was a reason to close it. Not ready. Not enough money. Not the right time.
 
 A year later Rin saw someone else selling almost exactly what had been pictured, and the only difference between them was that the other person had started.
 
 You won't feel ready. Nobody does. Take the risk, or lose the chance.
 
 Take The Risk Hoodie: 400 GSM cotton, boxy cut, with the Take The Risk back print.`, seoTitle: 'Take The Risk Heavyweight Boxy Hoodie UK · 400 GSM', seoDesc: '400 GSM heavyweight cotton boxy hoodie with the Take The Risk back print.', name: 'Take The Risk Hoodie', cat: 'Hoodies', price: 34.99, shape: 'boxy', spec: '400 GSM cotton · Boxy cut · Back print', variantLabel: 'Design', colors: [['Take The Risk', '#1c1c1c']], gallery: { 'Take The Risk': [['images/take-the-risk-hoodie-back-worn.jpg', 'The Take The Risk Hoodie being worn, back, showing the Take The Risk print', 'ai'], ['images/take-the-risk-hoodie-back-print-worn.jpg', 'The Take The Risk Hoodie being worn, back, the Take The Risk print up close', 'ai'], ['images/take-the-risk-hoodie-back-full-worn.jpg', 'The Take The Risk Hoodie being worn, full back view', 'ai'], ['images/take-the-risk-hoodie-print-close-up.jpg', 'Close-up of the Take The Risk print on the back of the hoodie', 'ai']] }, sizes: SIZES, stock: 20, badge: 'New', drop: 'New drop' },
-    { id: 'plain-hoodie', hiddenColors: ['White'], story: `Omar didn't need a slogan on the chest. Omar needed quiet. Screens off at six, the same walk every evening, the same plain hoodie on the hook by the door.
+    { id: 'plain-hoodie', fabric: '100% cotton', hiddenColors: ['White'], story: `Omar didn't need a slogan on the chest. Omar needed quiet. Screens off at six, the same walk every evening, the same plain hoodie on the hook by the door.
 
 Those were the days Omar made the best decisions: no noise, no panic, nothing to prove to anyone.
 
@@ -123,8 +123,8 @@ Plain Hoodie: 430 GSM, no print, nothing but weight. For the days you work in si
         ['images/plain-hoodie-black-grey-turn-worn.jpg', 'The black Plain Hoodie being worn, turned slightly', 'ai'],
         ['images/plain-hoodie-black-grey-front-worn.jpg', 'The black Plain Hoodie being worn, front', 'ai'],
         ['images/plain-hoodie-black-studio-front-worn.jpg', 'The black Plain Hoodie being worn, front, hood down', 'ai']
-      ] }, sizes: ['S', 'M', 'L', 'XL'], sizeStock: { S: 5, M: 5, L: 5, XL: 5 }, stock: 20, badge: 'New', drop: 'New drop' },
-    { id: 'zip-hoodie', hiddenColors: ['White'], story: `Tara's job was fast and the mornings were faster. Zip up, out the door, no time to overthink. Tara learned to treat decisions the same way: quick to start, quick to correct.
+      ] }, sizes: ['S', 'M', 'L'], sizeStock: { S: 5, M: 5, L: 5 }, stock: 15, badge: 'New', drop: 'New drop' },
+    { id: 'zip-hoodie', fabric: '100% cotton', hiddenColors: ['White'], story: `Tara's job was fast and the mornings were faster. Zip up, out the door, no time to overthink. Tara learned to treat decisions the same way: quick to start, quick to correct.
 
 Tara's trades weren't always right. But Tara never sat frozen, and a small wrong move fixed in a minute cost far less than a perfect one never made.
 
@@ -132,7 +132,7 @@ Start before you feel ready. Adjust on the move.
 
 Zip Hoodie: full zip, no logo. Easy on, easy off, ready to go.`, seoTitle: 'Zip Hoodie UK · Full Zip, No Logo', seoDesc: 'Full-zip hoodie with no logo.', name: 'Zip Hoodie', cat: 'Hoodies', price: 19.99, shape: 'zip', spec: 'Full zip · No logo', colors: [['Black', '#1c1c1c'], ['White', '#f3f3f1']], sizes: SIZES, stock: 20,
     gallery: { Black: [['images/zip-hoodie-black-front-worn.jpg','The black Zip Hoodie being worn, open, front, hood up','ai'], ['images/zip-hoodie-black-full-worn.jpg','The black Zip Hoodie being worn, open, hood up, full length','ai'], ['images/zip-hoodie-black-back-worn.jpg','The black Zip Hoodie being worn, back, hood up','ai'], ['images/zip-hoodie-black-hood-down-worn.jpg','The black Zip Hoodie being worn, open, hood down','ai'], ['images/zip-hoodie-black-hood-up-straight-worn.jpg','The black Zip Hoodie being worn, open, front, hood up','ai'], ['images/zip-hoodie-black-hood-up-hands-worn.jpg','The black Zip Hoodie being worn, open, hood up, hands in pockets','ai'], ['images/zip-hoodie-black-three-quarter-worn.jpg','The black Zip Hoodie being worn, open, turned to the side, hood up','ai']] } },
-    { id: 'sweatshirt', hiddenColors: ['White'], story: `Ben worked through every market cycle with the same steady habit: small, repeated, unglamorous. No big calls, no heroic days.
+    { id: 'sweatshirt', fabric: '100% cotton', hiddenColors: ['White'], story: `Ben worked through every market cycle with the same steady habit: small, repeated, unglamorous. No big calls, no heroic days.
 
 Ben's friends chased the loud wins and burned out. Ben kept showing up in the in-between, and after a few years the quiet compounding had done what the noise never could.
 
@@ -152,7 +152,7 @@ Heavyweight Sweatshirt: 320 GSM, soft structured drape, for the steady days.`, s
       ] }, sizes: SIZES, stock: 5 },
     { id: 'boxy-jeans', name: 'Boxy Fit Jeans', cat: 'Jeans', price: 19.99, shape: 'pant', spec: 'Boxy fit · Sizes 29 to 32', seoTitle: 'Boxy Fit Jeans UK · Sizes 29 to 32', seoDesc: 'Boxy fit jeans from Acpanta, in sizes 29 to 32.', colors: [['Blue', '#5f84ad']], sizes: ['29', '30', '31', '32'], badge: 'New', drop: 'New drop', noSizeFinder: true, care: 'label', details: ['Boxy fit'],
     gallery: { Blue: [['images/jeans-boxy-fit-1.jpg', 'Boxy fit jeans in a mid blue wash, worn with a white T-shirt', 'ai'], ['images/jeans-boxy-fit-2.jpg', 'Boxy fit jeans in a light blue wash, worn with a black T-shirt', 'ai']] } },
-    { id: 'plain-tee', name: 'Plain Tee', cat: 'T-shirts', price: 15.99, shape: 'tee', spec: 'Plain, no print · 5 colours',
+    { id: 'plain-tee', fabric: '100% cotton', name: 'Plain Tee', cat: 'T-shirts', price: 15.99, shape: 'tee', spec: 'Plain, no print · 5 colours',
     seoTitle: 'Plain T-Shirt UK · 5 Colours', seoDesc: 'Plain T-shirt from Acpanta in lilac, tan, light blue, cream or white. Sizes S to L.',
     colors: [['Lilac', '#cbb0e0'], ['Tan', '#c9a978'], ['Light blue', '#9fd0e6'], ['Cream', '#ece4d2'], ['White', '#f3f3f1']],
     badge: 'New', drop: 'New drop', care: 'label', sizes: SIZES,
@@ -194,7 +194,7 @@ Heavyweight Sweatshirt: 320 GSM, soft structured drape, for the steady days.`, s
         ['images/plain-tee-white-hands-back-worn.jpg', 'The white Plain Tee being worn, back, hands together', 'ai']
       ]
     } },
-    { id: 'reborn-tee', name: 'Reborn Tee', cat: 'T-shirts', price: 19.99, shape: 'tee', spec: 'Reborn print on the front',
+    { id: 'reborn-tee', fabric: '100% cotton', name: 'Reborn Tee', cat: 'T-shirts', price: 19.99, shape: 'tee', spec: 'Reborn print on the front',
     seoTitle: 'Reborn Printed T-Shirt UK', seoDesc: 'Black Reborn T-shirt from Acpanta with the Reborn print on the front. Sizes S to L.',
     colors: [['Black', '#1c1c1c']],
     badge: 'New', drop: 'New drop', care: 'label', sizes: SIZES,
@@ -208,7 +208,7 @@ Heavyweight Sweatshirt: 320 GSM, soft structured drape, for the steady days.`, s
         ['images/reborn-tee-black-jacket-worn.jpg', 'The black Reborn Tee being worn under an open jacket', 'ai']
       ]
     } },
-    { id: 'tiger-tee', name: 'Tiger Tee', cat: 'T-shirts', price: 19.99, shape: 'tee', spec: 'Tiger print on the back',
+    { id: 'tiger-tee', fabric: '100% cotton', name: 'Tiger Tee', cat: 'T-shirts', price: 19.99, shape: 'tee', spec: 'Tiger print on the back',
     seoTitle: 'Tiger Printed T-Shirt UK', seoDesc: 'White Tiger T-shirt from Acpanta with the tiger print on the back. Sizes S to L.',
     colors: [['White', '#f3f3f1']],
     badge: 'New', drop: 'New drop', care: 'label', sizes: SIZES,
@@ -222,7 +222,7 @@ Heavyweight Sweatshirt: 320 GSM, soft structured drape, for the steady days.`, s
         ['images/tiger-tee-white-dark-flat.jpg', 'The white Tiger Tee laid flat on a dark surface, showing the tiger print', 'ai']
       ]
     } },
-    { id: 'phoenix-tee', name: 'Phoenix Tee', cat: 'T-shirts', price: 19.99, shape: 'tee', spec: 'Phoenix print on the back',
+    { id: 'phoenix-tee', fabric: '100% cotton', name: 'Phoenix Tee', cat: 'T-shirts', price: 19.99, shape: 'tee', spec: 'Phoenix print on the back',
     seoTitle: 'Phoenix Printed T-Shirt UK', seoDesc: 'Black Phoenix T-shirt from Acpanta with the phoenix print on the back. Sizes S to L.',
     colors: [['Black', '#1c1c1c']],
     badge: 'New', drop: 'New drop', care: 'label', sizes: SIZES,
@@ -240,7 +240,7 @@ Heavyweight Sweatshirt: 320 GSM, soft structured drape, for the steady days.`, s
         ['images/phoenix-tee-black-back-slate-flat.jpg', 'The black Phoenix Tee laid flat on a dark surface, back, showing the phoenix print', 'ai']
       ]
     } },
-    { id: 'lotus-tee', name: 'Lotus Tee', cat: 'T-shirts', price: 19.99, shape: 'tee', spec: 'Small lotus print on the chest',
+    { id: 'lotus-tee', fabric: '100% cotton', name: 'Lotus Tee', cat: 'T-shirts', price: 19.99, shape: 'tee', spec: 'Small lotus print on the chest',
     seoTitle: 'Lotus Printed T-Shirt UK', seoDesc: 'White Lotus T-shirt from Acpanta with a small lotus print on the chest. Sizes S to L.',
     colors: [['White', '#f3f3f1']],
     badge: 'New', drop: 'New drop', care: 'label', sizes: SIZES,
@@ -255,7 +255,7 @@ Heavyweight Sweatshirt: 320 GSM, soft structured drape, for the steady days.`, s
         ['images/lotus-tee-white-dark-night-worn.jpg', 'The white Lotus Tee being worn, front, full length', 'ai']
       ]
     } },
-    { id: 'richest-hoodie', name: 'Richest Hoodie', cat: 'Hoodies', price: 34.99, shape: 'hood', spec: 'Richest print on the back',
+    { id: 'richest-hoodie', fabric: '100% cotton', name: 'Richest Hoodie', cat: 'Hoodies', price: 34.99, shape: 'hood', spec: 'Richest print on the back',
     seoTitle: 'Richest Back Print Hoodie UK', seoDesc: 'Black Richest hoodie from Acpanta with the Richest print on the back. Sizes S to L.',
     colors: [['Black', '#1c1c1c']],
     badge: 'New', drop: 'New drop', care: 'label', sizes: SIZES,
@@ -265,7 +265,7 @@ Heavyweight Sweatshirt: 320 GSM, soft structured drape, for the steady days.`, s
         ['images/richest-hoodie-black-back-studio-flat.jpg', 'The black Richest Hoodie laid flat, back, showing the Richest print', 'ai']
       ]
     } },
-    { id: 'gangster-hoodie', name: 'Gangster Hoodie', cat: 'Hoodies', price: 34.99, shape: 'hood', spec: 'Gangster print on the back',
+    { id: 'gangster-hoodie', fabric: '100% cotton', name: 'Gangster Hoodie', cat: 'Hoodies', price: 34.99, shape: 'hood', spec: 'Gangster print on the back',
     seoTitle: 'Gangster Back Print Hoodie UK', seoDesc: 'Cream Gangster hoodie from Acpanta with the Gangster print on the back. Sizes S to L.',
     colors: [['Cream', '#ece4d2']],
     badge: 'New', drop: 'New drop', care: 'label', sizes: SIZES,

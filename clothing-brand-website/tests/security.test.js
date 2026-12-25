@@ -81,8 +81,8 @@ test('checkout only ships to the UK and promises 3 to 6 working days', async () 
   assert.equal(sent.params.get('shipping_options[0][shipping_rate_data][delivery_estimate][maximum][value]'), '6');
 });
 
-test('XL exists only on the Plain Hoodie, and nothing has XXL', () => {
-  for (const p of PRODUCTS) assert.ok(!p.sizes.includes('XXL') && (p.id === 'plain-hoodie' || !p.sizes.includes('XL')), p.id);
+test('no piece is sold in XL or XXL for now (Anjan, 25 Dec 2026)', () => {
+  for (const p of PRODUCTS) assert.ok(!p.sizes.includes('XXL') && !p.sizes.includes('XL'), p.id);
 });
 
 test('no secret keys are stored in the project files', () => {
@@ -156,11 +156,12 @@ test('no page, script or data file shows the home street address or a personal G
   }
 });
 
-test('the Plain Hoodie takes XL, other pieces do not, and per-size stock is respected', async () => {
-  const plain = { id: 'plain-hoodie', size: 'XL', color: 0, qty: 1 };
-  assert.equal((await call([plain])).statusCode, 200, 'XL plain hoodie is accepted');
-  assert.equal((await call([{ ...plain, qty: 6 }])).statusCode, 400, 'more XL than the 5 in stock is refused');
-  assert.equal((await call([{ ...plain, id: 'logo-hoodie' }])).statusCode, 400, 'XL on another hoodie is refused');
+test('XL is refused on every piece, and the Plain Hoodie per-size stock is respected', async () => {
+  const plain = { id: 'plain-hoodie', size: 'L', color: 0, qty: 1 };
+  assert.equal((await call([plain])).statusCode, 200, 'L plain hoodie is accepted');
+  assert.equal((await call([{ ...plain, qty: 6 }])).statusCode, 400, 'more L than the 5 in stock is refused');
+  assert.equal((await call([{ ...plain, size: 'XL' }])).statusCode, 400, 'XL plain hoodie is refused');
+  assert.equal((await call([{ ...plain, id: 'logo-hoodie', size: 'XL' }])).statusCode, 400, 'XL on another hoodie is refused');
 });
 
 test('views counter counts real products only, stores just a number, and fails quietly', async () => {
