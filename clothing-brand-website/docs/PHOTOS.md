@@ -29,21 +29,32 @@ This file is made by `node tools/check-site.js --photos` from products.js. ✓ =
 
 | Shot | NAME | Description |
 |---|---|---|
-| Front ✓ | logo-tee-white-clean | White Acpanta Logo Tee laid flat, logo on the chest |
-| Back | logo-tee-white-clean-back | Back of the white Logo Tee |
-| Fabric close-up | logo-tee-white-clean-fabric | Close-up of the white Logo Tee fabric |
-| Logo close-up | logo-tee-white-clean-print | Close-up of the logo on the white Logo Tee |
-| Inside label | logo-tee-white-clean-label | Inside label of the white Logo Tee |
+| Front | logo-tee-white | Front of the white Logo Tee |
+| Back | logo-tee-white-back | Back of the white Logo Tee |
+| Fabric close-up | logo-tee-white-fabric | Close-up of the white Logo Tee fabric |
+| Logo close-up | logo-tee-white-print | Close-up of the logo on the white Logo Tee |
+| Inside label | logo-tee-white-label | Inside label of the white Logo Tee |
 
 ## Boxy Hoodie
 
+**Light Up**
+
 | Shot | NAME | Description |
 |---|---|---|
-| Front | boxy-hoodie | Front of the Boxy Hoodie |
-| Back | boxy-hoodie-back | Back of the Boxy Hoodie |
-| Fabric close-up | boxy-hoodie-fabric | Close-up of the Boxy Hoodie fabric |
-| Print close-up | boxy-hoodie-print | Close-up of the print on the Boxy Hoodie |
-| Inside label | boxy-hoodie-label | Inside label of the Boxy Hoodie |
+| Front | boxy-hoodie-light-up | Front of the Boxy Hoodie, Light Up design |
+| Back | boxy-hoodie-light-up-back | Back of the Boxy Hoodie, Light Up design |
+| Fabric close-up | boxy-hoodie-light-up-fabric | Close-up of the Boxy Hoodie, Light Up design fabric |
+| Print close-up | boxy-hoodie-light-up-print | Close-up of the print on the Boxy Hoodie, Light Up design |
+| Inside label | boxy-hoodie-light-up-label | Inside label of the Boxy Hoodie, Light Up design |
+
+**Plain**
+
+| Shot | NAME | Description |
+|---|---|---|
+| Front | boxy-hoodie-plain | Front of the Boxy Hoodie, Plain design |
+| Back | boxy-hoodie-plain-back | Back of the Boxy Hoodie, Plain design |
+| Fabric close-up | boxy-hoodie-plain-fabric | Close-up of the Boxy Hoodie, Plain design fabric |
+| Inside label | boxy-hoodie-plain-label | Inside label of the Boxy Hoodie, Plain design |
 
 ## Pleasures Hoodie
 

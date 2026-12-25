@@ -19,7 +19,7 @@ One Monday Sam stopped planning and placed the first small trade they'd been afr
 
 The chance doesn't come back with the same price tag. Take it small, take it early, and keep going.
 
-Logo Tee: 260 GSM, structured drape, the Acpanta logo on the chest. Start here.`, seoTitle: 'Heavyweight Logo T-Shirt UK · 260 GSM', seoDesc: 'Heavyweight 260 GSM T-shirt with the Acpanta logo on the chest, in black or white. Sizes S to L.', name: 'Logo Tee', cat: 'T-shirts', price: 15.99, shape: 'tee', print: 'logo', spec: '260 GSM · Structured drape · Acpanta logo', colors: [['Black', '#1c1c1c'], ['White', '#f3f3f1', 'images/logo-tee-white-clean.jpg', 'White Acpanta Logo Tee laid flat, logo on the chest', 'later']], gallery: { Black: [
+Logo Tee: 260 GSM, structured drape, the Acpanta logo on the chest. Start here.`, seoTitle: 'Heavyweight Logo T-Shirt UK · 260 GSM', seoDesc: 'Heavyweight 260 GSM T-shirt with the Acpanta logo on the chest, in black or white. Sizes S to L.', name: 'Logo Tee', cat: 'T-shirts', price: 15.99, shape: 'tee', print: 'logo', spec: '260 GSM · Structured drape · Acpanta logo', colors: [['Black', '#1c1c1c'], ['White', '#f3f3f1']], gallery: { Black: [
         ['images/logo-tee-black-front-worn.jpg', 'The black Logo Tee being worn, front, logo on the chest', 'ai'],['images/logo-tee-black-flat.jpg', 'The black Logo Tee laid flat, logo on the chest', 'ai'], ['images/logo-tee-black-worn.jpg', 'The black Logo Tee being worn, logo on the chest', 'ai'], ['images/logo-tee-black-side-worn.jpg', 'The black Logo Tee being worn, side view', 'ai'], ['images/logo-tee-black-back-worn.jpg', 'The black Logo Tee being worn, back view', 'ai'], ['images/logo-tee-black-smile-worn.jpg', 'The black Logo Tee being worn, front, logo on the chest', 'ai'], ['images/logo-tee-black-arms-crossed-worn.jpg', 'The black Logo Tee being worn, arms crossed, logo on the chest', 'ai'], ['images/logo-tee-black-straight-worn.jpg', 'The black Logo Tee being worn, front, logo on the chest', 'ai'], ['images/logo-tee-black-logo-close-up.jpg', 'Close-up of the Acpanta logo on the black Logo Tee', 'ai'], ['images/logo-tee-black-flat-grey.jpg', 'The black Logo Tee laid flat on a grey surface, logo on the chest', 'ai'], ['images/logo-tee-black-flat-wood.jpg', 'The black Logo Tee laid flat on wood, logo on the chest', 'ai'],
         ['images/logo-tee-black-flat-beige.jpg', 'The black Logo Tee laid flat, logo on the chest', 'ai'],
         ['images/logo-tee-black-flat-stone.jpg', 'The black Logo Tee laid flat on stone, logo on the chest', 'ai'],
@@ -53,13 +53,13 @@ Not the market. Arjun. Entered too early, ignored the stop, chased.
 Arjun fixed the one thing. The next week looked different. The comeback usually starts with the boring decision to stay in the room.
 
 Heavyweight Logo Hoodie: 430 GSM, our heaviest piece, for the long cold days.`, seoTitle: 'Heavyweight Logo Hoodie UK · 430 GSM', seoDesc: 'Our heaviest piece: a 430 GSM heavyweight hoodie with the Acpanta logo.', name: 'Heavyweight Logo Hoodie', cat: 'Hoodies', price: 34.99, shape: 'hood', print: 'logo', spec: '430 GSM · Our heaviest piece · Acpanta logo', colors: BW, sizes: SIZES, stock: 20 },
-    { id: 'boxy-hoodie', hiddenColors: ['Don\'t Look Back', 'Plain'], story: `Leo kept two versions of the same person: the one who planned, and the one who did. The planner was brilliant. The doer was nowhere.
+    { id: 'boxy-hoodie', hiddenColors: ['Don\'t Look Back'], story: `Leo kept two versions of the same person: the one who planned, and the one who did. The planner was brilliant. The doer was nowhere.
 
 So Leo made one rule: act on the plan within sixty seconds, or delete it. It felt reckless for a week. Then it felt like momentum.
 
 Most chances aren't lost to a bad decision. They're lost to a long pause. Close the gap between knowing and doing.
 
-Boxy Hoodie: 400 GSM cotton, boxy cut, pre-shrunk and bio-washed. Light Up print on the back.`, seoTitle: 'Heavyweight Boxy Hoodie UK · 400 GSM Cotton', seoDesc: '400 GSM heavyweight cotton hoodie in a boxy cut, with the Light Up back print.', name: 'Boxy Hoodie', cat: 'Hoodies', price: 34.99, shape: 'boxy', spec: '400 GSM cotton · Boxy cut · Back print', variantLabel: 'Design',
+Boxy Hoodie: 400 GSM cotton, boxy cut, pre-shrunk and bio-washed. Choose Light Up or plain.`, seoTitle: 'Heavyweight Boxy Hoodie UK · 400 GSM Cotton', seoDesc: '400 GSM heavyweight cotton hoodie in a boxy cut, with a back print or plain.', name: 'Boxy Hoodie', cat: 'Hoodies', price: 34.99, shape: 'boxy', spec: '400 GSM cotton · Boxy cut · Back print or plain', variantLabel: 'Design',
       colors: [
         ['Light Up', '#1c1c1c'],
         ["Don't Look Back", '#1c1c1c'],
@@ -78,6 +78,10 @@ Boxy Hoodie: 400 GSM cotton, boxy cut, pre-shrunk and bio-washed. Light Up print
         ['images/boxy-hoodie-light-up-back-flat-two.jpg', 'The Light Up Boxy Hoodie laid flat, back, showing the Light Up print', 'ai'],
         ['images/boxy-hoodie-light-up-back-beige-flat.jpg', 'The Light Up Boxy Hoodie laid flat on beige, back, showing the Light Up print', 'ai'],
         ['images/boxy-hoodie-light-up-back-dark-flat.jpg', 'The Light Up Boxy Hoodie laid flat on a dark surface, back, showing the Light Up print', 'ai']
+      ],
+      'Plain': [
+        ['images/boxy-hoodie-plain-front-worn.jpg', 'The plain black Boxy Hoodie being worn, front', 'ai'],
+        ['images/boxy-hoodie-plain-folded-label-card.jpg', 'The plain black Boxy Hoodie folded, with a card that says Check the label', 'ai']
       ]
     },
       sizes: SIZES, stock: 20 },
@@ -271,8 +275,8 @@ Heavyweight Sweatshirt: 320 GSM, soft structured drape, for the steady days.`, s
     badge: 'New', drop: 'New drop', care: 'label', sizes: SIZES,
     gallery: {
       'Black': [
-        ['images/richest-hoodie-black-back-worn.jpg', 'The black Richest Hoodie being worn, back, showing the Richest print', 'ai'],
-        ['images/richest-hoodie-black-back-flat.jpg', 'The black Richest Hoodie laid flat, back, showing the Richest print', 'ai']
+        ['images/richest-hoodie-black-back-studio-worn.jpg', 'The black Richest Hoodie being worn, back, showing the Richest print', 'ai'],
+        ['images/richest-hoodie-black-back-studio-flat.jpg', 'The black Richest Hoodie laid flat, back, showing the Richest print', 'ai']
       ]
     } },
     { id: 'gangster-hoodie', name: 'Gangster Hoodie', cat: 'Hoodies', price: 34.99, shape: 'hood', spec: 'Gangster print on the back',

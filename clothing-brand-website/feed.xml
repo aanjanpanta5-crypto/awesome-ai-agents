@@ -4,68 +4,6 @@
     <title>Acpanta</title>
     <link>https://acpanta.com</link>
     <description>Acpanta heavyweight tees and hoodies, made in small batches and posted from the UK.</description>
-    <item>
-      <g:id>logo-tee-white-S</g:id>
-      <g:item_group_id>logo-tee</g:item_group_id>
-      <g:title>Logo Tee – White</g:title>
-      <g:description>260 GSM · Structured drape · Acpanta logo. Free delivery over £35 in Great Britain, 14-day returns.</g:description>
-      <g:link>https://acpanta.com/product.html?id=logo-tee</g:link>
-      <g:image_link>https://acpanta.com/images/logo-tee-white-clean.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>15.99 GBP</g:price>
-      <g:condition>new</g:condition>
-      <g:brand>Acpanta</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:google_product_category>1604</g:google_product_category>
-      <g:product_type>Clothing &gt; T-shirts</g:product_type>
-      <g:gender>unisex</g:gender>
-      <g:age_group>adult</g:age_group>
-      <g:color>White</g:color>
-      <g:size>S</g:size>
-      <g:size_system>UK</g:size_system>
-      <g:shipping><g:country>GB</g:country><g:service>Tracked delivery (Great Britain)</g:service><g:price>3.99 GBP</g:price></g:shipping>
-    </item>
-    <item>
-      <g:id>logo-tee-white-M</g:id>
-      <g:item_group_id>logo-tee</g:item_group_id>
-      <g:title>Logo Tee – White</g:title>
-      <g:description>260 GSM · Structured drape · Acpanta logo. Free delivery over £35 in Great Britain, 14-day returns.</g:description>
-      <g:link>https://acpanta.com/product.html?id=logo-tee</g:link>
-      <g:image_link>https://acpanta.com/images/logo-tee-white-clean.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>15.99 GBP</g:price>
-      <g:condition>new</g:condition>
-      <g:brand>Acpanta</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:google_product_category>1604</g:google_product_category>
-      <g:product_type>Clothing &gt; T-shirts</g:product_type>
-      <g:gender>unisex</g:gender>
-      <g:age_group>adult</g:age_group>
-      <g:color>White</g:color>
-      <g:size>M</g:size>
-      <g:size_system>UK</g:size_system>
-      <g:shipping><g:country>GB</g:country><g:service>Tracked delivery (Great Britain)</g:service><g:price>3.99 GBP</g:price></g:shipping>
-    </item>
-    <item>
-      <g:id>logo-tee-white-L</g:id>
-      <g:item_group_id>logo-tee</g:item_group_id>
-      <g:title>Logo Tee – White</g:title>
-      <g:description>260 GSM · Structured drape · Acpanta logo. Free delivery over £35 in Great Britain, 14-day returns.</g:description>
-      <g:link>https://acpanta.com/product.html?id=logo-tee</g:link>
-      <g:image_link>https://acpanta.com/images/logo-tee-white-clean.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>15.99 GBP</g:price>
-      <g:condition>new</g:condition>
-      <g:brand>Acpanta</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:google_product_category>1604</g:google_product_category>
-      <g:product_type>Clothing &gt; T-shirts</g:product_type>
-      <g:gender>unisex</g:gender>
-      <g:age_group>adult</g:age_group>
-      <g:color>White</g:color>
-      <g:size>L</g:size>
-      <g:size_system>UK</g:size_system>
-      <g:shipping><g:country>GB</g:country><g:service>Tracked delivery (Great Britain)</g:service><g:price>3.99 GBP</g:price></g:shipping>
-    </item>
+
   </channel>
 </rss>

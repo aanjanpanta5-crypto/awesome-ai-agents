@@ -1301,7 +1301,10 @@ footer.site .soon { font: 500 .58rem/1 var(--mono); letter-spacing: .06em; text-
 .cz { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: #fffdf9; margin-bottom: 18px; }
 .cz-stage { display: grid; gap: 8px; }
 .cz-preview { aspect-ratio: 1; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); display: grid; place-items: center; }
-.cz-preview svg { width: 92%; height: auto; }
+.cz-card { width: 84%; aspect-ratio: 4 / 5; display: grid; align-content: center; justify-items: center; gap: 14px; padding: 18px; border-radius: 12px; background: #f3f3f1; color: #141414; text-align: center; border: 1px solid var(--line); }
+.cz-card.cz-dark { background: #1c1c1c; color: #f3f3f1; border-color: #1c1c1c; }
+.cz-card .mono { margin: 0; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+.cz-big { margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: clamp(1.6rem, 7vw, 2.8rem); line-height: 1.1; overflow-wrap: anywhere; }
 .cz-caption { margin: 0; font-size: .7rem; letter-spacing: .04em; color: var(--muted); text-align: center; }
 .cz-controls { display: grid; gap: 14px; }
 .cz-group { display: grid; gap: 6px; }
@@ -2133,7 +2136,7 @@ td.size-unmeasured { color: var(--muted); font-style: italic; }
      "Shop the collection" close to the first screen; the photo is shown whole and enlarged to trim its
      empty background (these numbers suit a flat-lay with the tee in the lower part of the frame). */
   .hero-shot { order: -1; justify-self: stretch; max-width: none; aspect-ratio: 5 / 4; }
-  .hero-shot img { object-fit: contain; transform: scale(1.25); transform-origin: 50% 108%; transition: none; }
+  .hero-shot img { object-fit: cover; object-position: 50% 28%; transition: none; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-shot img { transition: none; } }
 

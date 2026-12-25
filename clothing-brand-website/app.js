@@ -10,31 +10,8 @@
     bell: svg('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>'),
     image: svg('<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>'),
   };
-  var SHAPES = {
-    tee: '<path d="M60 40 L85 30 Q100 44 115 30 L140 40 L170 70 L150 90 L138 80 L138 172 L62 172 L62 80 L50 90 L30 70 Z"/><path d="M85 30 Q100 44 115 30" fill="none" class="st"/>',
-    hood: '<path d="M60 44 L80 34 Q78 14 100 12 Q122 14 120 34 L140 44 L168 74 L172 160 L154 162 L140 90 L140 176 L60 176 L60 90 L46 162 L28 160 L32 74 Z"/><path d="M80 34 Q100 58 120 34" fill="none" class="st"/><rect x="78" y="128" width="44" height="26" fill="none" class="st"/>',
-    jacket: '<path d="M62 34 L88 26 L100 42 L112 26 L138 34 L166 60 L176 152 L156 154 L146 82 L146 178 L54 178 L54 82 L44 154 L24 152 L34 60 Z"/><path d="M100 42 L100 178" fill="none" class="st"/><rect x="62" y="118" width="26" height="28" fill="none" class="st"/><rect x="112" y="118" width="26" height="28" fill="none" class="st"/>',
-    shirt: '<path d="M64 34 L88 28 L100 40 L112 28 L136 34 L162 62 L170 150 L152 152 L144 84 L144 176 L56 176 L56 84 L48 152 L30 150 L38 62 Z"/><path d="M100 40 L100 176" fill="none" class="st"/><rect x="66" y="66" width="22" height="22" fill="none" class="st"/>',
-    pant: '<path d="M66 24 L134 24 L144 178 L108 178 L100 78 L92 178 L56 178 Z"/><path d="M66 36 L134 36" fill="none" class="st"/><path d="M100 36 L100 78" fill="none" class="st"/>',
-    cap: '<path d="M44 120 Q46 64 100 60 Q154 64 156 120 Z"/><path d="M40 120 L178 120 Q170 138 120 134 L40 128 Z"/><circle cx="100" cy="60" r="5"/>',
-    sweat: '<path d="M60 40 L82 32 Q100 44 118 32 L140 40 L168 72 L174 160 L156 162 L142 92 L142 176 L58 176 L58 92 L44 162 L26 160 L32 72 Z"/><path d="M82 32 Q100 44 118 32" fill="none" class="st"/><path d="M58 166 L142 166" fill="none" class="st"/>',
-    zip: '<path d="M60 44 L80 34 Q78 14 100 12 Q122 14 120 34 L140 44 L168 74 L172 160 L154 162 L140 90 L140 176 L60 176 L60 90 L46 162 L28 160 L32 74 Z"/><path d="M80 34 Q100 58 120 34" fill="none" class="st"/><path d="M100 46 L100 176" fill="none" class="st"/><path d="M68 128 L88 128 L92 154" fill="none" class="st"/><path d="M132 128 L112 128 L108 154" fill="none" class="st"/>',
-    boxy: '<path d="M54 46 L78 34 Q76 12 100 10 Q124 12 122 34 L146 46 L176 78 L180 156 L160 158 L148 96 L148 168 L52 168 L52 96 L40 158 L20 156 L24 78 Z"/><path d="M78 34 Q100 60 122 34" fill="none" class="st"/><rect x="74" y="120" width="52" height="28" fill="none" class="st"/>'
-  };
-  SHAPES.gift = '<rect x="22" y="52" width="156" height="96" rx="10"/><path d="M22 124 L178 124" fill="none" class="st"/>';
-  var LOGO_AT = { gift: [100, 86, 60], tee: [100, 64, 38], hood: [100, 80, 38], boxy: [100, 82, 40], zip: [124, 76, 24], sweat: [100, 66, 38] };
-  function printMark(shape, print, dark) {
-    var at = LOGO_AT[shape] || [100, 78, 36];
-    var img = function (file, cx, cy, w) { var h = w * 0.558; return '<image href="' + file + '" x="' + (cx - w / 2) + '" y="' + (cy - h / 2) + '" width="' + w + '" height="' + h + '" stroke="none"/>'; };
-    if (print === 'logo') return img(dark ? 'logo-white.svg' : 'logo.svg', at[0], at[1], at[2]);
-    if (print === 'graphic') return '<rect x="72" y="66" width="56" height="52" fill="#e0102e" stroke="none"/>' + img('logo-white.svg', 100, 92, 44);
-    return '';
-  }
-  function art(shape, color, print) {
-    var dark = /^#[0-3]/.test(color);
-    return '<svg viewBox="0 0 200 200" aria-hidden="true"><g fill="' + color + '" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round">' +
-      SHAPES[shape].replace(/class="st"/g, 'stroke="' + (dark ? '#8a8a8a' : '#b9b9b9') + '" stroke-width="2" stroke-dasharray="4 3"') + printMark(shape, print, dark) + '</g></svg>';
-  }
+  // No drawings: a piece without a photo is hidden in products.js (see hidden / hiddenColors), so nothing is ever drawn.
+  function art() { return ''; }
   var SHARE_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>';
   var ZOOM_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg>';
 
@@ -838,16 +815,8 @@
     var c = p.colors[p.sel] || p.colors[0], W = 1080, H = 1920;
     var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     var x = cv.getContext('2d');
-    // A drawing's logo is a separate file, which a picture can't load from inside itself, so put it in directly
-    var drawn = function () {
-      var svg = art(p.shape, c[1], p.print).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" ').replace(/var\(--ink\)/g, '#141414');
-      var files = (svg.match(/href="[^"]+\.svg"/g) || []).map(function (h) { return h.slice(6, -1); }).filter(function (f, i, all) { return all.indexOf(f) === i; });
-      return Promise.all(files.map(function (f) { return fetch(f).then(function (r) { return r.text(); }); })).then(function (texts) {
-        files.forEach(function (f, i) { svg = svg.split('href="' + f + '"').join('href="data:image/svg+xml;charset=utf-8,' + encodeURIComponent(texts[i]).replace(/'/g, '%27') + '"'); });
-        return loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
-      });
-    };
-    var pic = c[2] ? loadImg(c[2].replace(/\.jpg$/, '-large.jpg')).catch(function () { return loadImg(c[2]); }) : drawn();
+    var ph = viewsFor(p, p.sel)[0];
+    var pic = ph ? loadImg(ph[0].replace(/\.jpg$/, '-large.jpg')).catch(function () { return loadImg(ph[0]); }) : Promise.reject(new Error('no photo'));
     var fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('600 110px "Cormorant Garamond"'), document.fonts.load('400 46px "Work Sans"')]).catch(function () {}) : Promise.resolve();
     return Promise.all([pic, loadImg('logo.svg').catch(function () { return null; }), fonts]).then(function (r) {
       var im = r[0], logo = r[1];
@@ -857,9 +826,8 @@
       var bx = 90, by = 300, bw = 900, bh = 1120, sc = Math.max(bw / im.width, bh / im.height);
       x.save(); x.beginPath();
       if (x.roundRect) x.roundRect(bx, by, bw, bh, 24); else x.rect(bx, by, bw, bh);
-      x.clip(); x.fillStyle = c[2] ? '#efece6' : '#f4f2ee'; x.fillRect(bx, by, bw, bh);
-      if (c[2]) x.drawImage(im, bx + (bw - im.width * sc) / 2, by + (bh - im.height * sc) * 0.35, im.width * sc, im.height * sc);
-      else x.drawImage(im, bx + 60, by + 170, 780, 780);
+      x.clip(); x.fillStyle = '#efece6'; x.fillRect(bx, by, bw, bh);
+      x.drawImage(im, bx + (bw - im.width * sc) / 2, by + (bh - im.height * sc) * 0.35, im.width * sc, im.height * sc);
       x.restore();
       x.textAlign = 'center'; x.fillStyle = '#141414';
       x.font = '600 110px "Cormorant Garamond", "Arial Narrow", sans-serif'; x.fillText(p.name, W / 2, 1580);
@@ -1171,7 +1139,7 @@
   // Customisation previewer: garment, colour, view, placement and text, then hand off to WhatsApp or the form
   if ($('cz-preview')) {
     var CZ = { piece: 'tee', colour: 'Black', view: 'front', place: 'chest', text: 'YOUR TEXT' };
-    var CZ_PIECES = { tee: { name: 'Logo Tee', gsm: 'heavy weight', shape: 'tee' }, hood: { name: 'Heavyweight Logo Hoodie', gsm: 'heavy weight', shape: 'hood' } };
+    var CZ_PIECES = { tee: { name: 'Logo Tee', gsm: 'heavy weight', shape: 'tee' }, hood: { name: 'Plain Hoodie', gsm: 'heavy weight', shape: 'hood' } };
     var CZ_PLACES = { front: { chest: ['Centre chest', 100, 70, 13], left: ['Left chest', 122, 66, 8] }, back: { big: ['Oversized back print', 100, 106, 22], upper: ['Upper back', 100, 66, 11] } };
     var czDraw = function () {
       var g = CZ_PIECES[CZ.piece], places = CZ_PLACES[CZ.view];
@@ -1179,10 +1147,7 @@
       var pl = places[CZ.place], dark = CZ.colour === 'Black';
       var t = esc((CZ.text || 'YOUR TEXT').slice(0, 24));
       var fs = pl[3] * (t.length > 10 ? 10 / t.length : 1);
-      var svg = art(g.shape, dark ? '#1c1c1c' : '#f3f3f1', '');
-      if (CZ.view === 'back') svg = svg.replace(/<path d="M8\d 3\d Q100 \d+ 1\d\d 3\d"[^>]*\/>/, '').replace(/<rect x="78" y="128"[^>]*\/>/, '');
-      svg = svg.replace('</g></svg>', '</g><text x="' + pl[1] + '" y="' + pl[2] + '" text-anchor="middle" dominant-baseline="middle" font-family="Cormorant Garamond, sans-serif" font-weight="800" font-size="' + fs.toFixed(1) + '" fill="' + (dark ? '#ffffff' : '#141414') + '" letter-spacing=".5">' + t + '</text></svg>');
-      $('cz-preview').innerHTML = svg;
+      $('cz-preview').innerHTML = '<div class="cz-card' + (dark ? ' cz-dark' : '') + '"><p class="mono">' + esc(g.name) + ' · ' + esc(CZ.colour) + '</p><p class="cz-big">' + t + '</p><p class="mono">' + (CZ.view === 'front' ? 'Front' : 'Back') + ' · ' + esc(pl[0]) + '</p></div>';
       $('cz-caption').textContent = g.name + ' (' + g.gsm + ') · ' + CZ.colour + ' · ' + (CZ.view === 'front' ? 'Front' : 'Back') + ' · ' + pl[0];
       $('cz-place').innerHTML = Object.keys(places).map(function (k) { return '<button type="button" class="chip" data-cz-place="' + k + '" aria-pressed="' + (k === CZ.place) + '">' + places[k][0] + '</button>'; }).join('');
       [].forEach.call(document.querySelectorAll('[data-cz-piece]'), function (b) { b.setAttribute('aria-pressed', b.dataset.czPiece === CZ.piece); });

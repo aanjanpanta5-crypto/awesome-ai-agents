@@ -7,7 +7,7 @@
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
   var EPISODES = [
-    { title: 'The Logo', id: 'logo-tee', c: 1, photo: 'images/logo-tee-white-clean.jpg', alt: 'White Acpanta Logo Tee laid flat, logo on the chest' }
+    { title: 'The Logo', id: 'logo-tee', c: 1, photo: 'images/logo-tee-black-front-worn.jpg', alt: 'The black Acpanta Logo Tee being worn, front, logo on the chest' }
   ];
 
   list.innerHTML = EPISODES.map(function (e, i) {
