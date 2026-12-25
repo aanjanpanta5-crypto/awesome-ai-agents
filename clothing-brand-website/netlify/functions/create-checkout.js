@@ -61,6 +61,18 @@ exports.handler = async (event) => {
     }
   }
 
+  // Same for one size: every line of that size counts together (all colours), so split lines can't get past sizeStock
+  const perSize = {};
+  for (const item of items) {
+    const p = find(item && item.id);
+    if (!p || !p.sizeStock || typeof p.sizeStock[item.size] !== 'number') continue;
+    const k = `${p.id}|${item.size}`;
+    perSize[k] = (perSize[k] || 0) + (Number(item.qty) || 0);
+    if (perSize[k] > p.sizeStock[item.size]) {
+      return json(400, { error: `Sorry, we don't have that many of the ${p.name} in size ${item.size}. Please lower the quantity and try again.` });
+    }
+  }
+
   const params = new URLSearchParams();
   let i = 0;
   for (const item of items) {

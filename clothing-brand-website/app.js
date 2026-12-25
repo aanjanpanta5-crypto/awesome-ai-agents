@@ -278,7 +278,7 @@
         return '<button class="sw' + (col[2] ? ' sw-img' : '') + '" data-sw="' + i + '" style="' + look + '" aria-label="' + esc(col[0]) + '" aria-pressed="' + (i === p.sel) + '" title="' + esc(col[0]) + '"></button>';
       }).join('') + '</div>' +
       (p.digital ? '<p class="size-info mono">Emailed to you within 1 working day. Valid for 12 months.</p>' :
-      '<p class="size-info mono" data-size-info aria-live="polite">' + (MEASUREMENTS_READY ? 'Pick a size to see its measurements' :
+      '<p class="size-info mono" data-size-info aria-live="polite">' + (p.noSizeFinder ? 'Pick your size' : MEASUREMENTS_READY ? 'Pick a size to see its measurements' :
         'Need exact measurements? <a href="https://wa.me/447448795690" target="_blank" rel="noopener">Message us on WhatsApp</a>') + '</p>') +
       (p.digital ? '' : '<div class="size-btns" role="group" aria-label="Size">' + p.sizes.map(function (s) {
         var left = sizeLeft(p, s), out = sizeSoldOut(p, s);
