@@ -1082,7 +1082,7 @@ footer.site .logo-mark { animation: logo-roll 7s ease-in-out infinite, shine360 
 .menu-note.low { color: #9a0223; }
 
 /* ---------- Coming soon and customisation pages ---------- */
-.soon-wrap { max-width: 720px; display: grid; gap: 6px; }
+.soon-wrap { max-width: 720px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
 .soon-lead { font-size: 1.25rem; line-height: 1.5; margin: 0 0 8px; }
 .soon-wrap p { line-height: 1.65; }
 .soon-wrap a:not(.btn) { color: var(--accent); }
@@ -1301,7 +1301,7 @@ footer.site .soon { font: 500 .58rem/1 var(--mono); letter-spacing: .06em; text-
 .cz { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: #fffdf9; margin-bottom: 18px; }
 .cz-stage { display: grid; gap: 8px; }
 .cz-preview { aspect-ratio: 1; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); display: grid; place-items: center; }
-.cz-card { width: 84%; aspect-ratio: 4 / 5; display: grid; align-content: center; justify-items: center; gap: 14px; padding: 18px; border-radius: 12px; background: #f3f3f1; color: #141414; text-align: center; border: 1px solid var(--line); }
+.cz-card { width: 72%; aspect-ratio: 4 / 5; display: grid; align-content: center; justify-items: center; gap: 14px; padding: 18px; border-radius: 12px; background: #f3f3f1; color: #141414; text-align: center; border: 1px solid var(--line); }
 .cz-card.cz-dark { background: #1c1c1c; color: #f3f3f1; border-color: #1c1c1c; }
 .cz-card .mono { margin: 0; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
 .cz-big { margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: clamp(1.6rem, 7vw, 2.8rem); line-height: 1.1; overflow-wrap: anywhere; }
@@ -1314,7 +1314,7 @@ footer.site .soon { font: 500 .58rem/1 var(--mono); letter-spacing: .06em; text-
 .cz-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .cz .btn { text-align: center; }
 .cz-note { margin: 0; font-size: .85rem; color: var(--muted); line-height: 1.5; }
-@media (max-width: 760px) { .cz { grid-template-columns: 1fr; padding: 14px; } }
+@media (max-width: 760px) { .cz { grid-template-columns: minmax(0, 1fr); padding: 14px; } .cz-stage, .cz-controls, .cz-group { min-width: 0; } }
 
 /* ---------- Batch label, dispatch line, care guide ---------- */
 .batch-label { margin: 0; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
@@ -2164,3 +2164,8 @@ header.site:has(.menu-btn) nav.main { display: none; }
 .zoom-thumbs { position: relative; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 4px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .zoom-thumbs::-webkit-scrollbar { display: none; }
 .zoom-thumbs .sw, .zoom-views { flex: none; }
+
+/* Phones: the little Shop / T-shirts links above a product get a taller tap area */
+@media (pointer: coarse) {
+  .crumbs a { display: inline-block; padding-block: 14px; margin-block: -14px; }
+}
