@@ -18,7 +18,7 @@ const D = PRODUCTS.DELIVERY;
 const SIZE_GUIDE = `T-shirts (chest across / length / sleeve): S 53/71/22, M 56/73/23, L 59/75/24.
 Hoodies and sweatshirts (chest across / length / sleeve): S 58/70/60, M 61/72/61, L 64/74/62.
 Body chest each size fits: S 91-96 cm, M 99-104 cm, L 107-112 cm.
-XL is not available for now (Anjan, 25 Dec 2026). Every piece stops at L; there is no XXL. For XL questions, point to WhatsApp.
+Hoodies are Asian sizing (Anjan, 25 Dec 2026): they run smaller than UK sizes, so tell people to check the chest measurements. XL is not available for now (Anjan, 25 Dec 2026). Every piece stops at L; there is no XXL. For XL questions, point to WhatsApp.
 Fabric: the pieces are 100% cotton, from 240 to 430 GSM depending on the piece. Jeans fabric is not written down yet.`;
 
 const catalogue = PRODUCTS.map((p) => {
