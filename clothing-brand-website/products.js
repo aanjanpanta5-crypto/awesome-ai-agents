@@ -269,8 +269,8 @@ Heavyweight Sweatshirt: 320 GSM, soft structured drape, for the steady days.`, s
         ['images/richest-hoodie-black-back-studio-flat.jpg', 'The black Richest Hoodie laid flat, back, showing the Richest print', 'ai']
       ]
     } },
-    { id: 'gangster-hoodie', stock: 4, fabric: '100% cotton', sizeNote: 'Hoodies are Asian sizing: they run smaller than UK sizes. Check the size guide.', name: 'Gangster Hoodie', cat: 'Hoodies', price: 34.99, shape: 'hood', spec: 'Gangster print on the back',
-    seoTitle: 'Gangster Back Print Hoodie UK', seoDesc: 'Cream Gangster hoodie from Acpanta with the Gangster print on the back. Sizes S to L.',
+    { id: 'gangster-hoodie', stock: 4, fabric: '100% cotton', sizeNote: 'Hoodies are Asian sizing: they run smaller than UK sizes. Check the size guide.', name: 'Gangster Hoodie', cat: 'Hoodies', price: 34.99, shape: 'hood', spec: '400 GSM · Gangster print on the back',
+    seoTitle: 'Gangster Back Print Hoodie UK · 400 GSM', seoDesc: 'Cream 400 GSM Gangster hoodie from Acpanta with the Gangster print on the back. Sizes S to L.',
     colors: [['Cream', '#ece4d2']],
     badge: 'New', drop: 'New drop', care: 'label', sizes: SIZES,
     gallery: {
