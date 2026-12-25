@@ -2147,10 +2147,8 @@ td.size-unmeasured { color: var(--muted); font-style: italic; }
 .review-write[open] > summary { display: none; }
 .review-write > .review-form { margin-top: 0; scroll-margin-top: 150px; }
 
-/* ---------- Phones: header shows just the logo, Menu and Bag (every link is in the Menu) ---------- */
-@media (max-width: 760px) {
-  header.site:has(.menu-btn) nav.main { display: none; }
-}
+/* ---------- Header on every screen: just the logo, Menu and Bag (every link is in the Menu, so nothing shows twice) ---------- */
+header.site:has(.menu-btn) nav.main { display: none; }
 
 /* Gallery page */
 .g-section { padding-block: 48px 8px; }

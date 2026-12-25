@@ -161,31 +161,17 @@ Heavyweight Sweatshirt: 320 GSM, soft structured drape, for the steady days.`, s
         ['images/plain-tee-lilac-front-worn.jpg', 'The lilac Plain Tee being worn, front', 'ai'],
         ['images/plain-tee-lilac-back-worn.jpg', 'The lilac Plain Tee being worn, back', 'ai'],
         ['images/plain-tee-lilac-side-worn.jpg', 'The lilac Plain Tee being worn, side view', 'ai'],
-        ['images/plain-tee-lilac-walking-worn.jpg', 'The lilac Plain Tee being worn, walking', 'ai'],
         ['images/plain-tee-lilac-leaning-worn.jpg', 'The lilac Plain Tee being worn, leaning on a wall', 'ai'],
         ['images/plain-tee-lilac-outfit-jeans-flat.jpg', 'The lilac Plain Tee laid flat with jeans and trainers', 'ai'],
-        ['images/plain-tee-lilac-outfit-cargo-flat.jpg', 'The lilac Plain Tee laid flat with black trousers and a cap', 'ai'],
-        ['images/plain-tee-lilac-outfit-linen-flat.jpg', 'The lilac Plain Tee laid flat with white trousers', 'ai'],
-        ['images/plain-tee-lilac-outfit-shorts-flat.jpg', 'The lilac Plain Tee laid flat with shorts and a sun hat', 'ai'],
-        ['images/plain-tee-lilac-outfit-dark-flat.jpg', 'The lilac Plain Tee laid flat on a dark surface', 'ai'],
-        ['images/plain-tee-lilac-arms-crossed-worn.jpg', 'The lilac Plain Tee being worn, arms crossed, full length', 'ai'],
         ['images/plain-tee-lilac-seated-worn.jpg', 'The lilac Plain Tee being worn, seated', 'ai']
       ],
       'Tan': [
         ['images/plain-tee-tan-front-worn.jpg', 'The tan Plain Tee being worn, front', 'ai'],
         ['images/plain-tee-tan-flat.jpg', 'The tan Plain Tee laid flat', 'ai'],
-        ['images/plain-tee-tan-front-room-worn.jpg', 'The tan Plain Tee being worn, front, indoors', 'ai'],
         ['images/plain-tee-tan-back-worn.jpg', 'The tan Plain Tee being worn, back', 'ai'],
         ['images/plain-tee-tan-side-worn.jpg', 'The tan Plain Tee being worn, side view', 'ai'],
-        ['images/plain-tee-tan-back-street-worn.jpg', 'The tan Plain Tee being worn, back, indoors', 'ai'],
-        ['images/plain-tee-tan-back-trees-worn.jpg', 'The tan Plain Tee being worn, back, outdoors', 'ai'],
-        ['images/plain-tee-tan-back-wall-worn.jpg', 'The tan Plain Tee being worn, back, by a concrete wall', 'ai'],
-        ['images/plain-tee-tan-park-side-worn.jpg', 'The tan Plain Tee being worn, side view, in a park', 'ai'],
-        ['images/plain-tee-tan-cafe-side-worn.jpg', 'The tan Plain Tee being worn, side view, in a cafe', 'ai'],
         ['images/plain-tee-tan-street-walking-worn.jpg', 'The tan Plain Tee being worn, walking down a street', 'ai'],
-        ['images/plain-tee-tan-park-front-worn.jpg', 'The tan Plain Tee being worn, front, in a park', 'ai'],
-        ['images/plain-tee-tan-terrace-front-worn.jpg', 'The tan Plain Tee being worn, front, on a terrace', 'ai'],
-        ['images/plain-tee-tan-street-front-worn.jpg', 'The tan Plain Tee being worn, front, on a street', 'ai']
+        ['images/plain-tee-tan-park-front-worn.jpg', 'The tan Plain Tee being worn, front, in a park', 'ai']
       ],
       'Light blue': [
         ['images/plain-tee-light-blue-front-worn.jpg', 'The light blue Plain Tee being worn, front', 'ai'],
