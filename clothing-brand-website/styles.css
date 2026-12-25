@@ -895,7 +895,11 @@ header.site .search-btn:hover { border-color: var(--ink); }
 .menu-links { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .menu-links a { display: block; padding: 14px 4px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); font-weight: 500; }
 .menu-links a:hover { color: var(--accent); }
-@media (max-width: 640px) { .menu-btn span { display: none; } }
+/* Phones: the word Menu sits under the three lines, so it fits beside the logo and the Bag button (25 Dec 2026) */
+@media (max-width: 760px) {
+  html body header.site .menu-btn { flex-direction: column; justify-content: center; gap: 0; padding: 3px 7px; min-width: 46px; min-height: 46px; border-color: var(--ink); }
+  html body header.site .menu-btn span { display: block; font-size: .72rem; line-height: 1.1; font-weight: 600; }
+}
 
 /* ---------- Help centre ---------- */
 .help-wrap { display: grid; gap: 8px; max-width: 760px; }
@@ -2212,4 +2216,10 @@ html body .price.is-sale:not(#_):not(#_) { color: #c8001a !important; -webkit-te
   .shop-top .grid, #featured .grid { margin-inline: -16px; gap: 28px 4px; }
   .shop-top .card:not(.pdp) .art, #featured .card:not(.pdp) .art { border: 0; border-radius: 0; aspect-ratio: 4 / 5; }
   .shop-top .card:not(.pdp) > :not(.art), #featured .card:not(.pdp) > :not(.art) { margin-inline: 12px; }
+}
+/* Narrow phones (360px wide and under): a slightly smaller logo and Bag button, so the full name always fits */
+@media (max-width: 380px) {
+  html body header.site .wrap { gap: 6px; }
+  html body header.site .bag-btn { padding-inline: 9px; gap: 5px; }
+  html body header.site .logo { zoom: .86; }
 }
