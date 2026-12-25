@@ -79,7 +79,8 @@ Tara's trades weren't always right. But Tara never sat frozen, and a small wrong
 
 Start before you feel ready. Adjust on the move.
 
-Zip Hoodie: full zip, Acpanta logo print. Easy on, easy off, ready to go.`, seoTitle: 'Zip Hoodie UK · Full Zip with Logo', seoDesc: 'Full-zip hoodie with the Acpanta logo print.', name: 'Zip Hoodie', cat: 'Hoodies', price: 15.99, shape: 'zip', print: 'logo', spec: 'Full zip · Acpanta logo print', colors: [['Black', '#1c1c1c'], ['White', '#f3f3f1']], sizes: SIZES, stock: 20 },
+Zip Hoodie: full zip, no logo. Easy on, easy off, ready to go.`, seoTitle: 'Zip Hoodie UK · Full Zip, No Logo', seoDesc: 'Full-zip hoodie with no logo.', name: 'Zip Hoodie', cat: 'Hoodies', price: 15.99, shape: 'zip', spec: 'Full zip · No logo', colors: [['Black', '#1c1c1c'], ['White', '#f3f3f1']], sizes: SIZES, stock: 20,
+    gallery: { Black: [['images/zip-hoodie-black-front-worn.jpg','The black Zip Hoodie being worn, open, front, hood up','ai'], ['images/zip-hoodie-black-full-worn.jpg','The black Zip Hoodie being worn, open, hood up, full length','ai'], ['images/zip-hoodie-black-back-worn.jpg','The black Zip Hoodie being worn, back, hood up','ai']] } },
     { id: 'sweatshirt', story: `Ben worked through every market cycle with the same steady habit: small, repeated, unglamorous. No big calls, no heroic days.
 
 Ben's friends chased the loud wins and burned out. Ben kept showing up in the in-between, and after a few years the quiet compounding had done what the noise never could.

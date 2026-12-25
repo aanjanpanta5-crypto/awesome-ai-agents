@@ -169,7 +169,6 @@ This file is made by `node tools/check-site.js --photos` from products.js. ✓ =
 | Front | zip-hoodie-black-2 | Front of the black Zip Hoodie |
 | Back | zip-hoodie-black-2-back | Back of the black Zip Hoodie |
 | Fabric close-up | zip-hoodie-black-2-fabric | Close-up of the black Zip Hoodie fabric |
-| Logo close-up | zip-hoodie-black-2-print | Close-up of the logo on the black Zip Hoodie |
 | Inside label | zip-hoodie-black-2-label | Inside label of the black Zip Hoodie |
 
 **White**
@@ -179,7 +178,6 @@ This file is made by `node tools/check-site.js --photos` from products.js. ✓ =
 | Front | zip-hoodie-white | Front of the white Zip Hoodie |
 | Back | zip-hoodie-white-back | Back of the white Zip Hoodie |
 | Fabric close-up | zip-hoodie-white-fabric | Close-up of the white Zip Hoodie fabric |
-| Logo close-up | zip-hoodie-white-print | Close-up of the logo on the white Zip Hoodie |
 | Inside label | zip-hoodie-white-label | Inside label of the white Zip Hoodie |
 
 ## Heavyweight Sweatshirt

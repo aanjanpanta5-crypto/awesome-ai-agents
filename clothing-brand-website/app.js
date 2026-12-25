@@ -1217,7 +1217,7 @@
       'printed-tee': ['Iron inside out on a low heat, never directly on the print', 'Avoid harsh stain removers on the printed area'],
       'logo-hoodie': ['Heavy pieces hold water: reshape while damp and dry it flat or over a thick hanger so it keeps its length', 'Iron inside out, never directly on the logo'],
       'boxy-hoodie': ['It\'s pre-shrunk, but hot washes and tumble drying can still change the fit', 'Dry it flat to keep the boxy shape', 'Iron inside out, never directly on the back print'],
-      'zip-hoodie': ['Close the zip before washing, so it doesn\'t snag the fabric', 'Iron inside out, never directly on the logo'],
+      'zip-hoodie': ['Close the zip before washing, so it doesn\'t snag the fabric', 'Iron inside out on a low heat'],
       'sweatshirt': ['Reshape while damp and dry flat, so the cuffs and hem keep their shape']
     };
     var carePick = $('care-pick');
