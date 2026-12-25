@@ -37,6 +37,12 @@
   to = "/shop.html"
   status = 301
 
+# The Gallery page was removed; old links go to the shop
+[[redirects]]
+  from = "/gallery.html"
+  to = "/shop.html"
+  status = 301
+
 # Build scripts are for deploys only, not for visitors
 [[redirects]]
   from = "/tools/*"
