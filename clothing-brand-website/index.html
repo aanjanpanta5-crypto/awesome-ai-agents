@@ -47,6 +47,17 @@
 </header>
 
 <main id="main" tabindex="-1">
+  <!-- Search, first thing on the front page. Shows pieces while you type (app.js); the button opens the shop with the results. -->
+  <div class="home-search">
+    <div class="wrap">
+      <form class="hs-form" id="home-search" role="search" action="shop.html" method="get">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="home-q" name="q" type="search" aria-label="Search the shop" placeholder="Hoodies, tees…" autocomplete="off" enterkeyhint="search" maxlength="60">
+        <button type="submit" class="hs-btn">Search</button>
+      </form>
+      <div class="hs-results" id="home-results" aria-live="polite" hidden></div>
+    </div>
+  </div>
   <div class="hero">
     <div class="wrap">
       <div class="hero-copy">

@@ -725,6 +725,26 @@
   var actions = document.createElement('div'); actions.className = 'header-actions';
   openBagBtn.parentNode.insertBefore(actions, openBagBtn);
   actions.appendChild(mBtn); actions.appendChild(openBagBtn);
+  // Front page search: up to 5 matching pieces with photo and price while you type
+  if ($('home-search')) {
+    var hq = $('home-q'), hOut = $('home-results');
+    var homeSearch = function () {
+      var t = hq.value.trim();
+      if (t.length < 2) { hOut.hidden = true; hOut.innerHTML = ''; return; }
+      var hits = searchProducts(t);
+      hOut.innerHTML = hits.length ? '<ul class="result-list">' + hits.slice(0, 5).map(function (p) {
+        var v = viewsFor(p, 0)[0];
+        return '<li><a href="' + productLink(p) + '"><span class="thumb">' + (v ? '<img src="' + v[0].replace(/\.jpg$/, '-thumb.jpg') + '" alt="" width="56" height="64">' : '') + '</span>' +
+          '<span class="r-meta"><b>' + esc(p.name) + '</b><span>' + esc(p.cat) + '</span></span><span>' + priceHTML(p) + '</span></a></li>';
+      }).join('') + '</ul>' + (hits.length > 5 ? '<button type="submit" form="home-search" class="link-btn hs-all">See all ' + hits.length + ' results</button>' : '')
+        : '<p class="search-empty">Nothing found for “' + esc(t) + '”. Try “hoodie” or “black”.</p>';
+      hOut.hidden = false;
+    };
+    hq.addEventListener('input', homeSearch);
+    hq.addEventListener('keydown', function (e) { if (e.key === 'Escape') { hq.value = ''; homeSearch(); } });
+    if (hq.value) homeSearch(); // coming back with the Back button
+  }
+
   // shop.html#search (from the menu) puts the cursor straight in the search box
   if ($('q') && location.hash === '#search') { $('q').focus(); }
   // '/' jumps to the search box on the shop page
