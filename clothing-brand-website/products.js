@@ -259,8 +259,8 @@ Heavyweight Sweatshirt: 320 GSM, soft structured drape, for the steady days.`, s
         ['images/lotus-tee-white-dark-night-worn.jpg', 'The white Lotus Tee being worn, front, full length', 'ai']
       ]
     } },
-    { id: 'richest-hoodie', stock: 4, fabric: '100% cotton', sizeNote: 'Hoodies are Asian sizing: they run smaller than UK sizes. Check the size guide.', name: 'Richest Hoodie', cat: 'Hoodies', price: 34.99, shape: 'hood', spec: 'Richest print on the back',
-    seoTitle: 'Richest Back Print Hoodie UK', seoDesc: 'Black Richest hoodie from Acpanta with the Richest print on the back. Sizes S to L.',
+    { id: 'richest-hoodie', stock: 4, fabric: '100% cotton', sizeNote: 'Hoodies are Asian sizing: they run smaller than UK sizes. Check the size guide.', name: 'Richest Hoodie', cat: 'Hoodies', price: 34.99, shape: 'hood', spec: '400 GSM · Richest print on the back',
+    seoTitle: 'Richest Back Print Hoodie UK · 400 GSM', seoDesc: 'Black 400 GSM Richest hoodie from Acpanta with the Richest print on the back. Sizes S to L.',
     colors: [['Black', '#1c1c1c']],
     badge: 'New', drop: 'New drop', care: 'label', sizes: SIZES,
     gallery: {
