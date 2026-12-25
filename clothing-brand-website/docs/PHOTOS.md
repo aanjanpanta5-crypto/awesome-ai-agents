@@ -199,3 +199,12 @@ This file is made by `node tools/check-site.js --photos` from products.js. ✓ =
 | Back | sweatshirt-white-back | Back of the white Heavyweight Sweatshirt |
 | Fabric close-up | sweatshirt-white-fabric | Close-up of the white Heavyweight Sweatshirt fabric |
 | Inside label | sweatshirt-white-label | Inside label of the white Heavyweight Sweatshirt |
+
+## Boxy Fit Jeans
+
+| Shot | NAME | Description |
+|---|---|---|
+| Front | boxy-jeans | Front of the blue Boxy Fit Jeans |
+| Back | boxy-jeans-back | Back of the blue Boxy Fit Jeans |
+| Fabric close-up | boxy-jeans-fabric | Close-up of the blue Boxy Fit Jeans fabric |
+| Inside label | boxy-jeans-label | Inside label of the blue Boxy Fit Jeans |

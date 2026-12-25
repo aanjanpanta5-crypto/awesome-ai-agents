@@ -354,7 +354,8 @@
     // The weight pill only shows when products.js backs it up: a real GSM, or 'Substantial weight' in the spec
     var pills = gsmOf(p) >= 260 || /substantial weight/i.test(p.spec) ? ['Substantial weight · Structured drape'] : [];
     if ((p.details || []).some(function (d) { return /pre-shrunk/i.test(d); })) pills.push('Pre-shrunk');
-    return '<div class="acp-fit-box"><div><strong>Fit note:</strong> ' + (boxy ?
+    return '<div class="acp-fit-box"><div><strong>Fit note:</strong> ' + (p.noSizeFinder ?
+      'Boxy fit. Not sure which size to pick? <a href="https://wa.me/447448795690" target="_blank" rel="noopener">Ask us on WhatsApp</a> and we\'ll help.' : boxy ?
       'Boxy, wide cut. Take your normal size for a relaxed drape, or size down for a closer fit.' :
       'Unisex fit. Take your usual size, or use Find my size below.') + '</div>' +
       (pills.length ? '<div class="acp-care-pills">' + pills.map(function (t) { return '<span class="acp-pill">' + esc(t) + '</span>'; }).join('') + '</div>' : '') + '</div>';
@@ -392,7 +393,7 @@
       '<p class="pdp-price"><span class="price">' + money(p.price) + '</span></p>' +
       // Weight and fabric together in one bold line, only once the fabric is in products.js (e.g. "430 GSM · 100% cotton")
       '<p class="spec mono">' + p.spec + '</p>' + (p.fabric ? '<p class="pdp-fabric"><b>' + (gsmOf(p) ? gsmOf(p) + ' GSM · ' : 'Fabric: ') + esc(p.fabric) + '</b></p>' : '') + (p.model ? '<p class="pdp-model mono">' + esc(p.model) + '</p>' : '') + fitBoxHTML(p) + buyHTML(p) + saveBtn(p, 'save-btn') +
-      (p.digital ? '' : '<details class="size-finder"><summary>' + ICON.ruler + 'Find my size</summary><div class="sf-body"><label>Your chest, measured around the fullest part<span class="sf-row"><input type="number" inputmode="decimal" min="20" max="160" step="0.5" data-sf-chest placeholder="e.g. 100"><select data-sf-unit aria-label="Unit"><option value="cm">cm</option><option value="in">in</option></select></span></label><p class="sf-out" data-sf-out aria-live="polite">Enter your chest to see your size.</p></div></details>') +
+      (p.digital || p.noSizeFinder ? '' : '<details class="size-finder"><summary>' + ICON.ruler + 'Find my size</summary><div class="sf-body"><label>Your chest, measured around the fullest part<span class="sf-row"><input type="number" inputmode="decimal" min="20" max="160" step="0.5" data-sf-chest placeholder="e.g. 100"><select data-sf-unit aria-label="Unit"><option value="cm">cm</option><option value="in">in</option></select></span></label><p class="sf-out" data-sf-out aria-live="polite">Enter your chest to see your size.</p></div></details>') +
       '<div class="share-box"><p class="mono share-title">Share with a friend</p>' +
       '<div class="share-links">' + (p.digital ? '' : '<button type="button" class="share-link" data-story>' + ICON.image + ' Story image</button>') + (navigator.share ? '<button type="button" class="share-link share-native" data-share>' + SHARE_ICON + ' Share</button>' : '') + shareLinksHTML(p) + '</div></div>' +
       (p.digital ? '' : '<a class="wa-help" href="https://wa.me/447448795690?text=' + encodeURIComponent('Hi Acpanta, I\'m looking at the ' + p.name + ' and need sizing help.') + '" target="_blank" rel="noopener">' + ICON.chat + 'Need sizing help? Chat with us on WhatsApp</a>' +
@@ -405,7 +406,8 @@
       '<p class="eta-line">' + ICON.cal + etaText() + '</p>' +
       '<ul class="pdp-perks mono"><li>Delivery ' + money(DELIVERY.fee) + ', free over ' + money(DELIVERY.freeOver) + '</li><li>14-day returns</li><li>Secure checkout by Stripe</li></ul>' +
       policyHTML()) +
-      (p.digital ? '' :
+      (p.digital ? '' : p.care === 'label' ?
+      '<div class="pdp-care"><h2 class="pdp-h">Care</h2><p>Always check the care label.</p></div>' :
       '<div class="pdp-care"><h2 class="pdp-h">Care</h2><p class="care-icons" aria-label="Care: wash at 30 degrees inside out, do not tumble dry, do not iron the print"><span aria-hidden="true"><b class="ci">30°</b> Wash inside out</span><span aria-hidden="true"><b class="ci ci-x">⊠</b> No tumble dry</span><span aria-hidden="true"><b class="ci ci-x">✕</b> Don\'t iron the print</span></p><ul><li>Wash cold, inside out, at 30°C max</li><li>Do not tumble dry</li><li>Hang dry only, to keep the fabric weight and fit</li></ul><p>Always check the care label. <a href="care.html?id=' + p.id + '">Full care guide for this piece</a></p></div>') +
       '</div></article>';
   }
@@ -1227,7 +1229,7 @@
       [].forEach.call(carePick.children, function (b) { b.setAttribute('aria-pressed', b.dataset.care === p.id); });
       $('care-title').textContent = p.name;
       $('care-spec').textContent = p.spec;
-      $('care-list').innerHTML = CARE_BASE.concat(CARE_EXTRA[p.id] || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+      $('care-list').innerHTML = (p.care === 'label' ? ['Always check the care label'] : CARE_BASE.concat(CARE_EXTRA[p.id] || [])).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
       $('care-shop').href = productLink(p);
       try { history.replaceState(null, '', 'care.html?id=' + p.id); } catch (err) {}
     };

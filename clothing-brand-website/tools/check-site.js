@@ -140,6 +140,7 @@ for (const p of SHOP) {
   }
   if (typeof p.stock === 'number' && p.stock <= 0) notes.push(`${p.name}: sold out`);
   else if (typeof p.stock === 'number' && p.stock <= 5) notes.push(`${p.name}: only ${p.stock} left`);
+  else if (typeof p.stock !== 'number') notes.push(`${p.name}: no stock number written down yet, so the shop does not limit how many can be ordered. Add one before going live`);
   else if (!p.sizeStock) notes.push(`${p.name}: ${p.stock} in stock in total (no per-size counts, so every size shows as available)`);
 }
 
