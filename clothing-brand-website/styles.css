@@ -1123,6 +1123,8 @@ section.pdp-wrap { padding-top: 22px; }
 .pdp { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(20px, 4vw, 56px); align-items: start; border: 0; padding: 0; background: none; box-shadow: none; }
 .pdp:hover { transform: none; box-shadow: none; }
 .pdp-media .art { aspect-ratio: 1; border-radius: 10px; cursor: zoom-in; }
+.pdp > * { min-width: 0; } /* a long row of small photos must scroll sideways, never stretch the page */
+.pdp-thumbs { max-width: 100%; }
 .pdp-info { display: grid; gap: 10px; }
 .pdp-info h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1; }
 .crumbs { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }

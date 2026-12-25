@@ -130,6 +130,14 @@ if (cfToken === '') waiting.push('Visitor counts: the free Cloudflare Web Analyt
 else if (cfToken && !privacyNamesCloudflare) problems.push('Visitor counts are on (Cloudflare token in app.js), but the privacy page doesn\'t say so');
 if (!REVIEWS.length) notes.push('Reviews: none on the site yet (Sam\'s gifted review waits for Anjan\'s OK on the exact words)');
 
+// ---------- 4b. Every colour on sale has a photo (no drawings in the shop) ----------
+for (const p of SHOP) {
+  for (const c of p.colors) {
+    if (!c[2] && !((p.gallery || {})[c[0]] || []).length) problems.push(`${p.name} ${c[0]}: no photo, so the shop would show a drawing. Add a photo, or hide it (hidden: true or hiddenColors in products.js)`);
+  }
+}
+if (PRODUCTS.WAITING && PRODUCTS.WAITING.length) notes.push(`Hidden from the shop until they have photos: ${PRODUCTS.WAITING.join(', ')}`);
+
 // ---------- 5. Stock ----------
 for (const p of SHOP) {
   if (p.sizeStock) {

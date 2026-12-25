@@ -43,6 +43,7 @@
   function viewsFor(p, i) {
     var c = p.colors[i] || p.colors[0];
     var extra = ((p.gallery || {})[c[0]] || []).filter(function (v) { return v && /\.jpg$/.test(v[0]); });
+    if (c[2] && c[4] === 'later' && extra.length) return [extra[0], [c[2], c[3]]].concat(extra.slice(1)); // a worn photo first, the main photo next
     return (c[2] ? [[c[2], c[3]]] : []).concat(extra);
   }
   // One photo of a colour (v = which photo). first: the product page's main photo, which loads straight away.
@@ -79,9 +80,10 @@
   var PRODUCTS = window.ACPANTA_PRODUCTS || [];
   var byId = {}; PRODUCTS.forEach(function (p) { byId[p.id] = p; p.sel = 0; });
   // Complete the look: each piece's natural partner (tee with its hoodie, and so on)
-  var PAIRS = { 'logo-tee': 'logo-hoodie', 'printed-tee': 'zip-hoodie', 'logo-hoodie': 'logo-tee',
-    'zip-hoodie': 'printed-tee', 'boxy-hoodie': 'logo-tee', 'sweatshirt': 'logo-tee',
-    'pleasures-hoodie': 'logo-tee', 'dice-hoodie': 'logo-tee', 'take-the-risk-hoodie': 'logo-tee' };
+  var PAIRS = { 'logo-tee': 'zip-hoodie', 'zip-hoodie': 'logo-tee', 'boxy-hoodie': 'logo-tee', 'sweatshirt': 'logo-tee',
+    'pleasures-hoodie': 'logo-tee', 'take-the-risk-hoodie': 'logo-tee', 'plain-hoodie': 'logo-tee', 'boxy-jeans': 'logo-tee',
+    'plain-tee': 'zip-hoodie', 'reborn-tee': 'zip-hoodie', 'tiger-tee': 'zip-hoodie', 'phoenix-tee': 'zip-hoodie', 'lotus-tee': 'zip-hoodie',
+    'richest-hoodie': 'logo-tee', 'gangster-hoodie': 'logo-tee' };
   var DELIVERY = PRODUCTS.DELIVERY || { fee: 3.99, freeOver: 35 };
   var money = function (n) { return '£' + (n % 1 ? n.toFixed(2) : n); };
   window.ACPANTA_MONEY = money;
@@ -1128,9 +1130,10 @@
         drape: 'Relaxed, holds its shape', warmth: 'Spring, autumn and cool evenings' },
       { gsm: 400, id: 'boxy-hoodie', label: 'Boxy Hoodie', plus: true, desc: 'More than 2.5 times a typical tee. Cut wide for a boxy drape, pre-shrunk and bio-washed.',
         drape: 'Wide, boxy drape', warmth: 'Autumn and winter' },
-      { gsm: 430, id: 'logo-hoodie', label: 'Logo Hoodie', desc: 'Our heaviest piece, nearly three times a typical tee. You feel it the moment you pick it up.',
+      { gsm: 430, id: 'plain-hoodie', label: 'Plain Hoodie', desc: 'Our heaviest piece, nearly three times a typical tee. You feel it the moment you pick it up.',
         drape: 'Heavy, solid structure', warmth: 'Winter and cold days' }
     ];
+    GSM = GSM.filter(function (g) { return g.base || byId[g.id]; }); // a piece that is hidden (no photo yet) drops out
     var gsmSteps = $('gsm-steps'), gsmSlider = $('gsm-slider');
     gsmSteps.innerHTML = GSM.map(function (g, i) {
       return '<button type="button" class="gsm-step" data-gi="' + i + '" aria-pressed="false">' + g.gsm + (g.plus ? '+' : '') + ' GSM<span>' + g.label + '</span></button>';
