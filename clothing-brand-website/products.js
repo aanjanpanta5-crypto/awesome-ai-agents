@@ -156,8 +156,8 @@ Heavyweight Sweatshirt: 320 GSM, soft structured drape, for the steady days.`, s
       ] }, sizes: SIZES, stock: 5 },
     { id: 'boxy-jeans', stock: 4, name: 'Boxy Fit Jeans', cat: 'Jeans', price: 19.99, shape: 'pant', spec: 'Boxy fit · Sizes 29 to 32', seoTitle: 'Boxy Fit Jeans UK · Sizes 29 to 32', seoDesc: 'Boxy fit jeans from Acpanta, in sizes 29 to 32.', colors: [['Blue', '#5f84ad']], sizes: ['29', '30', '31', '32'], badge: 'New', drop: 'New drop', noSizeFinder: true, care: 'label', details: ['Boxy fit'],
     gallery: { Blue: [['images/jeans-boxy-fit-1.jpg', 'Boxy fit jeans in a mid blue wash, worn with a white T-shirt', 'ai'], ['images/jeans-boxy-fit-2.jpg', 'Boxy fit jeans in a light blue wash, worn with a black T-shirt', 'ai']] } },
-    { id: 'plain-tee', stock: 4, fabric: '100% cotton', name: 'Plain Tee', cat: 'T-shirts', price: 15.99, shape: 'tee', spec: 'Plain, no print · 5 colours',
-    seoTitle: 'Plain T-Shirt UK · 5 Colours', seoDesc: 'Plain T-shirt from Acpanta in lilac, tan, light blue, cream or white. Sizes S to L.',
+    { id: 'plain-tee', stock: 4, fabric: '100% cotton', name: 'Plain Tee', cat: 'T-shirts', price: 15.99, shape: 'tee', spec: '260 GSM · Plain, no print · 5 colours',
+    seoTitle: 'Plain T-Shirt UK · 5 Colours · 260 GSM', seoDesc: 'Plain 260 GSM T-shirt from Acpanta in lilac, tan, light blue, cream or white. Sizes S to L.',
     colors: [['Lilac', '#cbb0e0'], ['Tan', '#c9a978'], ['Light blue', '#9fd0e6'], ['Cream', '#ece4d2'], ['White', '#f3f3f1']],
     badge: 'New', drop: 'New drop', care: 'label', sizes: SIZES,
     gallery: {
@@ -198,8 +198,8 @@ Heavyweight Sweatshirt: 320 GSM, soft structured drape, for the steady days.`, s
         ['images/plain-tee-white-hands-back-worn.jpg', 'The white Plain Tee being worn, back, hands together', 'ai']
       ]
     } },
-    { id: 'reborn-tee', stock: 4, fabric: '100% cotton', name: 'Reborn Tee', cat: 'T-shirts', price: 19.99, shape: 'tee', spec: 'Reborn print on the front',
-    seoTitle: 'Reborn Printed T-Shirt UK', seoDesc: 'Black Reborn T-shirt from Acpanta with the Reborn print on the front. Sizes S to L.',
+    { id: 'reborn-tee', stock: 4, fabric: '100% cotton', name: 'Reborn Tee', cat: 'T-shirts', price: 19.99, shape: 'tee', spec: '260 GSM · Reborn print on the front',
+    seoTitle: 'Reborn Printed T-Shirt UK · 260 GSM', seoDesc: 'Black 260 GSM Reborn T-shirt from Acpanta with the Reborn print on the front. Sizes S to L.',
     colors: [['Black', '#1c1c1c']],
     badge: 'New', drop: 'New drop', care: 'label', sizes: SIZES,
     gallery: {
@@ -212,8 +212,8 @@ Heavyweight Sweatshirt: 320 GSM, soft structured drape, for the steady days.`, s
         ['images/reborn-tee-black-jacket-worn.jpg', 'The black Reborn Tee being worn under an open jacket', 'ai']
       ]
     } },
-    { id: 'tiger-tee', stock: 4, fabric: '100% cotton', name: 'Tiger Tee', cat: 'T-shirts', price: 19.99, shape: 'tee', spec: 'Tiger print on the back',
-    seoTitle: 'Tiger Printed T-Shirt UK', seoDesc: 'White Tiger T-shirt from Acpanta with the tiger print on the back. Sizes S to L.',
+    { id: 'tiger-tee', stock: 4, fabric: '100% cotton', name: 'Tiger Tee', cat: 'T-shirts', price: 19.99, shape: 'tee', spec: '260 GSM · Tiger print on the back',
+    seoTitle: 'Tiger Printed T-Shirt UK · 260 GSM', seoDesc: 'White 260 GSM Tiger T-shirt from Acpanta with the tiger print on the back. Sizes S to L.',
     colors: [['White', '#f3f3f1']],
     badge: 'New', drop: 'New drop', care: 'label', sizes: SIZES,
     gallery: {
@@ -226,8 +226,8 @@ Heavyweight Sweatshirt: 320 GSM, soft structured drape, for the steady days.`, s
         ['images/tiger-tee-white-dark-flat.jpg', 'The white Tiger Tee laid flat on a dark surface, showing the tiger print', 'ai']
       ]
     } },
-    { id: 'phoenix-tee', stock: 4, fabric: '100% cotton', name: 'Phoenix Tee', cat: 'T-shirts', price: 19.99, shape: 'tee', spec: 'Phoenix print on the back',
-    seoTitle: 'Phoenix Printed T-Shirt UK', seoDesc: 'Black Phoenix T-shirt from Acpanta with the phoenix print on the back. Sizes S to L.',
+    { id: 'phoenix-tee', stock: 4, fabric: '100% cotton', name: 'Phoenix Tee', cat: 'T-shirts', price: 19.99, shape: 'tee', spec: '260 GSM · Phoenix print on the back',
+    seoTitle: 'Phoenix Printed T-Shirt UK · 260 GSM', seoDesc: 'Black 260 GSM Phoenix T-shirt from Acpanta with the phoenix print on the back. Sizes S to L.',
     colors: [['Black', '#1c1c1c']],
     badge: 'New', drop: 'New drop', care: 'label', sizes: SIZES,
     gallery: {
@@ -244,8 +244,8 @@ Heavyweight Sweatshirt: 320 GSM, soft structured drape, for the steady days.`, s
         ['images/phoenix-tee-black-back-slate-flat.jpg', 'The black Phoenix Tee laid flat on a dark surface, back, showing the phoenix print', 'ai']
       ]
     } },
-    { id: 'lotus-tee', stock: 4, fabric: '100% cotton', name: 'Lotus Tee', cat: 'T-shirts', price: 19.99, shape: 'tee', spec: 'Small lotus print on the chest',
-    seoTitle: 'Lotus Printed T-Shirt UK', seoDesc: 'White Lotus T-shirt from Acpanta with a small lotus print on the chest. Sizes S to L.',
+    { id: 'lotus-tee', stock: 4, fabric: '100% cotton', name: 'Lotus Tee', cat: 'T-shirts', price: 19.99, shape: 'tee', spec: '260 GSM · Small lotus print on the chest',
+    seoTitle: 'Lotus Printed T-Shirt UK · 260 GSM', seoDesc: 'White 260 GSM Lotus T-shirt from Acpanta with a small lotus print on the chest. Sizes S to L.',
     colors: [['White', '#f3f3f1']],
     badge: 'New', drop: 'New drop', care: 'label', sizes: SIZES,
     gallery: {
