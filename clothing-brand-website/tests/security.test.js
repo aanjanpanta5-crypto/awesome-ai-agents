@@ -188,11 +188,11 @@ test('views counter counts real products only, stores just a number, and fails q
   views._setStore(null);
 });
 
-test('jeans: 28 to 36 without 33 and 35, 4 pairs a size, and split lines cannot beat the size limit (Anjan, 25 Dec 2026)', async () => {
+test('jeans: even sizes 28 to 36 only, 4 pairs a size, and split lines cannot beat the size limit (Anjan, 25 Dec 2026)', async () => {
   const jean = { id: 'boxy-jeans', color: 0, size: '30', qty: 4 };
   assert.equal((await call([jean])).statusCode, 200);
   assert.equal((await call([{ ...jean, qty: 5 }])).statusCode, 400);
   assert.equal((await call([{ ...jean, qty: 3 }, { ...jean, qty: 3 }])).statusCode, 400);
   assert.equal((await call([jean, { ...jean, size: '36' }])).statusCode, 200, 'two sizes are fine');
-  for (const size of ['33', '35', '37']) assert.equal((await call([{ ...jean, size, qty: 1 }])).statusCode, 400, size);
+  for (const size of ['29', '31', '33', '35', '37']) assert.equal((await call([{ ...jean, size, qty: 1 }])).statusCode, 400, size);
 });
