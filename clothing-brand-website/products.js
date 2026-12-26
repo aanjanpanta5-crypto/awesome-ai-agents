@@ -23,7 +23,7 @@ One Monday Sam stopped planning and placed the first small trade they'd been afr
 
 The chance doesn't come back with the same price tag. Take it small, take it early, and keep going.
 
-Logo Tee: 260 GSM, structured drape, the Acpanta logo on the chest. Start here.`, seoTitle: 'Heavyweight Logo T-Shirt UK · 260 GSM', seoDesc: 'Heavyweight 260 GSM T-shirt with the Acpanta logo on the chest, in black or white. Sizes S to L.', name: 'Logo Tee', cat: 'T-shirts', price: 15.99, shape: 'tee', print: 'logo', spec: '260 GSM · Structured drape · Acpanta logo', colors: [['Black', '#1c1c1c'], ['White', '#f3f3f1']], gallery: { Black: [
+Logo Tee: 260 GSM, structured drape, the Acpanta logo on the chest. Start here.`, seoTitle: 'Heavyweight Logo T-Shirt UK · 260 GSM', seoDesc: 'Heavyweight 260 GSM T-shirt with the Acpanta logo on the chest, in black or white. Sizes S to L.', name: 'Logo Tee', cat: 'T-shirts', price: 15.99, shape: 'tee', print: 'logo', spec: 'Dense 260 GSM cotton · Acpanta chest logo', colors: [['Black', '#1c1c1c'], ['White', '#f3f3f1']], gallery: { Black: [
         ['images/logo-tee-black-front-worn.jpg', 'The black Logo Tee being worn, front, logo on the chest', 'ai'],['images/logo-tee-black-flat.jpg', 'The black Logo Tee laid flat, logo on the chest', 'ai'], ['images/logo-tee-black-side-worn.jpg', 'The black Logo Tee being worn, side view', 'ai'], ['images/logo-tee-black-back-worn.jpg', 'The black Logo Tee being worn, back view', 'ai'], ['images/logo-tee-black-smile-worn.jpg', 'The black Logo Tee being worn, front, logo on the chest', 'ai'], ['images/logo-tee-black-arms-crossed-worn.jpg', 'The black Logo Tee being worn, arms crossed, logo on the chest', 'ai'], ['images/logo-tee-black-straight-worn.jpg', 'The black Logo Tee being worn, front, logo on the chest', 'ai'], ['images/logo-tee-black-logo-close-up.jpg', 'Close-up of the Acpanta logo on the black Logo Tee', 'ai'], ['images/logo-tee-black-flat-grey.jpg', 'The black Logo Tee laid flat on a grey surface, logo on the chest', 'ai'], ['images/logo-tee-black-flat-wood.jpg', 'The black Logo Tee laid flat on wood, logo on the chest', 'ai'],
         ['images/logo-tee-black-flat-beige.jpg', 'The black Logo Tee laid flat, logo on the chest', 'ai'],
         ['images/logo-tee-black-flat-stone.jpg', 'The black Logo Tee laid flat on stone, logo on the chest', 'ai'],
@@ -63,7 +63,7 @@ So Leo made one rule: act on the plan within sixty seconds, or delete it. It fel
 
 Most chances aren't lost to a bad decision. They're lost to a long pause. Close the gap between knowing and doing.
 
-Boxy Hoodie: 400 GSM cotton, boxy cut, pre-shrunk and bio-washed. Choose Light Up or plain.`, seoTitle: 'Heavyweight Boxy Hoodie UK · 400 GSM Cotton', seoDesc: '400 GSM heavyweight cotton hoodie in a boxy cut, with a back print or plain.', name: 'Boxy Hoodie', cat: 'Hoodies', price: 34.99, shape: 'boxy', spec: '400 GSM cotton · Boxy cut · Back print or plain', variantLabel: 'Design',
+Boxy Hoodie: 400 GSM cotton, boxy cut, pre-shrunk and bio-washed. Choose Light Up or plain.`, seoTitle: 'Heavyweight Boxy Hoodie UK · 400 GSM Cotton', seoDesc: '400 GSM heavyweight cotton hoodie in a boxy cut, with a back print or plain.', name: 'Boxy Hoodie', cat: 'Hoodies', price: 34.99, shape: 'boxy', spec: 'Dense 400 GSM cotton · Boxy, print or plain', variantLabel: 'Design',
       colors: [
         ['Light Up', '#1c1c1c'],
         ["Don't Look Back", '#1c1c1c'],
@@ -110,14 +110,14 @@ A year later Rin saw someone else selling almost exactly what had been pictured,
 
 You won't feel ready. Nobody does. Take the risk, or lose the chance.
 
-Take The Risk Hoodie: 400 GSM cotton, boxy cut, with the Take The Risk back print.`, seoTitle: 'Take The Risk Heavyweight Boxy Hoodie UK · 400 GSM', seoDesc: '400 GSM heavyweight cotton boxy hoodie with the Take The Risk back print.', name: 'Take The Risk Hoodie', cat: 'Hoodies', price: 34.99, shape: 'boxy', spec: '400 GSM cotton · Boxy cut · Back print', variantLabel: 'Design', colors: [['Take The Risk', '#1c1c1c']], gallery: { 'Take The Risk': [['images/take-the-risk-hoodie-back-worn.jpg', 'The Take The Risk Hoodie being worn, back, showing the Take The Risk print', 'ai'], ['images/take-the-risk-hoodie-back-print-worn.jpg', 'The Take The Risk Hoodie being worn, back, the Take The Risk print up close', 'ai'], ['images/take-the-risk-hoodie-back-full-worn.jpg', 'The Take The Risk Hoodie being worn, full back view', 'ai'], ['images/take-the-risk-hoodie-print-close-up.jpg', 'Close-up of the Take The Risk print on the back of the hoodie', 'ai']] }, sizes: SIZES, stock: 20, badge: 'New', drop: 'New drop' },
+Take The Risk Hoodie: 400 GSM cotton, boxy cut, with the Take The Risk back print.`, seoTitle: 'Take The Risk Heavyweight Boxy Hoodie UK · 400 GSM', seoDesc: '400 GSM heavyweight cotton boxy hoodie with the Take The Risk back print.', name: 'Take The Risk Hoodie', cat: 'Hoodies', price: 34.99, shape: 'boxy', spec: 'Dense 400 GSM cotton · Statement back print', variantLabel: 'Design', colors: [['Take The Risk', '#1c1c1c']], gallery: { 'Take The Risk': [['images/take-the-risk-hoodie-back-worn.jpg', 'The Take The Risk Hoodie being worn, back, showing the Take The Risk print', 'ai'], ['images/take-the-risk-hoodie-back-print-worn.jpg', 'The Take The Risk Hoodie being worn, back, the Take The Risk print up close', 'ai'], ['images/take-the-risk-hoodie-back-full-worn.jpg', 'The Take The Risk Hoodie being worn, full back view', 'ai'], ['images/take-the-risk-hoodie-print-close-up.jpg', 'Close-up of the Take The Risk print on the back of the hoodie', 'ai']] }, sizes: SIZES, stock: 20, badge: 'New', drop: 'New drop' },
     { id: 'plain-hoodie', fabric: '100% cotton', sizeNote: 'Hoodies are Asian sizing: they run smaller than UK sizes. Check the size guide.', hiddenColors: ['White'], story: `Omar didn't need a slogan on the chest. Omar needed quiet. Screens off at six, the same walk every evening, the same plain hoodie on the hook by the door.
 
 Those were the days Omar made the best decisions: no noise, no panic, nothing to prove to anyone.
 
 Sometimes the edge isn't a new strategy. It's a calm mind and a routine you keep.
 
-Plain Hoodie: 430 GSM, no print, nothing but weight. For the days you work in silence.`, seoTitle: 'Plain Heavyweight Hoodie UK · 430 GSM', seoDesc: '430 GSM heavyweight plain hoodie, no print, in black. Sizes S to L.', name: 'Plain Hoodie', cat: 'Hoodies', price: 34.99, shape: 'hood', spec: '430 GSM · Plain, no print', colors: [['Black', '#1c1c1c'], ['White', '#f3f3f1']], gallery: { Black: [['images/plain-hoodie-black-front-worn.jpg', 'The black Plain Hoodie being worn, front', 'ai'], ['images/plain-hoodie-black-back-worn.jpg', 'The black Plain Hoodie being worn, back', 'ai'], ['images/plain-hoodie-black-smile-worn.jpg', 'The black Plain Hoodie being worn, front, hood down', 'ai'], ['images/plain-hoodie-black-close-worn.jpg', 'The black Plain Hoodie being worn, close up of the front', 'ai'], ['images/plain-hoodie-black-straight-worn.jpg', 'The black Plain Hoodie being worn, front, drawstrings and pocket', 'ai'],
+Plain Hoodie: 430 GSM, no print, nothing but weight. For the days you work in silence.`, seoTitle: 'Plain Heavyweight Hoodie UK · 430 GSM', seoDesc: '430 GSM heavyweight plain hoodie, no print, in black. Sizes S to L.', name: 'Plain Hoodie', cat: 'Hoodies', price: 34.99, shape: 'hood', spec: 'Our heaviest, 430 GSM · Plain, no print', colors: [['Black', '#1c1c1c'], ['White', '#f3f3f1']], gallery: { Black: [['images/plain-hoodie-black-front-worn.jpg', 'The black Plain Hoodie being worn, front', 'ai'], ['images/plain-hoodie-black-back-worn.jpg', 'The black Plain Hoodie being worn, back', 'ai'], ['images/plain-hoodie-black-smile-worn.jpg', 'The black Plain Hoodie being worn, front, hood down', 'ai'], ['images/plain-hoodie-black-close-worn.jpg', 'The black Plain Hoodie being worn, close up of the front', 'ai'], ['images/plain-hoodie-black-straight-worn.jpg', 'The black Plain Hoodie being worn, front, drawstrings and pocket', 'ai'],
         ['images/plain-hoodie-black-side-turn-worn.jpg', 'The black Plain Hoodie being worn, side view', 'ai'],
         ['images/plain-hoodie-black-side-pocket-worn.jpg', 'The black Plain Hoodie being worn, side view, hands in the pocket', 'ai'],
         ['images/plain-hoodie-black-profile-worn.jpg', 'The black Plain Hoodie being worn, side view', 'ai'],
@@ -135,7 +135,7 @@ Tara's trades weren't always right. But Tara never sat frozen, and a small wrong
 
 Start before you feel ready. Adjust on the move.
 
-Zip Hoodie: full zip, no logo. Easy on, easy off, ready to go.`, seoTitle: 'Zip Hoodie UK · 300 GSM, Full Zip, No Logo', seoDesc: '300 GSM full-zip hoodie with no logo.', name: 'Zip Hoodie', cat: 'Hoodies', price: 19.99, shape: 'zip', spec: '300 GSM · Full zip · No logo', colors: [['Black', '#1c1c1c'], ['White', '#f3f3f1']], sizes: SIZES, stock: 20,
+Zip Hoodie: full zip, no logo. Easy on, easy off, ready to go.`, seoTitle: 'Zip Hoodie UK · 300 GSM, Full Zip, No Logo', seoDesc: '300 GSM full-zip hoodie with no logo.', name: 'Zip Hoodie', cat: 'Hoodies', price: 19.99, shape: 'zip', spec: 'Smooth 300 GSM cotton · Full zip, no logo', colors: [['Black', '#1c1c1c'], ['White', '#f3f3f1']], sizes: SIZES, stock: 20,
     gallery: { Black: [['images/zip-hoodie-black-front-worn.jpg','The black Zip Hoodie being worn, open, front, hood up','ai'], ['images/zip-hoodie-black-full-worn.jpg','The black Zip Hoodie being worn, open, hood up, full length','ai'], ['images/zip-hoodie-black-back-worn.jpg','The black Zip Hoodie being worn, back, hood up','ai'], ['images/zip-hoodie-black-hood-down-worn.jpg','The black Zip Hoodie being worn, open, hood down','ai'], ['images/zip-hoodie-black-hood-up-straight-worn.jpg','The black Zip Hoodie being worn, open, front, hood up','ai'], ['images/zip-hoodie-black-hood-up-hands-worn.jpg','The black Zip Hoodie being worn, open, hood up, hands in pockets','ai'], ['images/zip-hoodie-black-three-quarter-worn.jpg','The black Zip Hoodie being worn, open, turned to the side, hood up','ai']] } },
     { id: 'sweatshirt', fabric: '100% cotton', hiddenColors: ['White'], story: `Ben worked through every market cycle with the same steady habit: small, repeated, unglamorous. No big calls, no heroic days.
 
@@ -143,7 +143,7 @@ Ben's friends chased the loud wins and burned out. Ben kept showing up in the in
 
 Consistency isn't exciting, and it works anyway. The chance is usually hidden inside the routine.
 
-Heavyweight Sweatshirt: 320 GSM, soft structured drape, for the steady days.`, seoTitle: 'Heavyweight Sweatshirt UK · 320 GSM', seoDesc: '320 GSM heavyweight sweatshirt with a soft, structured drape.', name: 'Heavyweight Sweatshirt', cat: 'Sweatshirts', price: 16.99, shape: 'sweat', spec: '320 GSM · Soft structured drape', colors: BW, gallery: { Black: [['images/sweatshirt-black-front-worn.jpg', 'The black Heavyweight Sweatshirt being worn, front', 'ai'], ['images/sweatshirt-black-back-worn.jpg', 'The black Heavyweight Sweatshirt being worn, back', 'ai'], ['images/sweatshirt-black-back-close-worn.jpg', 'The black Heavyweight Sweatshirt being worn, back, close up', 'ai'], ['images/sweatshirt-black-side-worn.jpg', 'The black Heavyweight Sweatshirt being worn, side view', 'ai'], ['images/sweatshirt-black-side-turn-worn.jpg', 'The black Heavyweight Sweatshirt being worn, side view, turned', 'ai'],
+Heavyweight Sweatshirt: 320 GSM, soft structured drape, for the steady days.`, seoTitle: 'Heavyweight Sweatshirt UK · 320 GSM', seoDesc: '320 GSM heavyweight sweatshirt with a soft, structured drape.', name: 'Heavyweight Sweatshirt', cat: 'Sweatshirts', price: 16.99, shape: 'sweat', spec: 'Rich 320 GSM cotton · Soft structured drape', colors: BW, gallery: { Black: [['images/sweatshirt-black-front-worn.jpg', 'The black Heavyweight Sweatshirt being worn, front', 'ai'], ['images/sweatshirt-black-back-worn.jpg', 'The black Heavyweight Sweatshirt being worn, back', 'ai'], ['images/sweatshirt-black-back-close-worn.jpg', 'The black Heavyweight Sweatshirt being worn, back, close up', 'ai'], ['images/sweatshirt-black-side-worn.jpg', 'The black Heavyweight Sweatshirt being worn, side view', 'ai'], ['images/sweatshirt-black-side-turn-worn.jpg', 'The black Heavyweight Sweatshirt being worn, side view, turned', 'ai'],
         ['images/sweatshirt-black-back-close2-worn.jpg', 'The black Heavyweight Sweatshirt being worn, back, close up', 'ai'],
         ['images/sweatshirt-black-side-back-worn.jpg', 'The black Heavyweight Sweatshirt being worn, turned to the side', 'ai'],
         ['images/sweatshirt-black-back-hands-worn.jpg', 'The black Heavyweight Sweatshirt being worn, back', 'ai'],
@@ -157,7 +157,7 @@ Heavyweight Sweatshirt: 320 GSM, soft structured drape, for the steady days.`, s
       ] }, sizes: SIZES, stock: 5 },
     { id: 'boxy-jeans', stock: 20, sizeStock: { 28: 4, 30: 4, 32: 4, 34: 4, 36: 4 }, fabric: '98% cotton, 2% other fibres', name: 'Boxy Fit Jeans', cat: 'Jeans', price: 19.99, shape: 'pant', spec: 'Boxy fit · Sizes 28, 30, 32, 34, 36', seoTitle: 'Boxy Fit Jeans UK · Sizes 28 to 36', seoDesc: 'Boxy fit jeans from Acpanta, in sizes 28, 30, 32, 34 and 36.', colors: [['Blue', '#5f84ad']], sizes: ['28', '30', '32', '34', '36'], badge: 'New', drop: 'New drop', noSizeFinder: true, care: 'label', details: ['Boxy fit'],
     gallery: { Blue: [['images/jeans-boxy-fit-1.jpg', 'Boxy fit jeans in a mid blue wash, worn with a white T-shirt', 'ai'], ['images/jeans-boxy-fit-2.jpg', 'Boxy fit jeans in a light blue wash, worn with a black T-shirt', 'ai']] } },
-    { id: 'plain-tee', stock: 4, fabric: '100% cotton', name: 'Plain Tee', cat: 'T-shirts', price: 15.99, shape: 'tee', spec: '260 GSM · Plain, no print · 5 colours',
+    { id: 'plain-tee', stock: 4, fabric: '100% cotton', name: 'Plain Tee', cat: 'T-shirts', price: 15.99, shape: 'tee', spec: 'Dense 260 GSM cotton · No print, 5 colours',
     seoTitle: 'Plain T-Shirt UK · 5 Colours · 260 GSM', seoDesc: 'Plain 260 GSM T-shirt from Acpanta in lilac, tan, light blue, cream or white. Sizes S to L.',
     colors: [['Lilac', '#cbb0e0'], ['Tan', '#c9a978'], ['Light blue', '#9fd0e6'], ['Cream', '#ece4d2'], ['White', '#f3f3f1']],
     badge: 'New', drop: 'New drop', care: 'label', sizes: SIZES,
@@ -200,7 +200,7 @@ Heavyweight Sweatshirt: 320 GSM, soft structured drape, for the steady days.`, s
       ]
     } },
     // Anjan, 26 Dec 2026: 1 piece in each size, £14.99. He said all T-shirts are 260 GSM and pure cotton with no polyester.
-    { id: 'plain-blue-tee', stock: 3, sizeStock: { S: 1, M: 1, L: 1 }, fabric: '100% cotton', name: 'Plain Blue Tee', cat: 'T-shirts', price: 14.99, shape: 'tee', spec: '260 GSM · Plain, no print · Royal blue',
+    { id: 'plain-blue-tee', stock: 3, sizeStock: { S: 1, M: 1, L: 1 }, fabric: '100% cotton', name: 'Plain Blue Tee', cat: 'T-shirts', price: 14.99, shape: 'tee', spec: 'Dense 260 GSM cotton · Plain, no print',
     seoTitle: 'Plain Royal Blue T-Shirt UK · 260 GSM', seoDesc: 'Plain royal blue 260 GSM cotton T-shirt from Acpanta, no print. Sizes S to L.',
     colors: [['Royal blue', '#0a2f9a']],
     badge: 'New', drop: 'New drop', care: 'label', sizes: SIZES,
@@ -210,7 +210,7 @@ Heavyweight Sweatshirt: 320 GSM, soft structured drape, for the steady days.`, s
         ['images/plain-blue-tee-back-flat.jpg', 'The royal blue Plain Blue Tee laid flat, back', 'ai']
       ]
     } },
-    { id: 'reborn-tee', stock: 4, fabric: '100% cotton', name: 'Reborn Tee', cat: 'T-shirts', price: 19.99, shape: 'tee', spec: '260 GSM · Reborn print on the front',
+    { id: 'reborn-tee', stock: 4, fabric: '100% cotton', name: 'Reborn Tee', cat: 'T-shirts', price: 19.99, shape: 'tee', spec: 'Dense 260 GSM cotton · Statement front print',
     seoTitle: 'Reborn Printed T-Shirt UK · 260 GSM', seoDesc: 'Black 260 GSM Reborn T-shirt from Acpanta with the Reborn print on the front. Sizes S to L.',
     colors: [['Black', '#1c1c1c']],
     badge: 'New', drop: 'New drop', care: 'label', sizes: SIZES,
@@ -224,7 +224,7 @@ Heavyweight Sweatshirt: 320 GSM, soft structured drape, for the steady days.`, s
         ['images/reborn-tee-black-jacket-worn.jpg', 'The black Reborn Tee being worn under an open jacket', 'ai']
       ]
     } },
-    { id: 'tiger-tee', stock: 4, fabric: '100% cotton', name: 'Tiger Tee', cat: 'T-shirts', price: 19.99, shape: 'tee', spec: '260 GSM · Tiger print on the back',
+    { id: 'tiger-tee', stock: 4, fabric: '100% cotton', name: 'Tiger Tee', cat: 'T-shirts', price: 19.99, shape: 'tee', spec: 'Dense 260 GSM cotton · Statement back print',
     seoTitle: 'Tiger Printed T-Shirt UK · 260 GSM', seoDesc: 'White 260 GSM Tiger T-shirt from Acpanta with the tiger print on the back. Sizes S to L.',
     colors: [['White', '#f3f3f1']],
     badge: 'New', drop: 'New drop', care: 'label', sizes: SIZES,
@@ -238,7 +238,7 @@ Heavyweight Sweatshirt: 320 GSM, soft structured drape, for the steady days.`, s
         ['images/tiger-tee-white-dark-flat.jpg', 'The white Tiger Tee laid flat on a dark surface, showing the tiger print', 'ai']
       ]
     } },
-    { id: 'phoenix-tee', stock: 4, fabric: '100% cotton', name: 'Phoenix Tee', cat: 'T-shirts', price: 19.99, shape: 'tee', spec: '260 GSM · Phoenix print on the back',
+    { id: 'phoenix-tee', stock: 4, fabric: '100% cotton', name: 'Phoenix Tee', cat: 'T-shirts', price: 19.99, shape: 'tee', spec: 'Dense 260 GSM cotton · Statement back print',
     seoTitle: 'Phoenix Printed T-Shirt UK · 260 GSM', seoDesc: 'Black 260 GSM Phoenix T-shirt from Acpanta with the phoenix print on the back. Sizes S to L.',
     colors: [['Black', '#1c1c1c']],
     badge: 'New', drop: 'New drop', care: 'label', sizes: SIZES,
@@ -256,7 +256,7 @@ Heavyweight Sweatshirt: 320 GSM, soft structured drape, for the steady days.`, s
         ['images/phoenix-tee-black-back-slate-flat.jpg', 'The black Phoenix Tee laid flat on a dark surface, back, showing the phoenix print', 'ai']
       ]
     } },
-    { id: 'lotus-tee', stock: 4, fabric: '100% cotton', name: 'Lotus Tee', cat: 'T-shirts', price: 19.99, shape: 'tee', spec: '260 GSM · Small lotus print on the chest',
+    { id: 'lotus-tee', stock: 4, fabric: '100% cotton', name: 'Lotus Tee', cat: 'T-shirts', price: 19.99, shape: 'tee', spec: 'Dense 260 GSM cotton · Small chest print',
     seoTitle: 'Lotus Printed T-Shirt UK · 260 GSM', seoDesc: 'White 260 GSM Lotus T-shirt from Acpanta with a small lotus print on the chest. Sizes S to L.',
     colors: [['White', '#f3f3f1']],
     badge: 'New', drop: 'New drop', care: 'label', sizes: SIZES,
@@ -271,7 +271,7 @@ Heavyweight Sweatshirt: 320 GSM, soft structured drape, for the steady days.`, s
         ['images/lotus-tee-white-dark-night-worn.jpg', 'The white Lotus Tee being worn, front, full length', 'ai']
       ]
     } },
-    { id: 'richest-hoodie', stock: 4, fabric: '100% cotton', sizeNote: 'Hoodies are Asian sizing: they run smaller than UK sizes. Check the size guide.', name: 'Richest Hoodie', cat: 'Hoodies', price: 34.99, shape: 'hood', spec: '400 GSM · Richest print on the back',
+    { id: 'richest-hoodie', stock: 4, fabric: '100% cotton', sizeNote: 'Hoodies are Asian sizing: they run smaller than UK sizes. Check the size guide.', name: 'Richest Hoodie', cat: 'Hoodies', price: 34.99, shape: 'hood', spec: 'Dense 400 GSM cotton · Statement back print',
     seoTitle: 'Richest Back Print Hoodie UK · 400 GSM', seoDesc: 'Black 400 GSM Richest hoodie from Acpanta with the Richest print on the back. Sizes S to L.',
     colors: [['Black', '#1c1c1c']],
     badge: 'New', drop: 'New drop', care: 'label', sizes: SIZES,
@@ -281,7 +281,7 @@ Heavyweight Sweatshirt: 320 GSM, soft structured drape, for the steady days.`, s
         ['images/richest-hoodie-black-back-studio-flat.jpg', 'The black Richest Hoodie laid flat, back, showing the Richest print', 'ai']
       ]
     } },
-    { id: 'gangster-hoodie', stock: 4, fabric: '100% cotton', sizeNote: 'Hoodies are Asian sizing: they run smaller than UK sizes. Check the size guide.', name: 'Gangster Hoodie', cat: 'Hoodies', price: 34.99, shape: 'hood', spec: '400 GSM · Gangster print on the back',
+    { id: 'gangster-hoodie', stock: 4, fabric: '100% cotton', sizeNote: 'Hoodies are Asian sizing: they run smaller than UK sizes. Check the size guide.', name: 'Gangster Hoodie', cat: 'Hoodies', price: 34.99, shape: 'hood', spec: 'Dense 400 GSM cotton · Statement back print',
     seoTitle: 'Gangster Back Print Hoodie UK · 400 GSM', seoDesc: 'Cream 400 GSM Gangster hoodie from Acpanta with the Gangster print on the back. Sizes S to L.',
     colors: [['Cream', '#ece4d2']],
     badge: 'New', drop: 'New drop', care: 'label', sizes: SIZES,
