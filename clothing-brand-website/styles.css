@@ -2127,20 +2127,23 @@ td.size-unmeasured { color: var(--muted); font-style: italic; }
 
 /* ---------- Home hero: a real product photo instead of the logo seal ---------- */
 .hero .wrap { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
-/* The box colour matches the photo's plain #f5f5f5 background, so the edges don't show. */
-.hero-shot { position: relative; display: block; justify-self: end; width: 100%; max-width: 420px; aspect-ratio: 4 / 5;
-  border-radius: 10px; overflow: hidden; background: #f5f5f5; border: 1px solid var(--line); box-shadow: 0 10px 28px rgba(0, 0, 0, .08); }
+/* Front photos: 2 by 2 on computers, a sideways swipe on phones (the next photo peeks in, so people see there is more). */
+.hero-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-width: 0; width: 100%; max-width: 520px; justify-self: end; }
+.hero-shot { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5;
+  border-radius: 10px; overflow: hidden; background: #e9e6e1; border: 1px solid var(--line); }
 .hero-shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
 @media (hover: hover) and (min-width: 821px) { .hero-shot:hover img { transform: scale(1.02); } }
 .hero-shot-tag { position: absolute; left: 12px; bottom: 12px; background: rgba(255, 255, 255, .94); color: #141414;
   font: 500 .85rem/1 var(--body); padding: 8px 10px; border-radius: 4px; }
 @media (max-width: 820px) {
   .hero .wrap { grid-template-columns: minmax(0, 1fr); align-items: start; padding-block: 16px 32px; gap: 18px; }
-  /* Phones: the photo comes first, so the first screen shows the clothes. A wider, shorter box keeps
-     "Shop the collection" close to the first screen; the photo is shown whole and enlarged to trim its
-     empty background (these numbers suit a flat-lay with the tee in the lower part of the frame). */
-  .hero-shot { order: -1; justify-self: stretch; max-width: none; aspect-ratio: 5 / 4; }
-  .hero-shot img { object-fit: cover; object-position: 50% 28%; transition: none; }
+  /* Phones: the photos come first, so the first screen shows the clothes. Square, to keep
+     "Shop the collection" close to the first screen. Each photo sets its own crop in index.html. */
+  .hero-shots { order: -1; display: flex; max-width: none; width: auto; margin-inline: -15px; padding-inline: 15px; scroll-padding-inline: 15px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .hero-shots::-webkit-scrollbar { display: none; }
+  .hero-shot { flex: 0 0 86%; aspect-ratio: 1 / 1; scroll-snap-align: start; }
+  .hero-shot img { transition: none; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-shot img { transition: none; } }
 
