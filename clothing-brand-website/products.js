@@ -89,7 +89,8 @@ Boxy Hoodie: 400 GSM cotton, boxy cut, pre-shrunk and bio-washed. Choose Light U
       ]
     },
       sizes: SIZES, stock: 20 },
-    { id: 'pleasures-hoodie', fabric: '100% cotton', sizeNote: 'Hoodies are Asian sizing: they run smaller than UK sizes. Check the size guide.', story: `Nia traded all week and never once treated themself to anything. Every win went straight back into the account, every Friday felt like another Monday.
+    // Taken off sale at Anjan's request, 26 Dec 2026 (PLEASURES is another brand's name). Only put back with written permission from the owner and his OK.
+    { id: 'pleasures-hoodie', hidden: true, fabric: '100% cotton', sizeNote: 'Hoodies are Asian sizing: they run smaller than UK sizes. Check the size guide.', story: `Nia traded all week and never once treated themself to anything. Every win went straight back into the account, every Friday felt like another Monday.
 
 A mentor said one thing to Nia: the work is for a life, not instead of one. So with the next profit, Nia spent a slice on something long wanted, and went back to work lighter.
 
