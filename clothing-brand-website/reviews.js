@@ -33,7 +33,12 @@
   var REVIEWS = [
     // Sam's gifted review: exact consented words, approved by Anjan on 23 Dec 2026 (via Muse in Jetpost). Keep the spelling as Sam wrote it.
     { name: 'Sam', product: 'Zip Hoodie', rating: 5, size: 'M', height: '175 cm',
-      text: 'Quality is banging smoth soft feels so premium', gifted: true }
+      text: 'Quality is banging smoth soft feels so premium', gifted: true },
+    // Both sent through the review form on 25 Dec 2026, word for word. No matching Stripe order found, so no Verified buyer tick.
+    { name: 'Chadani K.', product: 'Reborn Tee', rating: 5, date: '2026-12-25', size: 'M', height: '5.6ft', how: 'I bought it',
+      text: 'I bought from here quality is very good and I will highly recommend it' },
+    { name: 'Madhav A.', product: 'Boxy Hoodie', rating: 5, date: '2026-12-25', size: 'M', height: '6 feet', how: 'I bought it',
+      text: 'Good quality 100% cotton tshirt so soft to wear' }
   ];
   if (typeof module !== 'undefined' && module.exports) module.exports = REVIEWS;
   else root.ACPANTA_REVIEWS = REVIEWS;
