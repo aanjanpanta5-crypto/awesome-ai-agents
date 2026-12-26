@@ -342,6 +342,8 @@
     var facts = (p.fabric ? [p.fabric] : []).concat((p.details || []).filter(function (d) { return /pre-shrunk|colour-fast|burr-free/i.test(d); }));
     // Anjan, 26 Dec 2026: the tees are pure cotton with no polyester, so they need a little ironing
     if (p.cat === 'T-shirts' && p.fabric === '100% cotton') facts.push('No polyester. Pure cotton creases a little, so it may need a light iron. Turn it inside out' + (/no print/i.test(p.spec) ? '' : ', and never iron on the print') + '. Follow the care label.');
+    // Anjan, 26 Dec 2026: the hoodies are bio-washed (hoodies only; he didn't say it for the sweatshirt)
+    if (p.cat === 'Hoodies') facts.push('Bio-washed: the cotton is treated with enzymes that take off loose fibres, so it feels softer and smoother.');
     return '<section class="fabric-proof" aria-labelledby="fabric-h"><h2 class="pdp-h" id="fabric-h">The fabric</h2>' +
       '<p class="fp-gsm"><b>' + g + '</b> GSM</p>' +
       '<div class="fp-track" aria-hidden="true"><i style="width:' + Math.min(100, Math.round(g / 450 * 100)) + '%"></i><span style="left:' + Math.round(150 / 450 * 100) + '%"></span></div>' +
