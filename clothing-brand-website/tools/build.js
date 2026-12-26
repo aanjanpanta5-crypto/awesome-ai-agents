@@ -56,7 +56,7 @@ for (const file of ['shop.html', 'index.html']) {
   const html = fs.readFileSync(f, 'utf8');
   const area = /(<div class="review-list" id="review-list">)[\s\S]*?(<\/div><!-- \/review-list -->)/;
   if (REVIEWS.length && area.test(html)) {
-    const cards = REVIEWS.map((r) => `<article class="review-card"><p>${r.rating} out of 5 stars${r.gifted || r.how === 'I was given it by Acpanta' ? ' · Gifted by Acpanta' : r.verified ? ' · Verified buyer' : ''}</p><p class="review-text">${esc(r.text)}</p><p class="review-meta mono">${esc(r.name || 'Customer')} · ${esc(r.product || '')}</p></article>`).join('');
+    const cards = REVIEWS.map((r) => `<article class="review-card"><p>${r.rating} out of 5 stars${r.gifted || r.how === 'I was given it by Acpanta' ? ' · Gifted by Acpanta' : r.verified ? ' · Verified buyer' : ''}${r.connection ? ' · ' + esc(r.connection) : ''}</p><p class="review-text">${esc(r.text)}</p><p class="review-meta mono">${esc(r.name || 'Customer')} · ${esc(r.product || '')}</p></article>`).join('');
     fs.writeFileSync(f, html.replace(area, (m, a, b) => a + cards + b));
     console.log(`index.html: ${REVIEWS.length} review(s) written for readers without JavaScript`);
   }

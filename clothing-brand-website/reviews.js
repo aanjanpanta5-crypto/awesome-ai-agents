@@ -22,6 +22,8 @@
    photoAlt: optional short description of the photo
    gifted:   true when Acpanta gave the piece for free (also shown automatically when how is
                'I was given it by Acpanta'). Shows a "Gifted by Acpanta" label, as UK law expects.
+   connection: 'Family of the founder' (or 'Friend of the founder') when the reviewer is close to Anjan. Shows as a label.
+               Always add it: UK law expects readers to be told.
    reply:    optional reply from Anjan, shown under the review. Only add it once Anjan has approved
                the exact words. replyDate: 'YYYY-MM-DD' (optional). replyBy: defaults to 'Anjan, founder'.
 
@@ -35,9 +37,9 @@
     { name: 'Sam', product: 'Zip Hoodie', rating: 5, size: 'M', height: '175 cm',
       text: 'Quality is banging smoth soft feels so premium', gifted: true },
     // Both sent through the review form on 25 Dec 2026, word for word. Anjan confirmed on 26 Dec 2026 that both bought directly from him (not through the website), so no Stripe order and no Verified buyer tick.
-    { name: 'Chadani K.', product: 'Reborn Tee', rating: 5, date: '2026-12-25', size: 'M', height: '5.6ft', how: 'I bought it',
+    { name: 'Chadani K.', product: 'Reborn Tee', rating: 5, date: '2026-12-25', size: 'M', height: '5.6ft', how: 'I bought it', connection: 'Family of the founder',
       text: 'I bought from here quality is very good and I will highly recommend it' },
-    { name: 'Madhav A.', product: 'Boxy Hoodie', rating: 5, date: '2026-12-25', size: 'M', height: '6 feet', how: 'I bought it',
+    { name: 'Madhav A.', product: 'Boxy Hoodie', rating: 5, date: '2026-12-25', size: 'M', height: '6 feet', how: 'I bought it', connection: 'Family of the founder',
       text: 'Good quality 100% cotton tshirt so soft to wear' }
   ];
   if (typeof module !== 'undefined' && module.exports) module.exports = REVIEWS;

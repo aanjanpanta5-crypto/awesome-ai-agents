@@ -443,7 +443,7 @@
     var gifted = r.gifted === true || r.how === 'I was given it by Acpanta';
     return '<article class="review-card"><div class="review-top"><span class="stars" aria-hidden="true">' + '★★★★★'.slice(0, full) + '<span class="stars-off">' + '★★★★★'.slice(full) + '</span></span>' +
       '<span class="sr-only">' + r.rating + ' out of 5 stars</span>' +
-      (r.verified ? '<span class="verified mono">✓ Verified buyer</span>' : '') + (gifted ? '<span class="gifted mono">Gifted by Acpanta</span>' : '') + '</div>' +
+      (r.verified ? '<span class="verified mono">✓ Verified buyer</span>' : '') + (gifted ? '<span class="gifted mono">Gifted by Acpanta</span>' : '') + (r.connection ? '<span class="gifted mono">' + esc(r.connection) + '</span>' : '') + '</div>' +
       (r.photo && r.photoOk === true ? '<img class="review-photo" src="' + esc(r.photo) + '" alt="' + esc(r.photoAlt || 'Photo sent with this review') + '" loading="lazy" decoding="async">' : '') +
       '<p class="review-text">' + esc(r.text) + '</p>' +
       '<p class="review-meta mono">' + esc(r.name || 'Customer') + (showProduct && r.product ? ' · ' + esc(r.product) : '') + (when ? ' · ' + when : '') + (r.how && !r.verified && !gifted ? ' · ' + esc(r.how) : '') + '</p>' +
