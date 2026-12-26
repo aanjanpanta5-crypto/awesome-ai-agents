@@ -199,6 +199,17 @@ Heavyweight Sweatshirt: 320 GSM, soft structured drape, for the steady days.`, s
         ['images/plain-tee-white-hands-back-worn.jpg', 'The white Plain Tee being worn, back, hands together', 'ai']
       ]
     } },
+    // Anjan, 26 Dec 2026: 1 piece in each size, £14.99. He said all T-shirts are 260 GSM and pure cotton with no polyester.
+    { id: 'plain-blue-tee', stock: 3, sizeStock: { S: 1, M: 1, L: 1 }, fabric: '100% cotton', name: 'Plain Blue Tee', cat: 'T-shirts', price: 14.99, shape: 'tee', spec: '260 GSM · Plain, no print · Royal blue',
+    seoTitle: 'Plain Royal Blue T-Shirt UK · 260 GSM', seoDesc: 'Plain royal blue 260 GSM cotton T-shirt from Acpanta, no print. Sizes S to L.',
+    colors: [['Royal blue', '#0a2f9a']],
+    badge: 'New', drop: 'New drop', care: 'label', sizes: SIZES,
+    gallery: {
+      'Royal blue': [
+        ['images/plain-blue-tee-front-flat.jpg', 'The royal blue Plain Blue Tee laid flat, front', 'ai'],
+        ['images/plain-blue-tee-back-flat.jpg', 'The royal blue Plain Blue Tee laid flat, back', 'ai']
+      ]
+    } },
     { id: 'reborn-tee', stock: 4, fabric: '100% cotton', name: 'Reborn Tee', cat: 'T-shirts', price: 19.99, shape: 'tee', spec: '260 GSM · Reborn print on the front',
     seoTitle: 'Reborn Printed T-Shirt UK · 260 GSM', seoDesc: 'Black 260 GSM Reborn T-shirt from Acpanta with the Reborn print on the front. Sizes S to L.',
     colors: [['Black', '#1c1c1c']],

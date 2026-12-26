@@ -71,7 +71,7 @@
   // Complete the look: each piece's natural partner (tee with its hoodie, and so on)
   var PAIRS = { 'logo-tee': 'zip-hoodie', 'zip-hoodie': 'logo-tee', 'boxy-hoodie': 'logo-tee', 'sweatshirt': 'logo-tee',
     'pleasures-hoodie': 'logo-tee', 'take-the-risk-hoodie': 'logo-tee', 'plain-hoodie': 'logo-tee', 'boxy-jeans': 'logo-tee',
-    'plain-tee': 'zip-hoodie', 'reborn-tee': 'zip-hoodie', 'tiger-tee': 'zip-hoodie', 'phoenix-tee': 'zip-hoodie', 'lotus-tee': 'zip-hoodie',
+    'plain-tee': 'zip-hoodie', 'plain-blue-tee': 'zip-hoodie', 'reborn-tee': 'zip-hoodie', 'tiger-tee': 'zip-hoodie', 'phoenix-tee': 'zip-hoodie', 'lotus-tee': 'zip-hoodie',
     'richest-hoodie': 'logo-tee', 'gangster-hoodie': 'logo-tee' };
   var DELIVERY = PRODUCTS.DELIVERY || { fee: 3.99, freeOver: 34.99 };
   // Free delivery is worked out in pence, so sums like 15.99 + 19 never miss by a rounding crumb
