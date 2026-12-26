@@ -339,17 +339,20 @@
   function fabricHTML(p) {
     var g = gsmOf(p); if (p.digital || !g) return '';
     var shots = viewsFor(p, p.sel).filter(function (v) { return v[2] !== 'ai' && /-(fabric|print|label)\.jpg$/.test(v[0]); });
-    var facts = (p.fabric ? [p.fabric] : []).concat((p.details || []).filter(function (d) { return /pre-shrunk|colour-fast|burr-free/i.test(d); }));
-    // Anjan, 26 Dec 2026: the tees are pure cotton with no polyester, so they need a little ironing
-    if (p.cat === 'T-shirts' && p.fabric === '100% cotton') facts.push('No polyester. Pure cotton creases a little, so it may need a light iron. Turn it inside out' + (/no print/i.test(p.spec) ? '' : ', and never iron on the print') + '. Follow the care label.');
-    // Anjan, 26 Dec 2026: the hoodies are bio-washed (hoodies only; he didn't say it for the sweatshirt)
-    if (p.cat === 'Hoodies') facts.push('Bio-washed: the cotton is treated with enzymes that take off loose fibres, so it feels softer and smoother.');
+    // Short rows: [what it is, why it matters]. Wash and iron facts are Anjan's own (26 Dec 2026):
+    // tees are pure cotton with no polyester and need a little ironing; hoodies are bio-washed (he didn't say it for the sweatshirt).
+    var tee = p.cat === 'T-shirts', pure = p.fabric === '100% cotton', has = function (re) { return (p.details || []).some(function (d) { return re.test(d); }); };
+    var facts = [];
+    if (p.fabric) facts.push([p.fabric, tee && pure ? 'No polyester' : '']);
+    if (p.cat === 'Hoodies') facts.push(['Bio-washed', 'Softer and smoother to touch']);
+    if (has(/pre-shrunk/i)) facts.push(['Pre-shrunk', 'Keeps its fit better in the wash']);
+    if (has(/colour-fast/i)) facts.push(['Colour-fast', 'Resists fading']);
+    if (tee && pure) facts.push(['Light iron', 'Cotton creases a little. Iron inside out' + (/no print/i.test(p.spec) ? '' : ', never on the print')]);
     return '<section class="fabric-proof" aria-labelledby="fabric-h"><h2 class="pdp-h" id="fabric-h">The fabric</h2>' +
       '<p class="fp-gsm"><b>' + g + '</b> GSM</p>' +
       '<div class="fp-track" aria-hidden="true"><i style="width:' + Math.min(100, Math.round(g / 450 * 100)) + '%"></i><span style="left:' + Math.round(150 / 450 * 100) + '%"></span></div>' +
-      '<p class="fp-key mono">The line marks a typical light tee, about 150 GSM</p>' +
-      '<p>GSM means grams per square metre. The higher the number, the thicker and heavier the piece feels.</p>' +
-      (facts.length ? '<ul class="pdp-list">' + facts.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' : '') +
+      '<p class="fp-key mono">The line marks a typical light tee, about 150 GSM. Higher means thicker and heavier.</p>' +
+      (facts.length ? '<dl class="fp-facts">' + facts.map(function (d) { return '<div><dt>' + esc(d[0]) + '</dt>' + (d[1] ? '<dd>' + esc(d[1]) + '</dd>' : '') + '</div>'; }).join('') + '</dl>' : '') +
       (shots.length ? '<div class="fp-shots">' + shots.map(function (v) { return '<figure><img src="' + v[0] + '" alt="' + esc(v[1]) + '" loading="lazy" decoding="async"><figcaption>' + esc(v[1]) + '</figcaption></figure>'; }).join('') + '</div>' : '') +
       '</section>';
   }

@@ -2240,3 +2240,11 @@ html body .price.is-sale:not(#_):not(#_) { color: #c8001a !important; -webkit-te
 .hs-results .thumb img { width: 56px; height: 64px; object-fit: cover; }
 .hs-results .search-empty { padding-top: 12px; }
 .hs-all { margin-top: 12px; min-height: 44px; }
+
+/* The fabric box: short rows, one fact each */
+.fabric-proof .fp-gsm { margin-top: 10px; }
+.fp-facts { margin: 14px 0 0; }
+.fp-facts div { display: grid; grid-template-columns: minmax(0, 7.5em) minmax(0, 1fr); gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+.fp-facts div:last-child { padding-bottom: 0; }
+.fp-facts dt { font-weight: 600; }
+.fp-facts dd { margin: 0; color: #5b554c; }
